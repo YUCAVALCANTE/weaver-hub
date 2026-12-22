@@ -1,0 +1,11 @@
+<svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="30" y="10" width="200" height="180" rx="18" fill="#2d2117"/><rect x="38" y="20" width="184" height="160" rx="12" fill="#fffaf0"/>
+<g font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#2d2117"><text x="48" y="38">README.md · proposta 12</text></g>
+<rect x="46" y="48" width="168" height="18" rx="4" fill="#ecdcbc"/><text x="52" y="61" font-family="JetBrains Mono, monospace" font-size="10" fill="#2d2117">+ Instalar: veja o guia</text>
+<rect x="46" y="70" width="168" height="18" rx="4" fill="#f3d6c6"/><text x="52" y="83" font-family="JetBrains Mono, monospace" font-size="10" fill="#2d2117">+ TOKEN=ninho_123</text>
+<rect x="46" y="92" width="168" height="18" rx="4" fill="#f3d6c6"/><text x="52" y="105" font-family="JetBrains Mono, monospace" font-size="10" fill="#2d2117">+ [mapa](./mapa.htm)</text>
+<g font-family="Nunito, sans-serif" font-size="12" font-weight="700" fill="#fff">
+<g class="wv-al"><circle cx="216" cy="79" r="11" fill="#a4501f"/><text x="212" y="83">!</text></g>
+<g class="wv-al"><circle cx="216" cy="101" r="11" fill="#a4501f"/><text x="212" y="105">!</text></g></g>
+<g class="wv-ok"><rect x="46" y="120" width="168" height="48" rx="10" fill="#5f6a1c"/><path d="M60 144 l8 8 l14 -16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="141" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#fff">checks ok</text><text x="92" y="156" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#fff">revisado</text></g>
+</svg>

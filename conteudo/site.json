@@ -1,0 +1,574 @@
+{
+ "slug": "weaver-hub",
+ "nome": "Weaver.hub",
+ "base": "Weaver",
+ "sufixo": ".hub",
+ "slogan": "Build together.",
+ "num": 34,
+ "linha": "Code Fauna Core",
+ "versao_css": 1,
+ "esquema": "light",
+ "cores": {
+  "fundo": "#f6ead2"
+ },
+ "fontes": {
+  "google": "family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@400;700&family=JetBrains+Mono:wght@400;600"
+ },
+ "seo": {
+  "titulo": {
+   "pt": "Curso de GitHub grátis para iniciantes · Weaver.hub",
+   "en": "Free GitHub course for beginners · Weaver.hub"
+  },
+  "desc": {
+   "pt": "Curso grátis de GitHub e colaboração, jogando: 10 mundos de repositório, commits, README em Markdown, issues, quadro, branch, pull request, revisão, open source, Pages e Actions. Sem precisar programar. Em breve, em português e inglês.",
+   "en": "Free GitHub and collaboration course, played as a game: 10 worlds of repositories, commits, Markdown READMEs, issues, boards, branches, pull requests, review, open source, Pages and Actions. No coding needed. Coming soon, in Portuguese and English."
+  },
+  "ensina": [
+   "GitHub",
+   "Git",
+   "pull request",
+   "code review",
+   "open source",
+   "Markdown",
+   "GitHub Pages",
+   "GitHub Actions"
+  ]
+ },
+ "hero": {
+  "kicker": {
+   "pt": "GitHub e colaboração",
+   "en": "GitHub and collaboration"
+  },
+  "lead": {
+   "pt": "A colônia de tecelões está construindo um ninho coletivo e um guia digital do bairro. Com o tecelão Weaver, você aprende a propor, revisar e integrar cada fio sem desmanchar o trabalho de ninguém.",
+   "en": "The weaver colony is building a shared nest and a digital guide to the neighbourhood. With Weaver the weaverbird, you learn to propose, review and merge every strand without undoing anyone's work."
+  }
+ },
+ "widget": {
+  "tipo": "terminal",
+  "titulo": {
+   "pt": "Proposta nº 12 · simulada",
+   "en": "Proposal #12 · simulated"
+  },
+  "linhas": [
+   {
+    "t": "09:10",
+    "rotulo": "PR",
+    "nivel": "info",
+    "pt": "“Corrige o guia de instalação”",
+    "en": "“Fix the setup guide”"
+   },
+   {
+    "t": "09:11",
+    "rotulo": "CHECK",
+    "nivel": "alerta",
+    "pt": "link quebrado no README",
+    "en": "broken link in the README"
+   },
+   {
+    "t": "09:11",
+    "rotulo": "ALERTA",
+    "nivel": "alerta",
+    "pt": "credencial de exemplo no diff",
+    "en": "sample credential in the diff"
+   },
+   {
+    "t": "09:30",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "segredo removido · link corrigido",
+    "en": "secret removed · link fixed"
+   },
+   {
+    "t": "09:32",
+    "rotulo": "OK",
+    "nivel": "ok",
+    "pt": "revisado e integrado · o ninho cresceu",
+    "en": "reviewed and merged · the nest grew"
+   }
+  ]
+ },
+ "sobre": {
+  "texto": {
+   "pt": "Weaver.hub ensina o que acontece em volta do código: guardar versões, documentar, combinar tarefas, propor mudanças, revisar com respeito e publicar. É a porta de entrada para colaborar em projetos reais e para o Raven.sh, onde o Git vai para o terminal.",
+   "en": "Weaver.hub teaches what happens around the code: keeping versions, documenting, agreeing on tasks, proposing changes, reviewing respectfully and publishing. It's the way into collaborating on real projects and into Raven.sh, where Git moves to the terminal."
+  },
+  "publico": {
+   "pt": "Iniciantes, estudantes, profissionais de qualquer área e criadores. Não precisa programar, nem ter conta no GitHub, nem instalar o Git.",
+   "en": "Beginners, students, professionals from any field and creators. No coding, no GitHub account and no Git install needed."
+  },
+  "lugar": {
+   "pt": "Code Fauna Core, fundamentos de colaboração. Combina com Raven.sh, Silk.web, Gecko.test, Mantis.sec e Falcon.cloud.",
+   "en": "Code Fauna Core, collaboration fundamentals. Pairs with Raven.sh, Silk.web, Gecko.test, Mantis.sec and Falcon.cloud."
+  }
+ },
+ "jornada": {
+  "titulo": {
+   "pt": "Quatro atos, do primeiro fio ao ninho aberto",
+   "en": "Four acts, from the first strand to the open nest"
+  },
+  "texto": {
+   "pt": "Cada mundo começa guiado e termina com um desafio em que você decide sozinho. Dá para rever qualquer missão, e a primeira tentativa não define a nota.",
+   "en": "Each world starts guided and ends with a challenge you decide on your own. You can revisit any mission, and the first try never sets the grade."
+  }
+ },
+ "atos": [
+  {
+   "nome": {
+    "pt": "Tecer",
+    "en": "Weave"
+   },
+   "desc": {
+    "pt": "Repositório, histórico, commits e um README que qualquer pessoa entende.",
+    "en": "Repository, history, commits and a README anyone can follow."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Combinar",
+    "en": "Plan"
+   },
+   "desc": {
+    "pt": "Issues acionáveis, etiquetas, marcos e um quadro sem tarefa perdida.",
+    "en": "Actionable issues, labels, milestones and a board with no lost task."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Colaborar",
+    "en": "Collaborate"
+   },
+   "desc": {
+    "pt": "Branch, pull request, revisão, conflitos simples e contribuição em open source.",
+    "en": "Branches, pull requests, review, simple conflicts and open source contribution."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Entregar",
+    "en": "Ship"
+   },
+   "desc": {
+    "pt": "Publicar no Pages, ler os checks, proteger segredos e montar o portfólio.",
+    "en": "Publish on Pages, read checks, protect secrets and build a portfolio."
+   }
+  }
+ ],
+ "mundos": [
+  {
+   "n": 1,
+   "nome": "Nest",
+   "ato": 1,
+   "icone": "arvore",
+   "comp": {
+    "pt": "Repositório, arquivos, histórico e commits; Git versus GitHub",
+    "en": "Repository, files, history and commits; Git versus GitHub"
+   },
+   "missao": {
+    "pt": "Criar um repositório simulado e registrar duas versões do guia do bairro.",
+    "en": "Create a simulated repository and record two versions of the neighbourhood guide."
+   },
+   "sabe": {
+    "pt": "Separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança.",
+    "en": "Tell the current state from the history and write a commit message that explains the change."
+   }
+  },
+  {
+   "n": 2,
+   "nome": "Readme",
+   "ato": 1,
+   "icone": "documento",
+   "comp": {
+    "pt": "Markdown, README, estrutura do projeto e instruções",
+    "en": "Markdown, README, project structure and instructions"
+   },
+   "missao": {
+    "pt": "Reescrever o guia para que outra pessoa saiba usar e contribuir.",
+    "en": "Rewrite the guide so someone else knows how to use it and contribute."
+   },
+   "sabe": {
+    "pt": "Escrever documentação com objetivo, uso e instruções que dá para conferir.",
+    "en": "Write documentation with a goal, usage and instructions anyone can check."
+   }
+  },
+  {
+   "n": 3,
+   "nome": "Issues",
+   "ato": 2,
+   "icone": "balao",
+   "comp": {
+    "pt": "Relatos, melhorias, passos para reproduzir e critérios de aceite",
+    "en": "Reports, improvements, steps to reproduce and acceptance criteria"
+   },
+   "missao": {
+    "pt": "Transformar uma reclamação vaga numa issue que dá para resolver.",
+    "en": "Turn a vague complaint into an issue someone can act on."
+   },
+   "sabe": {
+    "pt": "Escrever contexto, passos, resultado esperado e escopo de uma tarefa.",
+    "en": "Write context, steps, expected result and scope for a task."
+   }
+  },
+  {
+   "n": 4,
+   "nome": "Board",
+   "ato": 2,
+   "icone": "painel",
+   "comp": {
+    "pt": "Etiquetas, marcos, responsáveis e quadro de tarefas",
+    "en": "Labels, milestones, assignees and task boards"
+   },
+   "missao": {
+    "pt": "Organizar o backlog da colônia e priorizar pelas dependências.",
+    "en": "Organise the colony's backlog and prioritise by dependencies."
+   },
+   "sabe": {
+    "pt": "Manter um quadro sem tarefa crítica perdida e com estados coerentes.",
+    "en": "Keep a board with no critical task lost and consistent states."
+   }
+  },
+  {
+   "n": 5,
+   "nome": "Proposal",
+   "ato": 3,
+   "icone": "bifurca",
+   "comp": {
+    "pt": "Branch, commits, diff e pull request",
+    "en": "Branches, commits, diffs and pull requests"
+   },
+   "missao": {
+    "pt": "Corrigir um arquivo sem mexer direto na versão principal.",
+    "en": "Fix a file without touching the main version directly."
+   },
+   "sabe": {
+    "pt": "Abrir um pull request numa branch própria, com mudança específica e bem explicada.",
+    "en": "Open a pull request on its own branch, with a focused, well-explained change."
+   }
+  },
+  {
+   "n": 6,
+   "nome": "Review",
+   "ato": 3,
+   "icone": "lupa",
+   "comp": {
+    "pt": "Revisão, comentários, testes e conflitos simples",
+    "en": "Review, comments, tests and simple conflicts"
+   },
+   "missao": {
+    "pt": "Revisar duas mudanças incompatíveis enviadas por duas colegas da colônia.",
+    "en": "Review two incompatible changes sent by two colony colleagues."
+   },
+   "sabe": {
+    "pt": "Dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação.",
+    "en": "Give useful feedback, resolve a conflict without losing intent and justify the approval."
+   }
+  },
+  {
+   "n": 7,
+   "nome": "Flock",
+   "ato": 3,
+   "icone": "pessoas",
+   "comp": {
+    "pt": "Open source, fork, upstream, licença e contribuição responsável",
+    "en": "Open source, forks, upstream, licences and responsible contribution"
+   },
+   "missao": {
+    "pt": "Ler as regras de um projeto aberto, preparar uma contribuição e dar o crédito certo.",
+    "en": "Read an open project's rules, prepare a contribution and give proper credit."
+   },
+   "sabe": {
+    "pt": "Respeitar licença, regras de contribuição, escopo e código de conduta.",
+    "en": "Respect the licence, contribution rules, scope and code of conduct."
+   }
+  },
+  {
+   "n": 8,
+   "nome": "Pages",
+   "ato": 4,
+   "icone": "foguete",
+   "comp": {
+    "pt": "Publicação de site estático, configuração e visibilidade",
+    "en": "Static site publishing, configuration and visibility"
+   },
+   "missao": {
+    "pt": "Publicar o guia na prévia simulada e conferir links e conteúdo.",
+    "en": "Publish the guide to the simulated preview and check links and content."
+   },
+   "sabe": {
+    "pt": "Pôr uma página no ar sem informação privada e diferenciar publicação de repositório.",
+    "en": "Put a page online with no private information and tell publishing apart from the repository."
+   }
+  },
+  {
+   "n": 9,
+   "nome": "Guard",
+   "ato": 4,
+   "icone": "escudo-ok",
+   "comp": {
+    "pt": "Actions, checks, proteção da main e segredos",
+    "en": "Actions, checks, main branch protection and secrets"
+   },
+   "missao": {
+    "pt": "Diagnosticar uma verificação que falhou e um token fictício exposto.",
+    "en": "Diagnose a failed check and an exposed fictional token."
+   },
+   "sabe": {
+    "pt": "Ler um check, não integrar mudança insegura e guardar segredos no lugar certo.",
+    "en": "Read a check, refuse an unsafe change and keep secrets in the right place."
+   }
+  },
+  {
+   "n": 10,
+   "nome": "Colony",
+   "ato": 4,
+   "icone": "estrela-esquema",
+   "comp": {
+    "pt": "Perfil, portfólio, trabalho em equipe e entrega",
+    "en": "Profile, portfolio, teamwork and delivery"
+   },
+   "missao": {
+    "pt": "Conduzir o ciclo completo de uma melhoria com a equipe da colônia.",
+    "en": "Lead the full cycle of an improvement with the colony team."
+   },
+   "sabe": {
+    "pt": "Entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes.",
+    "en": "Deliver with a coherent history, issue, PR, review, docs, checks and release."
+   }
+  }
+ ],
+ "ciclo": [
+  {
+   "nome": {
+    "pt": "Inspecionar",
+    "en": "Inspect"
+   },
+   "desc": {
+    "pt": "Ler o objetivo e o estado do repositório.",
+    "en": "Read the goal and the repository state."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Propor",
+    "en": "Propose"
+   },
+   "desc": {
+    "pt": "Escolher a tarefa e mudar numa branch isolada.",
+    "en": "Pick the task and change it on an isolated branch."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Registrar",
+    "en": "Record"
+   },
+   "desc": {
+    "pt": "Fazer o commit e escrever a proposta com propósito e evidência.",
+    "en": "Commit and write the proposal with purpose and evidence."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Revisar",
+    "en": "Review"
+   },
+   "desc": {
+    "pt": "Olhar diff, comentários e checks, e ajustar.",
+    "en": "Look at the diff, comments and checks, and adjust."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Integrar",
+    "en": "Merge"
+   },
+   "desc": {
+    "pt": "Juntar quando tudo passa e ver o ninho crescer.",
+    "en": "Merge when everything passes and watch the nest grow."
+   }
+  }
+ ],
+ "missao_demo": {
+  "titulo": {
+   "pt": "O pull request que não deveria entrar",
+   "en": "The pull request that shouldn't go in"
+  },
+  "cena": {
+   "pt": "Uma colega da colônia corrige o guia de instalação. O texto ficou bom, mas entrou uma credencial de exemplo e um link quebrou. A verificação automática acendeu vermelho.",
+   "en": "A colony colleague fixes the setup guide. The text is good, but a sample credential slipped in and a link broke. The automatic check turned red."
+  },
+  "acao": {
+   "pt": "Você liga a proposta à issue, lê o diff e não só o título, pede a remoção do segredo explicando o porquê, pede a correção do link e roda os checks de novo.",
+   "en": "You link the proposal to the issue, read the diff and not just the title, ask for the secret to be removed and explain why, ask for the link fix and rerun the checks."
+  },
+  "criterio": {
+   "pt": "No fim não sobra segredo fictício, o check passa, a revisão é construtiva e a integração respeita a regra do ramo principal.",
+   "en": "At the end no fictional secret is left, the check passes, the review is constructive and the merge respects the main branch rule."
+  },
+  "transferencia": {
+   "pt": "Num projeto de verdade, apagar o segredo do texto basta? O que mais precisa acontecer com a credencial?",
+   "en": "In a real project, is deleting the secret from the text enough? What else has to happen to the credential?"
+  }
+ },
+ "personagens_titulo": {
+  "pt": "Quem está com você na colônia",
+  "en": "Who is with you in the colony"
+ },
+ "personagens": [
+  {
+   "nome": "Weaver",
+   "arte": "p-weaver",
+   "cor": "#b58a00",
+   "papel": {
+    "pt": "Guia · tecelão-mascarado, mantenedor do ninho",
+    "en": "Guide · masked weaver, nest maintainer"
+   },
+   "desc": {
+    "pt": "Tece um fio de cada vez e confere cada nó. Mostra o estado do ninho, faz boas perguntas e deixa a decisão com você.",
+    "en": "Weaves one strand at a time and checks every knot. He shows the state of the nest, asks good questions and leaves the decision to you."
+   }
+  },
+  {
+   "nome": "Chico",
+   "arte": "p-aprendiz",
+   "cor": "#9a5a2a",
+   "papel": {
+    "pt": "Aprendiz · tico-tico, novo na colônia",
+    "en": "Apprentice · rufous-collared sparrow, new to the colony"
+   },
+   "desc": {
+    "pt": "Chegou ontem e já quer pendurar palha direto no ninho principal. As propostas apressadas dele são o ponto de partida das missões.",
+    "en": "Arrived yesterday and already wants to hang straw straight onto the main nest. His rushed proposals are where missions start."
+   }
+  },
+  {
+   "nome": "Mestre Jão",
+   "arte": "p-mentor",
+   "cor": "#a8582a",
+   "papel": {
+    "pt": "Mentor de campo · joão-de-barro, revisor veterano",
+    "en": "Field mentor · rufous hornero, veteran reviewer"
+   },
+   "desc": {
+    "pt": "Construiu o forno de barro dele sozinho e sabe o quanto custa refazer. Questiona cada proposta: tem issue? Quem revisou? E se esse link quebrar?",
+    "en": "Built his clay oven by himself and knows what redoing costs. He questions every proposal: is there an issue? Who reviewed it? What if that link breaks?"
+   }
+  }
+ ],
+ "projeto": {
+  "titulo": {
+   "pt": "Ninho aberto",
+   "en": "Open nest"
+  },
+  "texto": {
+   "pt": "Criar um projeto colaborativo com README, licença, issues, quadro, branch, pull request, revisão e um site estático publicado, e levar um pacote de evidências para repetir num repositório seu, se quiser.",
+   "en": "Create a collaborative project with a README, licence, issues, board, branch, pull request, review and a published static site, and take an evidence pack to repeat it in your own repository if you want."
+  }
+ },
+ "rubrica": [
+  {
+   "nome": {
+    "pt": "Organização",
+    "en": "Organisation"
+   },
+   "ev": {
+    "pt": "README, issues e quadro claros (25%).",
+    "en": "Clear README, issues and board (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Rastreabilidade",
+    "en": "Traceability"
+   },
+   "ev": {
+    "pt": "Histórico, branch e PR que contam a história da mudança (25%).",
+    "en": "History, branch and PR that tell the story of the change (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Colaboração",
+    "en": "Collaboration"
+   },
+   "ev": {
+    "pt": "Revisão útil, respeito e conflitos resolvidos (25%).",
+    "en": "Useful review, respect and resolved conflicts (25%)."
+   }
+  },
+  {
+   "nome": {
+    "pt": "Segurança",
+    "en": "Safety"
+   },
+   "ev": {
+    "pt": "Segredos protegidos, licença certa e publicação conferida (25%).",
+    "en": "Protected secrets, the right licence and a checked publication (25%)."
+   }
+  }
+ ],
+ "rubrica_nota": {
+  "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica de segurança. É um certificado de conclusão de curso livre.",
+  "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical security failure. It's a free-course completion certificate."
+ },
+ "mvp": {
+  "texto": {
+   "pt": "O primeiro recorte traz os mundos 1 a 6: histórico de arquivos, Markdown, issues, quadro, branch, pull request e revisão simulados, com cenários que dá para repetir.",
+   "en": "The first slice brings worlds 1 to 6: simulated file history, Markdown, issues, board, branches, pull requests and review, with repeatable scenarios."
+  },
+  "mundos": [
+   "Nest",
+   "Readme",
+   "Issues",
+   "Board",
+   "Proposal",
+   "Review"
+  ]
+ },
+ "principios_titulo": {
+  "pt": "Um ninho que todo mundo pode ajudar a construir",
+  "en": "A nest everyone can help build"
+ },
+ "principios": [
+  {
+   "t": {
+    "pt": "Interface própria",
+    "en": "Its own interface"
+   },
+   "d": {
+    "pt": "A colônia usa uma interface original com os mesmos conceitos, sem copiar telas de nenhuma plataforma.",
+    "en": "The colony uses an original interface with the same concepts, without copying any platform's screens."
+   }
+  },
+  {
+   "t": {
+    "pt": "Nada vai para fora",
+    "en": "Nothing leaves the game"
+   },
+   "d": {
+    "pt": "Tudo é simulado: o jogo não pede token, senha nem acesso à sua conta, e não escreve em projetos de verdade.",
+    "en": "Everything is simulated: the game never asks for tokens, passwords or account access, and never writes to real projects."
+   }
+  },
+  {
+   "t": {
+    "pt": "Errar faz parte",
+    "en": "Mistakes are part of it"
+   },
+   "d": {
+    "pt": "Sem vidas, sem prazo, sem bloqueio permanente. O feedback explica o impacto e você tenta de novo.",
+    "en": "No lives, no deadlines, no permanent lockout. Feedback explains the impact and you try again."
+   }
+  },
+  {
+   "t": {
+    "pt": "Diff para todo mundo",
+    "en": "Diffs for everyone"
+   },
+   "d": {
+    "pt": "Adições e remoções marcadas com texto e símbolo, não só com cor; leitura linear do histórico e uso pelo teclado.",
+    "en": "Additions and removals marked with text and symbols, not just colour; linear reading of history and full keyboard use."
+   }
+  }
+ ]
+}

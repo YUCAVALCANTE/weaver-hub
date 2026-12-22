@@ -1,0 +1,16 @@
+{
+  "name": "Weaver.hub · Code Fauna",
+  "short_name": "Weaver.hub",
+  "start_url": "/weaver-hub/",
+  "scope": "/weaver-hub/",
+  "display": "standalone",
+  "background_color": "#f6ead2",
+  "theme_color": "#f6ead2",
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
