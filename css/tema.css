@@ -1,0 +1,41 @@
+/* Weaver.hub · a colônia de tecelões, em stop motion de palha, fibras e barro
+   Palha #f6ead2, barro #a4501f, oliva #5f6a1c, tinta #2d2117 (GDD: massinha e palha trançada). */
+:root {
+  --fundo: #f6ead2;
+  --painel: #fffaf0;
+  --painel-2: #ecdcbc;
+  --destaque: #a4501f;
+  --destaque-txt: #93461a;
+  --sobre-destaque: #ffffff;
+  --segunda: #5f6a1c;
+  --segunda-txt: #525c16;
+  --tinta: #2d2117;
+  --suave: #54473a;
+  --linha: rgba(45, 33, 23, .16);
+  --alerta: #9e3a1e;
+  --titulo: "Fraunces", Georgia, serif;
+  --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+body { font-size: 1.04rem; }
+h1 { font-weight: 800; letter-spacing: -.02em; }
+.widget { background: rgba(255, 250, 240, .95); box-shadow: 0 18px 40px rgba(45, 33, 23, .16); border-radius: 22px; }
+
+/* missão de exemplo: a mensagem falsa ganha os alertas e o canal oficial aparece */
+.demo .wv-al { transform-box: fill-box; transform-origin: center; animation: wv-al 5s ease-in-out infinite; }
+.demo .wv-al:nth-of-type(2) { animation-delay: .4s; } .demo .wv-al:nth-of-type(3) { animation-delay: .8s; }
+@keyframes wv-al { 0%, 20% { transform: scale(0); } 30%, 100% { transform: scale(1); } }
+.demo .wv-ok { animation: wv-ok 5s ease-in-out infinite; }
+@keyframes wv-ok { 0%, 55% { opacity: 0; } 70%, 100% { opacity: 1; } }
+
+/* ---------- Cenário (v2) ---------- */
+:root { --mapa-fundo: #ecd8b0; --trilha-base: rgba(164,80,31,.18); --trilha-luz: #a4501f; --trilha-larg: 6; --trilha-dash: .012 .014;
+  --pulso: #5f6a1c; --no-fundo: #fffaf0; --no-borda: #a4501f; --no-raio: 22px; --no-icone: #2d2117; --rodape: #f6ead2; --vidro: 88%; --raio-mapa: 32px; }
+.st-pisca { animation: st-pisca 3.2s ease-in-out infinite; }
+@keyframes st-pisca { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.st-flutua { animation: st-flutua 7s ease-in-out infinite; }
+@keyframes st-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@media (prefers-reduced-motion: reduce) { .st-pisca, .st-flutua { animation: none; } }
+.no { box-shadow: 0 6px 0 #c9a46a; } .placa { border-radius: 28px; }
+.pers li:nth-child(3) .p-rosto { width: min(230px, 100%); }
