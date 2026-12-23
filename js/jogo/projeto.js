@@ -44,7 +44,8 @@ export function telaProjeto(C, raiz) {
   function painel() {
     largo(false);
     const a = avaliar(P, guardadas);
-    F.progresso(a.entregues / P.entregas.length);
+    F.progresso(a.entregues / P.entregas.length, L(`${a.entregues} de ${P.entregas.length} entregas`, `${a.entregues} of ${P.entregas.length} deliverables`));
+    const prox = P.entregas.findIndex(e => !guardadas[e.id]);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)),
       fala(P.quem, rico(P.cenario)), h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como)),
       P.criterios.map(c => h('section', { class: 'criterio' },
@@ -52,9 +53,8 @@ export function telaProjeto(C, raiz) {
         h('ul', { class: 'entregas' }, P.entregas.map((e, i) => ({ e, i })).filter(({ e }) => e.criterio === c.id).map(({ e, i }) => { const r = guardadas[e.id];
           return h('li', { class: r ? (r.critico ? 'critica' : r.f === 1 ? 'cheia' : 'parte') : '' }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)),
             h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(e.nome)), h('p', { class: 'cap-sit' }, r ? L(`Entregue: ${num(pontos(e, r))} de ${e.pontos} pontos`, `Handed in: ${pontos(e, r)} of ${e.pontos} points`) : L(`Vale ${e.pontos} pontos`, `Worth ${e.pontos} points`), r?.critico ? L(' · falha crítica', ' · critical failure') : '')),
-            h('button', { type: 'button', class: `btn mini ${r ? 'palha' : 'barro'}`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
+            h('button', { type: 'button', class: `btn mini ${i === prox ? 'barro' : 'palha'}`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
     dizer(a.completo ? L('Tudo entregue. Quer ver o parecer?', 'Everything is in. Want to see the report?') : a.entregues ? L(`Faltam ${P.entregas.length - a.entregues}. Pode fazer na ordem que quiser.`, `${P.entregas.length - a.entregues} to go. Do them in any order you like.`) : L('Eles pediram alguém para cuidar do projeto. É você.', 'They asked for someone to look after the project. That\'s you.'));
-    const prox = P.entregas.findIndex(e => !guardadas[e.id]);
     limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L('Próxima entrega', 'Next deliverable') : L('Começar o projeto', 'Start the project'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', parecer));
     focar();
   }
@@ -89,7 +89,7 @@ export function telaProjeto(C, raiz) {
 
   // ---------- o parecer ----------
   function parecer() {
-    largo(false); F.progresso(1);
+    largo(false); F.progresso(1, L('Parecer', 'Report'));
     const a = avaliar(P, guardadas);
     if (a.aprovado) {
       const m = E.missao('projeto-final');

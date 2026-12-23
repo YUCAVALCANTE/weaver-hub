@@ -38,11 +38,23 @@ retrato("jao", A.jao(), "#e9b98a", 146, 366, 1.3)
 
 # mapa: a acácia no computador e no celular
 W, H, corpo, _ = C.mapa()
-def jao_chao(x, y, e): return f'<g transform="translate({x} {y}) scale({e})">{A.jao()}</g>'
+def capim(sd, xs, y=6):   # tufos na frente da base, para a pedra e o ninho nascerem do chão
+    return "".join(palha(lambda i, r, x=x: f"M{x + r.uniform(-5, 5):.0f} {y + r.uniform(0, 5):.0f} q{r.uniform(-6, 6):.0f} -{r.uniform(10, 18):.0f} {r.uniform(-13, 13):.0f} -{r.uniform(18, 32):.0f}", 6, PALHA, (2, 3), sd + n) for n, x in enumerate(xs))
+SOMBRA_CHAO = '<ellipse cx="0" cy="8" rx="112" ry="13" fill="#4a2410" opacity=".34" filter="url(#ped-sombra)"/>'
+def jao_chao(x, y, e):
+    # o forno do joão-de-barro: base arredondada, enterrada no chão, e a porta em arco inteiro
+    j = A.jao()
+    for velho, novo in (("M-90 0 C-94 -50 -50 -80 0 -80 C50 -80 94 -50 90 0Z", "M-96 2 C-100 -52 -52 -82 0 -82 C52 -82 102 -52 96 2 C92 12 50 15 0 15 C-50 15 -92 12 -96 2Z"),
+                        ("M-40 0 C-40 -26 -20 -40 0 -40 C14 -40 24 -30 26 -20 C12 -22 -2 -14 -4 0Z", "M-30 7 C-33 -28 -20 -46 -1 -46 C18 -46 31 -28 28 7 C14 10 -16 10 -30 7Z")):
+        assert j.count(velho) == 1, velho
+        j = j.replace(velho, novo)
+    aro = '<path d="M-31 6 C-34 -30 -20 -48 -1 -48 C19 -48 32 -30 29 6" fill="none" stroke="#dca468" stroke-width="5" stroke-linecap="round"/>'
+    j = j.replace('fill="#3a2414"/>', 'fill="#3a2414"/>' + aro, 1)
+    return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{SOMBRA_CHAO}{j}{capim(40, (-92, -62, 58, 90), 12)}</g>'
 def chico_chao(x, y, e):
-    pedra = peca("ped", "M-92 2 C-98 -26 -60 -40 -10 -38 C44 -40 92 -26 88 2 C60 10 -60 10 -92 2Z", "#a06a45")
-    return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{pedra}<g transform="translate(-4 -26)">{A.chico()}</g></g>'
-foto("mapa", (0, 0, W, H), W, corpo + jao_chao(900, 1000, .86) + chico_chao(214, 994, .82), 1.5, False, q=80)
+    pedra = peca("ped", "M-96 -2 C-100 -28 -60 -41 -10 -39 C44 -41 96 -28 92 -2 C90 13 48 16 0 16 C-50 16 -92 12 -96 -2Z", "#a06a45")
+    return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{SOMBRA_CHAO}{pedra}<g transform="translate(-4 -26)">{A.chico()}</g>{capim(60, (-90, -56, 40, 84), 12)}</g>'
+foto("mapa", (0, 0, W, H), W, corpo + jao_chao(934, 1002, .82) + chico_chao(180, 988, .82), 1.5, False, q=80)
 cw, ch, gc, _, _, base = C.mapa_celular()
 foto("mapa-celular", (0, 0, cw, ch), cw, gc + jao_chao(290, ch - 66, .66) + chico_chao(104, ch - 70, .62), 2, False, q=74)
 for e in range(5):
@@ -59,13 +71,16 @@ for n, cor in (("barro", "#a4501f"), ("oliva", "#5f6a1c"), ("palha", "#f0d9a4"),
 for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"), ("oliva", "#5f6a1c")):
     foto(f"conta-{n}", (-34, -34, 68, 68), 68, C.conta("c", cor), 2)
 foto("galho", (0, -26, 460, 106), 460, C.galho_palco("g"), 2)
+foto("galho-esq", (0, 0, 620, 90), 620, C.galho_esquerda("g"), 1.5)   # de onde pende o ninho grande, na página do mundo
+foto("trama", (24, 24, 144, 144), 144, C.trama(), 2, False)
+foto("seta", (0, 0, 40, 28), 20, defs("s") + peca("s", "M4 6 C12 4 28 4 36 6 C38 8 24 24 20 24 C16 24 2 8 4 6Z", "#a4501f"), 3)
 FW, FH = 1600, 1000
 foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790), 1, False, q=74)
 foto("piso", (0, 40, 1440, 110), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
 foto("chao", (0, 0, 1440, 150), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328") + C.tufos(1440, 58, 78, 34, 3), 1.5)
 cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")
 i = cena.index('<g transform="translate(972 742)')
-cena0 = cena[cena.index(">") + 1:i]
+cena0 = C.arruma_cena(cena[cena.index(">") + 1:i])
 foto("cena", (0, 0, 1440, 860), 1440, cena0, 1.4, False, q=80)
 
 # compartilhamento, ícones e capa

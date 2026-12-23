@@ -66,6 +66,13 @@ function fichas(tipo, opcoes, nome, rotulo) {
   return { lista, inputs };
 }
 
+// depois de verificar: visto verde na certa, sinal vermelho na errada; o sinal sai quando a pessoa muda a escolha
+function marcar(inp, certa) {
+  const f = inp.closest('.ficha');
+  f.classList.add(certa ? 'certa' : 'errada');
+  if (!certa) f.parentElement.addEventListener('change', () => f.classList.remove('errada'), { once: true });
+}
+
 // ---------- tipos ----------
 const TIPOS = {
   escolha(ex) {
@@ -76,6 +83,7 @@ const TIPOS = {
         const i = inputs.findIndex(x => x.checked);
         if (i < 0) return { vazio: t('escolhaUma') };
         const o = ex.opcoes[i];
+        marcar(inputs[i], !!o.certa);
         return { ok: !!o.certa, porque: o.porque, detalhe: `opcao ${'ABCDEFG'[i]}` };
       },
       travar() { inputs.forEach(x => { x.disabled = true; }); },
@@ -90,7 +98,7 @@ const TIPOS = {
         if (!marc.some(Boolean)) return { vazio: t('escolhaAlgo') };
         const faltam = ex.opcoes.filter((o, i) => o.certa && !marc[i]).length;
         const sobram = ex.opcoes.filter((o, i) => !o.certa && marc[i]).length;
-        if (!faltam && !sobram) return { ok: true };
+        if (!faltam && !sobram) { inputs.forEach(x => { if (x.checked) marcar(x, true); }); return { ok: true }; }
         const msg = [faltam ? L(`Falta marcar ${faltam}.`, `${faltam} still unmarked.`) : '', sobram ? L(`${sobram} marcada${sobram > 1 ? 's' : ''} não vale${sobram > 1 ? 'm' : ''}.`, `${sobram} marked one${sobram > 1 ? 's don\'t' : ' doesn\'t'} apply.`) : ''].join(' ').trim();
         return { ok: false, quase: faltam + sobram === 1, msg, detalhe: `faltam ${faltam} sobram ${sobram}` };
       },
@@ -258,7 +266,7 @@ const TIPOS = {
       raiz.replaceChildren(...ex.colunas.map(col => {
         const cs = ex.cartoes.filter(c => onde[c.id] === col.id), cheio = col.limite && cs.length > col.limite;
         return h('section', { class: `coluna${cheio ? ' cheia' : ''}`, 'aria-label': tx(col.nome) }, h('p', { class: 'col-nome' }, tx(col.nome), ' ', h('span', {}, col.limite ? L(`${cs.length} de até ${col.limite}`, `${cs.length} of up to ${col.limite}`) : String(cs.length))),
-          h('ul', {}, cs.map(c => { const id = novoId('mv');
+          cs.length ? null : h('p', { class: 'col-vazia' }, L('Nenhum cartão', 'No cards')), h('ul', {}, cs.map(c => { const id = novoId('mv');
             const s = h('select', { id, 'data-c': c.id, disabled: travado, onchange: e => { onde[c.id] = e.target.value; pintar(c.id); } }, ex.colunas.map(k => h('option', { value: k.id, selected: k.id === col.id }, tx(k.nome))));
             return h('li', { class: 'cartao-q' }, h('p', {}, h('b', {}, `#${c.id} `), tx(c.texto)), c.nota ? h('p', { class: 'small' }, tx(c.nota)) : null, c.dep?.length ? h('p', { class: 'small dep' }, L('Depende de ', 'Blocked by '), c.dep.map(d => `#${d}`).join(', ')) : null,
               h('div', { class: 'campo linha' }, h('label', { for: id }, L('Coluna', 'Column'), h('span', { class: 'visualmente-oculto' }, ` #${c.id}`)), s)); })));

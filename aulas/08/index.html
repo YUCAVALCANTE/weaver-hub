@@ -113,7 +113,7 @@
       <h2 id="c0">Repositório não é site</h2>
       <p class="caso">Mandei para a minha avó o link do repositório. Ela respondeu: “Chico, que página cheia de números é essa? Onde vejo a feira?”. Ué, estava tudo lá!</p>
       <h3>A ideia</h3>
-      <p>O repositório é a <strong>oficina</strong>: arquivos, histórico, conversa. O <strong>site</strong> é a vitrine. O <strong>GitHub Pages</strong> pega arquivos estáticos (HTML, CSS, imagens, JavaScript que roda no navegador) e os serve num endereço próprio. Ele não roda servidor nem banco de dados. Cada conta tem um site principal, <code>usuario.github.io</code>, e cada repositório pode ter o seu, em <code>usuario.github.io/repositorio/</code>.</p>
+      <p>O repositório é a <strong>oficina</strong>: arquivos, histórico, conversa. O <strong>site</strong> é a vitrine. O <strong>GitHub Pages</strong> pega arquivos estáticos (HTML, CSS, imagens, JavaScript que roda no navegador) e os serve num endereço próprio. Ele não roda servidor nem banco de dados. Cada conta tem um site principal, <code class="curto">usuario.github.io</code>, e cada repositório pode ter o seu, em <code>usuario.github.io/repositorio/</code>.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Site estático</dt><dd>Página pronta, igual para todos, sem programa rodando no servidor.</dd></div>
@@ -122,7 +122,7 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Oficina ou vitrine?</strong> Mandar o repositório para quem quer <strong>ler</strong> é como levar a visita para a oficina.</li>
-        <li><strong>A conta é <code>colonia</code> e o repositório é <code>guia-do-bairro</code>. Qual é o endereço do site no Pages?</strong> Guarde o <code>/guia-do-bairro/</code>: ele causa o erro mais comum da próxima missão.</li>
+        <li><strong>A conta é <code class="curto">colonia</code> e o repositório é <code class="curto">guia-do-bairro</code>. Qual é o endereço do site no Pages?</strong> Guarde o <code class="curto">/guia-do-bairro/</code>: ele causa o erro mais comum da próxima missão.</li>
         <li><strong>O que dá para publicar no Pages?</strong> Pages só entrega arquivos. Este jogo, aliás, mora no Pages. E há limites: o site publicado tem até 1 GB, com uma cota de tráfego de 100 GB por mês, e a regra de uso não permite tocar uma loja virtual ali.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
@@ -135,7 +135,7 @@
       <h2 id="c1">404: o ninho sumiu</h2>
       <p class="caso">Publicamos! E o endereço mostra “404, página não encontrada”. O Chico já queria apagar tudo e recomeçar. Calma: um 404 quase sempre é uma destas quatro coisas.</p>
       <h3>A ideia</h3>
-      <p>Em <strong>Settings › Pages</strong> você escolhe a <strong>fonte</strong>: uma branch com a raiz ou a pasta <code>/docs</code>, ou um workflow do Actions. Depois disso, um 404 costuma vir de: (1) falta da página de entrada (<code>index.html</code>, <code>index.md</code> ou <code>README.md</code>) na pasta escolhida; (2) branch ou pasta errada na fonte; (3) maiúsculas diferentes no nome; (4) publicação ainda em andamento, que pode levar até 10 minutos. Se o site abre e mostra o seu README, falta o <code>index.html</code>. E dentro do site, o vilão é o link que começa com <code>/</code>: numa página do repositório ele parte da raiz do projeto, mas no Pages vai para a raiz do domínio e pula o nome do repositório.</p>
+      <p>Em <strong>Settings › Pages</strong> você escolhe a <strong>fonte</strong>: uma branch com a raiz ou a pasta <code class="curto">/docs</code>, ou um workflow do Actions. Depois disso, um 404 costuma vir de: (1) falta da página de entrada (<code class="curto">index.html</code>, <code class="curto">index.md</code> ou <code class="curto">README.md</code>) na pasta escolhida; (2) branch ou pasta errada na fonte; (3) maiúsculas diferentes no nome; (4) publicação ainda em andamento, que pode levar até 10 minutos. Se o site abre e mostra o seu README, falta o <code class="curto">index.html</code>. E dentro do site, o vilão é o link que começa com <code class="curto">/</code>: numa página do repositório ele parte da raiz do projeto, mas no Pages vai para a raiz do domínio e pula o nome do repositório.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>index.html</dt><dd>O arquivo que abre quando alguém visita a pasta.</dd></div>
@@ -143,14 +143,14 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Veja a configuração e os arquivos. Por que o site dá 404?</strong> Procure sempre nesta ordem: publicou? de onde? há um <code>index.html</code> <strong>lá</strong>? o nome bate?</li>
+        <li><strong>Veja a configuração e os arquivos. Por que o site dá 404?</strong> Procure sempre nesta ordem: publicou? de onde? há um <code class="curto">index.html</code> <strong>lá</strong>? o nome bate?</li>
         <li><strong>A página inicial abre, mas os links e a imagem quebram só depois de publicar. Complete com caminhos que funcionam nos dois lugares.</strong> No seu computador a raiz é a pasta do projeto; no Pages, a raiz é o <strong>domínio inteiro</strong>. Caminho relativo funciona nos dois.</li>
         <li><strong>O site dá 404. Ponha as conferências da mais rápida à mais trabalhosa.</strong> Do barato ao caro. A maioria dos casos para nas três primeiras.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Um arquivo <code>404.html</code> na raiz da fonte vira a página de erro do site. A aba <strong>Actions</strong> mostra cada publicação como <strong>pages build and deployment</strong>. <a href="https://docs.github.com/pt/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">Ver na documentação do GitHub</a></p>
-      <p class="regra-aula"><span>Para o caderno:</span> Deu 404: confira endereço, fonte, <code>index.html</code> e maiúsculas. Links internos sem barra no começo.</p>
-      <p lang="en" class="em-ingles"><span>In English:</span> 404: the nest is gone. Got a 404: check the address, source, <code>index.html</code> and capitals. Internal links without a leading slash.</p>
+      <p>Um arquivo <code class="curto">404.html</code> na raiz da fonte vira a página de erro do site. A aba <strong>Actions</strong> mostra cada publicação como <strong>pages build and deployment</strong>. <a href="https://docs.github.com/pt/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Deu 404: confira endereço, fonte, <code class="curto">index.html</code> e maiúsculas. Links internos sem barra no começo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> 404: the nest is gone. Got a 404: check the address, source, <code class="curto">index.html</code> and capitals. Internal links without a leading slash.</p>
     </section>
     <section class="folha capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 8.3</p>
@@ -169,7 +169,7 @@
       <ol class="pratica">
         <li><strong>Página pronta para ir ao ar. Marque as linhas que <strong>não</strong> podem ser publicadas assim.</strong> Um segredo escondido, uma barreira e um dado pessoal: três olhares diferentes na mesma página.</li>
         <li><strong>A foto do depósito foi tirada com o celular da Bia, na casa dela. O que fazer antes de publicar?</strong> Vale o mesmo para PDF e planilha, que guardam autor, comentários e abas ocultas. E se a foto <strong>já</strong> entrou no histórico, trocar o arquivo não apaga a versão antiga.</li>
-        <li><strong>A colônia encerrou o site <code>feira.example</code>, mas deixou o DNS do domínio apontando para o GitHub. Qual é o risco?</strong> Ao encerrar, tire os registros de DNS. E enquanto usa, <strong>verifique</strong> o domínio na sua conta: com isso, só você pode usá-lo no Pages.</li>
+        <li><strong>A colônia encerrou o site <code class="curto">feira.example</code>, mas deixou o DNS do domínio apontando para o GitHub. Qual é o risco?</strong> Ao encerrar, tire os registros de DNS. E enquanto usa, <strong>verifique</strong> o domínio na sua conta: com isso, só você pode usá-lo no Pages.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>O domínio se verifica em <strong>Settings › Pages</strong>, nas configurações da <strong>conta</strong>, com um registro TXT no DNS. Nas do repositório, ligue <strong>Enforce HTTPS</strong>. <a href="https://docs.github.com/pt/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages">Ver na documentação do GitHub</a></p>
@@ -189,7 +189,7 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Deixe o site no ar com todos os links abrindo e sem nenhum dado privado.</strong> No ar, e limpo. Uma ressalva honesta: os telefones saíram do <strong>site</strong>, mas continuam no <strong>histórico</strong> do repositório. Aqui é tudo de mentira; num caso real, seria preciso avisar a Bia e o Caio e limpar o histórico: reescrever os commits e avisar quem tem cópia (o passo a passo é do Raven.sh). A melhor hora de cuidar disso é antes do primeiro commit.</li>
-        <li><strong>Você corrigiu <code>feira.html</code> e fez o commit na <code>main</code>. O site do Pages, que publica da <code>main</code>, ainda mostra o horário velho. Qual é a explicação mais provável?</strong> No Pages, a publicação é automática a cada commit na branch da fonte, e pode levar até 10 minutos. A aba Actions mostra em que pé está.</li>
+        <li><strong>Você corrigiu <code class="curto">feira.html</code> e fez o commit na <code class="curto">main</code>. O site do Pages, que publica da <code class="curto">main</code>, ainda mostra o horário velho. Qual é a explicação mais provável?</strong> No Pages, a publicação é automática a cada commit na branch da fonte, e pode levar até 10 minutos. A aba Actions mostra em que pé está.</li>
         <li><strong>Monte a lista de conferência da colônia para toda publicação.</strong> O olhar de privacidade vem <strong>antes</strong>, porque publicar não tem volta garantida: buscadores e visitantes podem ter copiado.</li>
       </ol>
       <h3>No GitHub de verdade</h3>

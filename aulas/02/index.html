@@ -112,7 +112,7 @@
       <h2 id="c0">Texto simples que vira página</h2>
       <p class="caso">Escrevi os avisos da feira com MAIÚSCULAS e um monte de espaços para alinhar. No meu computador ficou lindo. No GitHub virou uma linha só, sem fim.</p>
       <h3>A ideia</h3>
-      <p>O GitHub transforma arquivos <code>.md</code> em página usando <strong>Markdown</strong>: sinais simples que dizem o <strong>papel</strong> de cada trecho. <code>#</code> é título, <code>-</code> é item de lista, <code>1.</code> é passo numerado, <code>**</code> é destaque, crase é código e <code>[texto](endereço)</code> é link. Você marca a estrutura; o GitHub cuida do visual.</p>
+      <p>O GitHub transforma arquivos <code class="curto">.md</code> em página usando <strong>Markdown</strong>: sinais simples que dizem o <strong>papel</strong> de cada trecho. <code class="curto">#</code> é título, <code class="curto">-</code> é item de lista, <code class="curto">1.</code> é passo numerado, <code class="curto">**</code> é destaque, crase é código e <code class="curto">[texto](endereço)</code> é link. Você marca a estrutura; o GitHub cuida do visual.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Markdown</dt><dd>Jeito de marcar títulos, listas e links em texto puro.</dd></div>
@@ -122,10 +122,10 @@
       <ol class="pratica">
         <li><strong>Que sinal usar para cada parte do aviso?</strong> Número só quando a <strong>ordem importa</strong>. Frutas e queijos podem trocar de lugar; inscrição e montagem, não.</li>
         <li><strong>Reescreva o aviso do Chico em Markdown. A prévia mostra o resultado na hora.</strong> Quem usa leitor de tela pula de título em título e de link em link. “Clique aqui” cinco vezes não diz nada; “mapa da praça” diz.</li>
-        <li><strong>O Chico pôs <code>###</code> no título da página porque “o tamanho ficou mais bonito”. Qual é o problema?</strong> O GitHub monta um <strong>sumário</strong> a partir dos títulos, e leitores de tela navegam por eles. Pular níveis quebra os dois.</li>
+        <li><strong>O Chico pôs <code class="curto">###</code> no título da página porque “o tamanho ficou mais bonito”. Qual é o problema?</strong> O GitHub monta um <strong>sumário</strong> a partir dos títulos, e leitores de tela navegam por eles. Pular níveis quebra os dois.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Ao editar um <code>.md</code> no navegador, a aba <strong>Preview</strong> mostra a página antes do commit. O GitHub usa a própria variação, a <strong>GitHub Flavored Markdown</strong>, que acrescenta tabelas, listas de tarefas (<code>- [ ]</code>) e menções. <a href="https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Ver na documentação do GitHub</a></p>
+      <p>Ao editar um <code class="curto">.md</code> no navegador, a aba <strong>Preview</strong> mostra a página antes do commit. O GitHub usa a própria variação, a <strong>GitHub Flavored Markdown</strong>, que acrescenta tabelas, listas de tarefas (<code class="curto">- [ ]</code>) e menções. <a href="https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Markdown marca o papel do texto. Número é ordem, nível é hierarquia, e o link diz aonde leva.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Plain text that becomes a page. Markdown marks the text&#x27;s role. Numbers mean order, levels mean hierarchy, and a link says where it goes.</p>
     </section>
@@ -134,7 +134,7 @@
       <h2 id="c1">O README em 30 segundos</h2>
       <p class="caso">Uma família nova chegou ao bairro e abriu o repositório do guia. Ficou 30 segundos e fechou. O README dizia só: “Projeto do guia. Em construção. Obrigado a todos”.</p>
       <h3>A ideia</h3>
-      <p>O <strong>README</strong> é a porta do projeto: aparece logo abaixo da lista de arquivos. Em meio minuto ele responde quatro perguntas: <strong>o que é</strong>, <strong>para quem serve</strong>, <strong>como usar</strong> e <strong>como ajudar ou pedir ajuda</strong>. O resto (história, decisões, detalhes) vai para outras páginas, com link. Links para arquivos do próprio repositório são <strong>relativos</strong> (<code>docs/mapa.md</code>): funcionam em qualquer branch e em cópias.</p>
+      <p>O <strong>README</strong> é a porta do projeto: aparece logo abaixo da lista de arquivos. Em meio minuto ele responde quatro perguntas: <strong>o que é</strong>, <strong>para quem serve</strong>, <strong>como usar</strong> e <strong>como ajudar ou pedir ajuda</strong>. O resto (história, decisões, detalhes) vai para outras páginas, com link. Links para arquivos do próprio repositório são <strong>relativos</strong> (<code class="curto">docs/mapa.md</code>): funcionam em qualquer branch e em cópias.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Link relativo</dt><dd>Endereço a partir do arquivo atual, sem o https do site.</dd></div>
@@ -144,19 +144,19 @@
       <ol class="pratica">
         <li><strong>O Jão quer cortar o README antigo. O que fica na porta e o que vai para outra página?</strong> O critério é a pergunta de quem <strong>acabou de chegar</strong>. Ata e regulamento importam, mas para outra pessoa, em outro momento.</li>
         <li><strong>Escreva o README do guia. Precisa responder às quatro perguntas.</strong> Quatro perguntas respondidas e nenhum parágrafo sobrando. Repare no texto da imagem: ele descreve a cena, não diz “imagem da praça”.</li>
-        <li><strong>Você está escrevendo em <code>docs/horta.md</code> e quer apontar para <code>README.md</code>, que está na raiz. Qual link funciona?</strong> O caminho relativo sai <strong>do arquivo em que você está</strong>. <code>../</code> sobe uma pasta; o nome da pasta desce.</li>
+        <li><strong>Você está escrevendo em <code class="curto">docs/horta.md</code> e quer apontar para <code class="curto">README.md</code>, que está na raiz. Qual link funciona?</strong> O caminho relativo sai <strong>do arquivo em que você está</strong>. <code class="curto">../</code> sobe uma pasta; o nome da pasta desce.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>O GitHub mostra o README que estiver em <code>.github/</code>, na raiz ou em <code>docs/</code>, nessa ordem. O ícone de lista no alto do arquivo abre o sumário montado com os seus títulos. <a href="https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">Ver na documentação do GitHub</a></p>
+      <p>O GitHub mostra o README que estiver em <code class="curto">.github/</code>, na raiz ou em <code class="curto">docs/</code>, nessa ordem. O ícone de lista no alto do arquivo abre o sumário montado com os seus títulos. <a href="https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> O README responde em 30 segundos: o que é, para quem, como usar, como ajudar.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> The README in 30 seconds. The README answers in 30 seconds: what it is, who it&#x27;s for, how to use it, how to help.</p>
     </section>
     <section class="folha capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 2.3</p>
       <h2 id="c2">Cada coisa no seu galho</h2>
-      <p class="caso">O guia cresceu. Na raiz há 31 arquivos: <code>mapa2.md</code>, <code>foto (1).jpg</code>, <code>REGRAS.txt</code>, <code>NÃO MEXER.md</code>. Quem quer ajudar pergunta sempre as mesmas coisas: posso copiar? como contribuo? achei uma falha séria, conto onde?</p>
+      <p class="caso">O guia cresceu. Na raiz há 31 arquivos: <code class="curto">mapa2.md</code>, <code class="curto">foto (1).jpg</code>, <code class="curto">REGRAS.txt</code>, <code class="curto">NÃO MEXER.md</code>. Quem quer ajudar pergunta sempre as mesmas coisas: posso copiar? como contribuo? achei uma falha séria, conto onde?</p>
       <h3>A ideia</h3>
-      <p>Alguns nomes de arquivo o GitHub <strong>reconhece</strong> e mostra na hora certa. <code>LICENSE</code> diz o que os outros podem fazer. <code>CONTRIBUTING.md</code> ensina a contribuir. <code>CODE_OF_CONDUCT.md</code> diz como as pessoas se tratam. <code>SECURITY.md</code> diz como avisar de uma falha sem expô-la. A pasta <code>.github/</code> guarda <strong>modelos</strong> de issue e de pull request. O resto se organiza por assunto, com nomes minúsculos, sem espaço nem acento.</p>
+      <p>Alguns nomes de arquivo o GitHub <strong>reconhece</strong> e mostra na hora certa. <code class="curto">LICENSE</code> diz o que os outros podem fazer. <code class="curto">CONTRIBUTING.md</code> ensina a contribuir. <code class="curto">CODE_OF_CONDUCT.md</code> diz como as pessoas se tratam. <code class="curto">SECURITY.md</code> diz como avisar de uma falha sem expô-la. A pasta <code class="curto">.github/</code> guarda <strong>modelos</strong> de issue e de pull request. O resto se organiza por assunto, com nomes minúsculos, sem espaço nem acento.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Modelo (template)</dt><dd>Texto que já aparece preenchido quando alguém abre uma issue ou um pull request.</dd></div>
@@ -164,8 +164,8 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Quem responde a cada pergunta?</strong> Falha de segurança <strong>não</strong> vira issue pública: ela ensinaria o caminho a quem quer abusar antes de haver conserto. O <code>SECURITY.md</code> indica um canal reservado.</li>
-        <li><strong>Arrume a casa: crie o <code>CONTRIBUTING.md</code>, ligue-o ao README e tire da raiz o arquivo que ninguém entende.</strong> Apagar um arquivo também é uma mudança e também vira commit. Como o histórico guarda a versão antiga, não é preciso ter medo de limpar.</li>
+        <li><strong>Quem responde a cada pergunta?</strong> Falha de segurança <strong>não</strong> vira issue pública: ela ensinaria o caminho a quem quer abusar antes de haver conserto. O <code class="curto">SECURITY.md</code> indica um canal reservado.</li>
+        <li><strong>Arrume a casa: crie o <code class="curto">CONTRIBUTING.md</code>, ligue-o ao README e tire da raiz o arquivo que ninguém entende.</strong> Apagar um arquivo também é uma mudança e também vira commit. Como o histórico guarda a versão antiga, não é preciso ter medo de limpar.</li>
         <li><strong>Complete o modelo de pull request do guia, que já aparece preenchido para quem contribui.</strong> Esse arquivo mora em <code>.github/pull_request_template.md</code>. Um modelo curto é preenchido; um modelo com 20 campos é apagado sem ler.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
@@ -187,11 +187,11 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>O Chico recebeu este texto. Em que pontos ele vai travar ou errar?</strong> Ser curto não é defeito. O problema é faltar justamente o que o leitor não tem como adivinhar.</li>
-        <li><strong>Reescreva <code>sugerir.md</code> para passar no teste do Chico e publique a mudança. O Chico vai testar.</strong> Documentação se testa como código: alguém que não a escreveu segue o texto, e cada pergunta que surgir é um defeito do texto.</li>
+        <li><strong>Reescreva <code class="curto">sugerir.md</code> para passar no teste do Chico e publique a mudança. O Chico vai testar.</strong> Documentação se testa como código: alguém que não a escreveu segue o texto, e cada pergunta que surgir é um defeito do texto.</li>
         <li><strong>O Chico testou e disse: “no passo 2 eu não sabia o que era a <em>prévia</em>”. O que fazer com esse retorno?</strong> Toda pergunta repetida é um pedido de documentação. Conserte o texto uma vez em vez de responder dez.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Projetos maiores ligam um arquivo de contribuição a isso: o GitHub mostra um link para o <code>CONTRIBUTING.md</code> sempre que alguém abre uma issue ou um pull request. <a href="https://docs.github.com/pt/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors">Ver na documentação do GitHub</a></p>
+      <p>Projetos maiores ligam um arquivo de contribuição a isso: o GitHub mostra um link para o <code class="curto">CONTRIBUTING.md</code> sempre que alguém abre uma issue ou um pull request. <a href="https://docs.github.com/pt/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Instrução boa diz o que é preciso, um passo por vez, como conferir e o que fazer se travar.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> The Chico test. Good instructions say what you need, one step at a time, how to check and what to do if stuck.</p>
     </section>

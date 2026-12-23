@@ -87,10 +87,10 @@ function galhos(R) {
   const ids = new Map(); let k = 0;
   const outros = nomes.filter(n => n !== 'main').map(n => ({ n, cs: R_.historico(R, n).filter(c => !main.includes(c)).reverse() }));
   const todos = [...new Set([...main, ...outros.flatMap(o => o.cs)])].sort((a, b) => a.n - b.n);
-  const PX = 46, alt = 40;
+  const alt = 40, PX = Math.min(84, Math.max(46, Math.floor(560 / todos.length)));
   todos.forEach(c => ids.set(c.id, { x: 26 + PX * k++, y: 22 }));
   outros.forEach((o, i) => o.cs.forEach(c => { ids.get(c.id).y = 22 + alt * (i + 1); }));
-  const W = Math.max(280, 26 + PX * Math.max(1, k) + 130), H = 44 + alt * outros.length;
+  const W = Math.max(200, 26 + PX * Math.max(1, k) + 130), H = 44 + alt * outros.length;
   const arestas = [], contas = [], rotulos = [];
   for (const c of todos) for (const p of c.pais) {
     const a = ids.get(p), b = ids.get(c.id); if (!a) continue;
@@ -278,7 +278,7 @@ export function montarMesa(ex) {
       h('p', { class: 'nota-tit' }, 'Checks'), h('ul', { class: 'checks' }, cks.map(c => h('li', { class: c.ok ? 'ok' : 'nao' }, h('span', { class: 'ck-m', 'aria-hidden': 'true' }, c.ok ? '✓' : '✕'), h('b', {}, CHECKS[c.id]()), ' ', c.ok ? L('passou', 'passed') : L('falhou', 'failed'), c.ok ? null : h('pre', { class: 'log', tabindex: '0', 'aria-label': L('Registro do check', 'Check log') }, c.id === 'links' ? c.det.map(d => L(`ERRO link não encontrado: ${d}`, `ERROR link not found: ${d}`)).join('\n') : c.id === 'segredos' ? c.det.map(d => L(`ERRO chave de acesso no arquivo ${d}`, `ERROR access key in file ${d}`)).join('\n') : c.det.map(d => L(`ERRO marca de conflito em ${d}`, `ERROR conflict marker in ${d}`)).join('\n'))))),
       pr.revisoes.length || (pr.vereditos || []).length ? [h('p', { class: 'nota-tit' }, L('Revisões', 'Reviews')), h('ul', { class: 'revs' }, pr.revisoes.map(r => h('li', { class: `rv-${r.tipo}` }, h('b', {}, `${NOMES(r.quem)} ${VER[r.tipo]()}`), r.texto ? `: ${r.texto}` : '')))] : null,
       pode.has('revisar') && pr.estado === 'aberto' && pr.autor !== 'voce' ? h('section', { class: 'forma' }, h('p', { class: 'nota-tit' }, L('Sua revisão', 'Your review')), caixa(L('Resumo da revisão', 'Review summary'), campo(`rev-${pr.n}`, { rows: '3' }, true), novoId('rv')), h('div', { class: 'acoes' }, [['aprovar', L('Aprovar', 'Approve')], ['pedir', L('Pedir mudanças', 'Request changes')], ['comentar', L('Só comentar', 'Just comment')]].map(([v, r]) => botao(r, () => fazer({ tipo: 'revisar', pr: pr.n, veredito: v, texto: guardado[`rev-${pr.n}`] || '' }, { depois: () => { guardado[`rev-${pr.n}`] = ''; } }), v === 'aprovar' ? 'barro' : 'palha', `v-${v}`)))) : null,
-      aberto ? h('section', { class: 'integra' }, h('p', { class: 'nota-tit' }, L('Integrar na main', 'Merge into main')),
+      aberto && !pode.has('integrar') && !imp.length && !(atr && pode.has('atualizar')) && pr.estado !== 'rascunho' ? h('p', { class: 'small' }, L('O merge deste PR fica com quem cuida do projeto.', 'Merging this PR is up to the project\'s maintainers.')) : aberto ? h('section', { class: 'integra' }, h('p', { class: 'nota-tit' }, L('Integrar na main', 'Merge into main')),
         imp.length ? h('ul', { class: 'imps' }, imp.map(i => h('li', {}, MOTIVOS[`imp_${i}`]()))) : h('p', { class: 'small' }, L('Nada impede a integração. A decisão é sua.', 'Nothing blocks the merge. The decision is yours.')),
         atr ? h('p', { class: 'small' }, L(`A main andou ${atr} commit${atr > 1 ? 's' : ''} desde que esta branch nasceu.`, `main has moved ${atr} commit${atr > 1 ? 's' : ''} since this branch was created.`)) : null,
         h('div', { class: 'acoes' }, atr && pode.has('atualizar') ? botao(L('Atualizar a branch com a main', 'Update branch with main'), () => fazer({ tipo: 'atualizarRamo', pr: pr.n }), 'palha', 'atualizar') : null,

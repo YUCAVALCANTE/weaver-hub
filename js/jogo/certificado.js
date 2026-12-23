@@ -22,24 +22,25 @@ export function telaCertificado(C, raiz) {
   const st = E.estado();
   const total = C.ordem.length;
   const feitas = C.ordem.filter(id => st.missoes[id]?.concluida).length;
-  const voltar = h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarEstante'));
+  const voltar = h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante'));
   const titulo = L('Certificado', 'Certificate');
 
-  const espera = () => h('div', { class: 'no-galho', 'aria-hidden': 'true' }, h('img', { class: 'ng-ave', src: 'img/weaver.webp', alt: '', width: 292, height: 250 }), h('img', { class: 'ng-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 }));
   const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
-  if (feitas === total && projetoFalta) {
+  if (feitas < total || projetoFalta) {
+    document.body.classList.add('na-savana');
+    const faltaSo = feitas === total;
+    const passo = (feito, texto) => h('li', { class: feito ? 'feito' : '' }, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', {}, texto, h('span', { class: 'visualmente-oculto' }, feito ? L(' (feito)', ' (done)') : L(' (falta)', ' (to do)'))));
     limpar(raiz).append(h('article', { class: 'pagina-cert pagina-espera envelope' }, voltar,
-      h('p', { class: 'sobre' }, 'Weaver.hub'), h('h1', { tabindex: '-1' }, titulo),
-      h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project'))), espera()));
-    return;
-  }
-  if (feitas < total) {
-    limpar(raiz).append(h('article', { class: 'pagina-cert pagina-espera envelope' }, voltar,
-      h('p', { class: 'sobre' }, 'Weaver.hub'), h('h1', { tabindex: '-1' }, titulo),
-      h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
-      h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/' }, L('Seguir a jornada', 'Continue the journey'))), espera()));
+      h('div', { class: 'espera-in' },
+        h('div', { class: 'espera-tx' }, h('p', { class: 'sobre' }, 'Weaver.hub'), h('h1', { tabindex: '-1' }, titulo),
+          h('p', { class: 'lead' }, faltaSo ? L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)
+            : L('Ele sai quando as missões e o projeto final estiverem prontos.', 'It comes out once the missions and the final project are done.')),
+          h('ul', { class: 'espera-passos objetivos-lista' }, passo(faltaSo, L(`${feitas} de ${total} missões`, `${feitas} of ${total} missions`)), C.projeto ? passo(!projetoFalta, L('Projeto final aprovado', 'Final project passed')) : null),
+          h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
+          h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: faltaSo ? '#/projeto' : '#/' }, faltaSo ? L('Fazer o projeto final', 'Do the final project') : L('Seguir a jornada', 'Continue the journey')))),
+        h('div', { class: 'cert-previa', 'aria-hidden': 'true' }, h('p', { class: 'cert-marca' }, 'Code Fauna · Weaver.hub'), h('p', { class: 'cp-tit' }, L('Certificado de conclusão', 'Certificate of completion')), h('p', { class: 'cp-linha' }, L('Certificamos que', 'This certifies that')),
+          h('p', { class: 'cp-nome' }), h('div', { class: 'cp-barra' }, h('i', { style: `width:${Math.max(4, Math.round(feitas / total * 100))}%` })), h('p', { class: 'cp-linha' }, L(`${feitas} de ${total} faixas tecidas`, `${feitas} of ${total} bands woven`)))),
+      h('div', { class: 'no-galho', 'aria-hidden': 'true' }, h('img', { class: 'ng-ave', src: 'img/weaver.webp', alt: '', width: 292, height: 250 }), h('img', { class: 'ng-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 }))));
     return;
   }
 

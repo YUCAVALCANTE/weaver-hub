@@ -27,7 +27,7 @@ def e(s):
 
 
 def rico(s):
-    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
+    s = re.sub(r"`([^`]+)`", lambda m: f'<code class="curto">{m[1]}</code>' if len(m[1]) <= 26 else f"<code>{m[1]}</code>", e(s))
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     return re.sub(r"\*([^*\s][^*]*)\*", r"<em>\1</em>", s)
 

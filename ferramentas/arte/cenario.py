@@ -13,7 +13,7 @@ def ninho(k, estado, seed=1):
     R = random.Random(seed * 31 + 5); y1 = [16, 42, 68, 96, 142][estado]
     s = l('M0 -28 C3 -18 -3 -8 0 4', '#8a5a20', 5.5) + l('M0 -28 C-4 -16 4 -8 1 4', '#e8c46a', 2.2)
     if estado < 4:
-        s += f'<path d="{FORMA}" fill="#fff3d6" fill-opacity=".55" stroke="#8a5a20" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>'
+        s += f'<path d="{FORMA}" fill="#fff1d0" fill-opacity=".96" stroke="#8a5a20" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>'
     s += f'<clipPath id="{k}-c"><rect x="-70" y="-30" width="140" height="{y1+30}"/></clipPath><g clip-path="url(#{k}-c)">' + peca(k, FORMA, '#c08b3a')
     s += f'<clipPath id="{k}-f"><path d="{FORMA}"/></clipPath><g clip-path="url(#{k}-f)">'
     for i in range(15):
@@ -81,18 +81,18 @@ def mapa(k='wm'):
     f += ''.join(liga(x, y0, y-78) for (x, y), y0 in zip(P, (576, 566, 574, 564, 292, 268, 260, 290, 268, 260)))
     return W, H, f, P
 def mapa_celular(k='wc'):
-    cw = 390; hs = [330, 330, 520, 520]; y0 = 190; ch = y0 + sum(hs) + 330; base = ch - 270
+    cw = 390; hs = [330, 330, 546, 546]; y0 = 190; ch = y0 + sum(hs) + 330; base = ch - 270
     g = defs(k) + ceu(k, cw, ch) + morros(k, cw, ch, base); Q, CA = [], []; y = y0; galhos = atras = cor = ''
     galhos += peca(k, f'M176 120 H214 C210 {ch*.4:.0f} 216 {ch*.7:.0f} 214 {base-60} C216 {base-20} 230 {base+4} 268 {base+20} C250 {base+32} 230 {base+28} 216 {base+24} C206 {base+42} 184 {base+42} 176 {base+26} C160 {base+32} 140 {base+32} 122 {base+20} C160 {base+4} 174 {base-20} 176 {base-60} C174 {ch*.7:.0f} 180 {ch*.4:.0f} 176 120Z', MA)
     for i, n in enumerate((2, 2, 3, 3)):
         b = y + 62; CA.append((195, y + 14))
         galhos += peca(k, f'M28 {b-4} C20 {b+2} 24 {b+10} 34 {b+10} C90 {b+16} 150 {b+16} 178 {b+42} H212 C240 {b+16} 300 {b+16} 356 {b+10} C366 {b+10} 370 {b+2} 362 {b-4} C300 {b+2} 240 {b} 208 {b+12} H182 C150 {b} 90 {b+2} 28 {b-4}Z', MA)
-        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+306)] if n == 3 else []); Q += pts
+        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+332)] if n == 3 else []); Q += pts
         if n == 3:
-            d = f'M202 {b+246} C230 {b+214} 290 {b+206} 352 {b+202} C364 {b+202} 366 {b+212} 356 {b+215} C300 {b+222} 250 {b+236} 198 {b+290}Z'
+            d = f'M202 {b+272} C230 {b+240} 290 {b+232} 352 {b+228} C364 {b+228} 366 {b+238} 356 {b+241} C300 {b+248} 250 {b+262} 198 {b+316}Z'
             if i == 3: d = re.sub(r'(\d+) (\d+(?:\.\d+)?)', lambda m: f'{390-int(m[1])} {m[2]}', d)
             atras += peca(k, d, MA)
-        cor += ''.join(liga(q[0], b + 8 if q[1] < b+200 else b+212, q[1]-72) for q in pts)
+        cor += ''.join(liga(q[0], b + 8 if q[1] < b+200 else b+238, q[1]-72) for q in pts)
         y += hs[i]
     return cw, ch, g + atras + galhos + folhas(k, 195, 112, 380, 8) + cor + tufos(cw, base+40, ch-10, 14), Q, CA, base
 
@@ -127,3 +127,35 @@ def galho_palco(k):
     s = defs(k) + peca(k, 'M8 40 C6 32 14 28 26 29 C120 34 210 26 300 24 C360 22 400 18 460 12 V78 C400 66 350 62 300 60 C210 56 120 52 24 50 C14 50 9 46 8 40Z', MA)
     s += palha(lambda i, r: f'M{r.uniform(20, 300):.0f} {r.uniform(33, 50):.0f} q{r.uniform(20, 50):.0f} {r.uniform(-3, 3):.0f} {r.uniform(60, 120):.0f} {r.uniform(-3, 2):.0f}', 12, ['#a4743c', '#5a3514', '#c08c4e'], (1.4, 2.4), 9, .75)
     return s
+
+def galho_esquerda(k):
+    """galho que entra pela esquerda da janela e afina para a direita"""
+    s = defs(k) + peca(k, 'M-20 6 C80 20 180 30 300 34 C400 38 500 34 596 36 C610 36 612 52 598 53 C480 60 340 64 220 62 C120 62 50 62 -20 70Z', MA)
+    return s + palha(lambda i, r: f'M{r.uniform(10, 420):.0f} {r.uniform(36, 54):.0f} q{r.uniform(20, 50):.0f} {r.uniform(-3, 3):.0f} {r.uniform(60, 120):.0f} {r.uniform(-2, 3):.0f}', 12, ['#a4743c', '#5a3514', '#c08c4e'], (1.4, 2.4), 9, .75)
+def trama(n=192, p=24):
+    """palha trançada em cesto, clara, para o fundo das colunas do quadro; repete a cada 144"""
+    s = f'<rect width="{n}" height="{n}" fill="#efd9a6"/>'
+    R = random.Random(4); tons = {}
+    for i in range(n // p + 1):
+        for j in range(n // p + 1):
+            c = tons.setdefault((i % 6, j % 6), R.choice(['#f3deae', '#f6e4b9', '#eed7a2', '#f1dba8']))
+            x, y = i*p, j*p
+            if ((i % 6) + (j % 6)) % 2:
+                s += f'<rect x="{x-2}" y="{y+2}" width="{p+4}" height="{p-4}" rx="5" fill="{c}" stroke="#dcbf80" stroke-width="1.4"/><path d="M{x+2} {y+9} h{p-4} M{x+2} {y+15} h{p-4}" stroke="#e2c88e" stroke-width="1.2"/>'
+            else:
+                s += f'<rect x="{x+2}" y="{y-2}" width="{p-4}" height="{p+4}" rx="5" fill="{c}" stroke="#dcbf80" stroke-width="1.4"/><path d="M{x+9} {y+2} v{p-4} M{x+15} {y+2} v{p-4}" stroke="#e2c88e" stroke-width="1.2"/>'
+    return s
+def arruma_cena(t):
+    """a cena da ementa, com os ninhos pendurados em galhos de ponta redonda (e não na folhagem) e o chão passando da borda"""
+    def troca(a, b):
+        nonlocal t
+        assert t.count(a) == 1, (t.count(a), a[:60])
+        t = t.replace(a, b)
+    troca('M0 640 C200', 'M-40 640 C200'); troca('1400 556 1440 566 L1440 900 L0 900Z', '1400 556 1490 566 L1490 900 L-40 900Z')
+    troca('M0 720 C260', 'M-40 720 C260'); troca('1220 700 1440 680 L1440 900 L0 900Z', '1220 700 1490 680 L1490 900 L-40 900Z')
+    troca('M1150 900 C1146 800 1150 700 1140 620 C1120 560 1080 520 1010 500 L1018 482 C1090 500 1130 530 1150 570 C1150 510 1138 460 1110 420 L1128 410 C1160 456 1172 510 1168 570 C1190 520 1240 486 1310 470 L1314 488 C1250 504 1200 546 1186 610 C1180 700 1188 800 1196 900Z',
+          'M1150 900 C1146 800 1150 700 1140 630 C1112 572 1066 540 990 524 C974 521 976 504 992 506 C1062 514 1112 536 1142 568 C1144 520 1132 460 1110 420 L1140 410 C1166 456 1174 510 1172 562 C1206 526 1300 498 1398 492 C1414 491 1416 508 1400 511 C1310 524 1206 556 1188 630 C1180 700 1188 800 1196 900Z')
+    troca('M1146 728 C1060 720 920 722 760 736 L758 752 C920 740 1060 738 1150 744Z', 'M1146 726 C1060 718 920 720 768 733 C750 735 751 753 769 752 C920 741 1060 739 1150 746Z')
+    for a, x, y, e in (('translate(1050 468) scale(0.9)', 1052, 535, .74), ('translate(1240 466) scale(0.85)', 1296, 525, .84), ('translate(1350 456) scale(0.75)', 1378, 510, .7), ('translate(1150 486) scale(1.0)', 1226, 548, .66)):
+        troca(a, f'translate({x} {y}) scale({e})')
+    return t

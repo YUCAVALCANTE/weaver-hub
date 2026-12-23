@@ -120,8 +120,8 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Segura o PR ou é detalhe?</strong> Escreva <code>nit:</code> ou “detalhe:” antes do que é só gosto. Quem recebe sabe na hora o que é obrigatório.</li>
-        <li><strong>PR do Chico: “Acrescenta a farmácia”. Marque só o que <strong>segura</strong>.</strong> “Farmacia” sem acento merece um <code>detalhe:</code>; não segura. Já o 192 trocado por 129 é o tipo de erro que passa quando o olho está ocupado com o acento.</li>
+        <li><strong>Segura o PR ou é detalhe?</strong> Escreva <code class="curto">nit:</code> ou “detalhe:” antes do que é só gosto. Quem recebe sabe na hora o que é obrigatório.</li>
+        <li><strong>PR do Chico: “Acrescenta a farmácia”. Marque só o que <strong>segura</strong>.</strong> “Farmacia” sem acento merece um <code class="curto">detalhe:</code>; não segura. Já o 192 trocado por 129 é o tipo de erro que passa quando o olho está ocupado com o acento.</li>
         <li><strong>O PR tem 38 arquivos. Você tem 20 minutos. O que fazer?</strong> Aprovar é assinar embaixo. Se você só leu uma parte, <strong>diga qual</strong>: “revisei só os mapas”.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
@@ -142,10 +142,10 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Antes de comentar, a caixa de notificações do Chico. O que cada aviso pede?</strong> Pedido de revisão, <code>@menção</code> e resposta no <strong>seu</strong> PR têm alguém esperando. O resto é leitura. Em cada conversa, <strong>Unsubscribe</strong> silencia; em <strong>Watch</strong>, no alto do repositório, você escolhe se quer saber de tudo ou só do que o envolve.</li>
+        <li><strong>Antes de comentar, a caixa de notificações do Chico. O que cada aviso pede?</strong> Pedido de revisão, <code class="curto">@menção</code> e resposta no <strong>seu</strong> PR têm alguém esperando. O resto é leitura. Em cada conversa, <strong>Unsubscribe</strong> silencia; em <strong>Watch</strong>, no alto do repositório, você escolhe se quer saber de tudo ou só do que o envolve.</li>
         <li><strong>Qual comentário ajuda mais?</strong> Gentileza e clareza andam juntas: o mais gentil é poupar a pessoa de adivinhar.</li>
         <li><strong>Revise o PR do Chico: comente as linhas com problema, dê o veredito, confira a correção e integre.</strong> O check achou o link quebrado; a rampa, só você achou. Nenhum robô sabia que aquela linha importava. E você <strong>voltou</strong> para ler a correção antes de aprovar.</li>
-        <li><strong>Sugira a correção pronta. No GitHub, um bloco <code>suggestion</code> vira um botão para o autor aceitar.</strong> O autor toca em <strong>Commit suggestion</strong> e está feito, com crédito para os dois. O bloco <strong>substitui a linha inteira</strong> comentada, então escreva a linha completa.</li>
+        <li><strong>Sugira a correção pronta. No GitHub, um bloco <code class="curto">suggestion</code> vira um botão para o autor aceitar.</strong> O autor toca em <strong>Commit suggestion</strong> e está feito, com crédito para os dois. O bloco <strong>substitui a linha inteira</strong> comentada, então escreva a linha completa.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Passe o mouse numa linha do diff e toque no <strong>+</strong> para comentar. <strong>Start a review</strong> junta os comentários num aviso só, em vez de mandar um por um. <a href="https://docs.github.com/pt/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request">Ver na documentação do GitHub</a></p>
@@ -157,7 +157,7 @@
       <h2 id="c2">Quando dois mexem na mesma palha</h2>
       <p class="caso">O Chico mudou a feira para as 7h. A Bia, no mesmo dia, escreveu na mesma linha que ela agora tem música. Quando fui juntar, o Git parou e perguntou: “qual das duas?”. Ele fez certo em perguntar.</p>
       <h3>A ideia</h3>
-      <p>O Git junta sozinho mudanças em lugares <strong>diferentes</strong>. Quando as duas mexem no <strong>mesmo trecho</strong>, ele marca um <strong>conflito</strong>: entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> e <code>=======</code> está um lado; entre <code>=======</code> e <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, o outro. Resolver não é escolher um vencedor: é escrever o texto que cumpre <strong>as duas intenções</strong>, e apagar as marcas.</p>
+      <p>O Git junta sozinho mudanças em lugares <strong>diferentes</strong>. Quando as duas mexem no <strong>mesmo trecho</strong>, ele marca um <strong>conflito</strong>: entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> e <code class="curto">=======</code> está um lado; entre <code class="curto">=======</code> e <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, o outro. Resolver não é escolher um vencedor: é escrever o texto que cumpre <strong>as duas intenções</strong>, e apagar as marcas.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Conflito</dt><dd>Duas mudanças no mesmo trecho, que só uma pessoa consegue juntar.</dd></div>
@@ -166,8 +166,8 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Resolva o conflito sem perder o que o Chico <strong>e</strong> a Bia quiseram dizer.</strong> Os atalhos ajudam, mas aqui nenhum bastava: “ficar com os dois” deixaria duas frases que se contradizem. Quem resolve precisa <strong>ler o motivo</strong> de cada lado.</li>
-        <li><strong>Num PR, o Chico renomeou <code>horta.md</code> para <code>jardim.md</code>. Em outro, a Bia criou uma página com link para <code>horta.md</code>. O Git juntou os dois sem conflito. Está tudo bem?</strong> Cada PR estava certo sozinho; juntos, quebram. É por isso que se atualiza a branch e se roda o check <strong>da combinação</strong>.</li>
-        <li><strong>Na hora de integrar, há três formas. Qual combina com cada caso?</strong> <strong>Merge commit</strong> guarda tudo e marca a junção. <strong>Squash</strong> aperta o PR num commit só. <strong>Rebase</strong> refaz os commits no fim da <code>main</code>, com novos SHAs, sem a junção. Combine uma forma com a equipe.</li>
+        <li><strong>Num PR, o Chico renomeou <code class="curto">horta.md</code> para <code class="curto">jardim.md</code>. Em outro, a Bia criou uma página com link para <code class="curto">horta.md</code>. O Git juntou os dois sem conflito. Está tudo bem?</strong> Cada PR estava certo sozinho; juntos, quebram. É por isso que se atualiza a branch e se roda o check <strong>da combinação</strong>.</li>
+        <li><strong>Na hora de integrar, há três formas. Qual combina com cada caso?</strong> <strong>Merge commit</strong> guarda tudo e marca a junção. <strong>Squash</strong> aperta o PR num commit só. <strong>Rebase</strong> refaz os commits no fim da <code class="curto">main</code>, com novos SHAs, sem a junção. Combine uma forma com a equipe.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>No PR, <strong>Resolve conflicts</strong> abre um editor com as marcas; depois, <strong>Mark as resolved</strong> e <strong>Commit merge</strong>. Conflitos mais complicados, como arquivo apagado de um lado e editado do outro, pedem o Git no computador. <a href="https://docs.github.com/pt/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github">Ver na documentação do GitHub</a></p>
@@ -188,7 +188,7 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Leia a resposta da associação. O que é verdade?</strong> “Incompatíveis” era só no texto. Nos fatos, eles se completam.</li>
-        <li><strong>Leve as duas intenções para a <code>main</code>: revise, integre uma, atualize a outra e resolva o conflito.</strong> Duas propostas “rivais” viraram uma página melhor que as duas. E a aprovação do segundo PR veio <strong>depois</strong> da resolução, porque ela é a versão que foi para a <code>main</code>.</li>
+        <li><strong>Leve as duas intenções para a <code class="curto">main</code>: revise, integre uma, atualize a outra e resolva o conflito.</strong> Duas propostas “rivais” viraram uma página melhor que as duas. E a aprovação do segundo PR veio <strong>depois</strong> da resolução, porque ela é a versão que foi para a <code class="curto">main</code>.</li>
         <li><strong>Justifique a decisão para a Bia e o Chico, em um comentário.</strong> Daqui a um ano, alguém vai perguntar por que ficou assim. A resposta estará aqui, com a fonte.</li>
       </ol>
       <h3>No GitHub de verdade</h3>

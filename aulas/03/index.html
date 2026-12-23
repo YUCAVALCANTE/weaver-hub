@@ -126,7 +126,7 @@
         <li><strong>Na lista de issues, só aparece o título. Qual deles faz a pessoa certa abrir?</strong> Título é para ser <strong>achado</strong>: daqui a um mês, alguém vai buscar por “telefone” ou “posto”.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Aba <strong>Issues</strong> › <strong>New issue</strong>. No texto, <code>@nome</code> avisa uma pessoa e <code>#12</code> cria um link para a issue ou o pull request 12. Dá para arrastar uma imagem para dentro do campo; antes, veja se ela não mostra dado pessoal. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/creating-an-issue">Ver na documentação do GitHub</a></p>
+      <p>Aba <strong>Issues</strong> › <strong>New issue</strong>. No texto, <code class="curto">@nome</code> avisa uma pessoa e <code class="curto">#12</code> cria um link para a issue ou o pull request 12. Dá para arrastar uma imagem para dentro do campo; antes, veja se ela não mostra dado pessoal. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/creating-an-issue">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Issue boa: onde, o que era esperado, o que acontece e quem é afetado. Uma coisa por issue.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> “The map is terrible!!!”. A good issue: where, what was expected, what happens and who is affected. One thing per issue.</p>
     </section>
@@ -144,11 +144,11 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Compare os relatos. O que há em comum entre os casos que falham?</strong> Duas colunas despistam: horário e aparelho variam dos dois lados. Só o caminho separa <strong>todos</strong> os que falham de <strong>todos</strong> os que funcionam.</li>
-        <li><strong>O Chico fechou a issue #11 cedo demais. Ache a causa nos arquivos, conte-a na própria #11 e reabra a issue.</strong> No GitHub, <code>Mapa.md</code> e <code>mapa.md</code> são nomes <strong>diferentes</strong>. No Windows e no Mac, em geral, dá na mesma, e por isso muita gente só descobre depois de publicar. Este é o “aqui funciona” mais comum que existe.</li>
+        <li><strong>O Chico fechou a issue #11 cedo demais. Ache a causa nos arquivos, conte-a na própria #11 e reabra a issue.</strong> No GitHub, <code class="curto">Mapa.md</code> e <code class="curto">mapa.md</code> são nomes <strong>diferentes</strong>. No Windows e no Mac, em geral, dá na mesma, e por isso muita gente só descobre depois de publicar. Este é o “aqui funciona” mais comum que existe.</li>
         <li><strong>No seu relato, separe o que você <strong>viu</strong> do que você <strong>acha</strong>.</strong> Hipótese é bem-vinda, desde que <strong>escrita como hipótese</strong>. Quem for resolver testa a sua ideia sem tomar palpite por fato.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Uma issue fechada pode ser <strong>reaberta</strong> (<strong>Reopen issue</strong>). E procure antes de abrir: a caixa de busca da aba Issues aceita <code>is:issue mapa</code>, que inclui as fechadas. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests">Ver na documentação do GitHub</a></p>
+      <p>Uma issue fechada pode ser <strong>reaberta</strong> (<strong>Reopen issue</strong>). E procure antes de abrir: a caixa de busca da aba Issues aceita <code class="curto">is:issue mapa</code>, que inclui as fechadas. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> “Aqui funciona” não encerra a conversa: pergunte o que há de diferente e escreva os passos.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Works for me. “Works for me” doesn&#x27;t end the conversation: ask what&#x27;s different and write down the steps.</p>
     </section>
@@ -161,14 +161,14 @@
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Triagem</dt><dd>Passar por cada item novo decidindo o próximo passo.</dd></div>
-          <div><dt>Formulário de issue</dt><dd>Arquivo em <code>.github/ISSUE_TEMPLATE/</code> que vira campos para preencher.</dd></div>
-          <div><dt>YAML</dt><dd>Formato de texto feito de <code>nome: valor</code>, em que os espaços no começo da linha importam.</dd></div>
+          <div><dt>Formulário de issue</dt><dd>Arquivo em <code class="curto">.github/ISSUE_TEMPLATE/</code> que vira campos para preencher.</dd></div>
+          <div><dt>YAML</dt><dd>Formato de texto feito de <code class="curto">nome: valor</code>, em que os espaços no começo da linha importam.</dd></div>
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Faça a triagem das quatro issues abertas. Uma delas é de verdade e deve continuar aberta.</strong> O <strong>motivo</strong> do fechamento importa: “não planejada” e “concluída” contam histórias diferentes para quem busca depois. E a decisão sobre escopo saiu do README, não do humor de quem fez a triagem.</li>
         <li><strong>Vai fechar a #23 (feiras do país todo). Qual comentário deixar?</strong> Um não claro e gentil respeita mais do que um talvez eterno.</li>
-        <li><strong>Complete o formulário para que os próximos relatos já cheguem com o que você precisa.</strong> Dois campos obrigatórios resolvem as perguntas que você fazia toda segunda. Peça pouco: cada campo a mais espanta alguém. A etiqueta <code>bug</code> precisa já existir no repositório; se não existir, a issue abre sem ela. (Em repositório privado, o <code>required</code> não bloqueia o envio.)</li>
+        <li><strong>Complete o formulário para que os próximos relatos já cheguem com o que você precisa.</strong> Dois campos obrigatórios resolvem as perguntas que você fazia toda segunda. Peça pouco: cada campo a mais espanta alguém. A etiqueta <code class="curto">bug</code> precisa já existir no repositório; se não existir, a issue abre sem ela. (Em repositório privado, o <code class="curto">required</code> não bloqueia o envio.)</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Em <strong>Close issue</strong>, a seta ao lado do botão abre os motivos: concluída, não planejada ou duplicada. Os formulários aparecem quando alguém toca em <strong>New issue</strong>. <a href="https://docs.github.com/pt/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms">Ver na documentação do GitHub</a></p>

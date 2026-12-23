@@ -39,7 +39,7 @@ export function rico(o, tag = 'p', attrs = {}) {
   const el = h(tag, attrs);
   String(tx(o)).split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/).forEach(p => {
     if (/^\*\*[^*]+\*\*$/.test(p)) el.append(h('strong', {}, p.slice(2, -2)));
-    else if (/^`[^`]+`$/.test(p)) el.append(h('code', {}, p.slice(1, -1)));
+    else if (/^`[^`]+`$/.test(p)) el.append(h('code', { class: p.length <= 28 ? 'curto' : null }, p.slice(1, -1)));
     else if (/^\*[^*\s][^*]*\*$/.test(p)) el.append(h('em', {}, p.slice(1, -1)));
     else if (p) el.append(p);
   });

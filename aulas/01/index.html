@@ -110,7 +110,7 @@
     <section class="folha capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 1.1</p>
       <h2 id="c0">guia_final_v3_AGORA_VAI</h2>
-      <p class="caso">Oi! Eu sou o Weaver, tecelão desta acácia. A colônia tem um guia do bairro, e ele mora em sete arquivos: <code>guia_final</code>, <code>guia_final2</code>, <code>guia_final_v3_AGORA_VAI</code>… Ontem o Chico imprimiu o errado.</p>
+      <p class="caso">Oi! Eu sou o Weaver, tecelão desta acácia. A colônia tem um guia do bairro, e ele mora em sete arquivos: <code class="curto">guia_final</code>, <code class="curto">guia_final2</code>, <code class="curto">guia_final_v3_AGORA_VAI</code>… Ontem o Chico imprimiu o errado.</p>
       <h3>A ideia</h3>
       <p>Um <strong>repositório</strong> é uma pasta que se lembra de tudo. Em vez de copiar o arquivo a cada mudança, você guarda <strong>commits</strong>: fotos do projeto inteiro, com autor, data e uma mensagem dizendo o que mudou. O <strong>Git</strong> é a ferramenta que faz isso no computador; o <strong>GitHub</strong> é o lugar na internet onde o repositório fica para a equipe trabalhar junto.</p>
       <h3>Palavras novas</h3>
@@ -156,7 +156,7 @@
       <h2 id="c2">O histórico como detetive</h2>
       <p class="caso">Sou o Jão. Construo ninho de barro há muito tempo, e aprendi que parede torta tem história. O mapa do guia manda as pessoas pela ponte interditada. Antes de consertar, quero saber <strong>quando</strong> isso entrou e <strong>por quê</strong>. Nada de caça às bruxas: caça à causa.</p>
       <h3>A ideia</h3>
-      <p>Todo commit tem um identificador, o <strong>SHA</strong> (algo como <code>9f2c1ab</code>), e aponta para o commit anterior, o <strong>pai</strong> dele. Seguindo os pais, você volta no tempo. Duas perguntas resolvem quase tudo: “o que mudou neste arquivo?” (histórico do arquivo) e “de que commit veio <strong>esta linha</strong>?” (<strong>blame</strong>, que apesar do nome serve para achar contexto, não culpado).</p>
+      <p>Todo commit tem um identificador, o <strong>SHA</strong> (algo como <code class="curto">9f2c1ab</code>), e aponta para o commit anterior, o <strong>pai</strong> dele. Seguindo os pais, você volta no tempo. Duas perguntas resolvem quase tudo: “o que mudou neste arquivo?” (histórico do arquivo) e “de que commit veio <strong>esta linha</strong>?” (<strong>blame</strong>, que apesar do nome serve para achar contexto, não culpado).</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>SHA</dt><dd>O identificador único de um commit. No dia a dia, usam-se as primeiras letras e números.</dd></div>
@@ -165,7 +165,7 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Em qual commit a ponte entrou no caminho?</strong> Boas mensagens fazem o histórico responder sozinho. Se todas dissessem “ajustes”, você teria de abrir uma por uma.</li>
-        <li><strong>Agora leia o commit <code>c41d0be</code>. O que ele conta além de quem mexeu?</strong> O motivo muda o conserto. Só voltar a rota antiga resolveria a ponte e traria de volta os 10 minutos a mais. E note o cuidado: conclua só o que está <strong>escrito</strong> no histórico.</li>
+        <li><strong>Agora leia o commit <code class="curto">c41d0be</code>. O que ele conta além de quem mexeu?</strong> O motivo muda o conserto. Só voltar a rota antiga resolveria a ponte e traria de volta os 10 minutos a mais. E note o cuidado: conclua só o que está <strong>escrito</strong> no histórico.</li>
         <li><strong>Monte a investigação de um erro no guia, do primeiro passo ao último.</strong> Do sintoma à causa, e só depois ao conserto. Quem conserta antes de entender costuma trazer de volta um problema antigo.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
@@ -188,7 +188,7 @@
       <ol class="pratica">
         <li><strong>Desfaça o atalho da ponte sem perder o portão verde e sem apagar nada do histórico.</strong> O histórico tem agora quatro commits: criou, errou, melhorou, desfez. O revert tirou <strong>só</strong> a mudança do atalho, porque aquele commit tinha uma ideia só. É aqui que o commit atômico se paga.</li>
         <li><strong>O Chico pergunta: “por que não apagar o commit de uma vez?”. Qual é o melhor motivo, neste caso?</strong> Regra prática: no que é só seu, arrume à vontade; no que já foi compartilhado, <strong>some</strong> um commit que desfaz. Exceção importante: <strong>senha vazada</strong> não se resolve com revert, porque continua no histórico. Você cuida disso no mundo 9.</li>
-        <li><strong>Entraram arquivos que ninguém deveria guardar. Escreva o <code>.gitignore</code> para deixá-los de fora daqui em diante.</strong> Uma regra por linha. E um detalhe que pega muita gente: o <code>.gitignore</code> só vale para arquivos que <strong>ainda não</strong> entraram no histórico. Os que já entraram precisam ser removidos num commit. E se o <code>.env</code> tinha senha e foi para o GitHub, <strong>troque a senha primeiro</strong>: remover o arquivo não a tira do histórico (mundo 9).</li>
+        <li><strong>Entraram arquivos que ninguém deveria guardar. Escreva o <code class="curto">.gitignore</code> para deixá-los de fora daqui em diante.</strong> Uma regra por linha. E um detalhe que pega muita gente: o <code class="curto">.gitignore</code> só vale para arquivos que <strong>ainda não</strong> entraram no histórico. Os que já entraram precisam ser removidos num commit. E se o <code class="curto">.env</code> tinha senha e foi para o GitHub, <strong>troque a senha primeiro</strong>: remover o arquivo não a tira do histórico (mundo 9).</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Pull requests já integrados têm um botão <strong>Revert</strong>, que abre outro pull request com o desfazer. Ao criar um repositório, o campo <strong>Add .gitignore</strong> oferece modelos prontos por linguagem. <a href="https://docs.github.com/pt/get-started/git-basics/ignoring-files">Ver na documentação do GitHub</a></p>

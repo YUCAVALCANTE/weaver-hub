@@ -116,15 +116,15 @@ function telaInicio() {
     atalho('#/pratica', 'galho', L('No GitHub de verdade', 'On the real GitHub'), L(`${praticaFeita()} de ${praticaTotal()} passos`, `${praticaFeita()} of ${praticaTotal()} steps`)),
     atalho('#/conquistas', 'medalha', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     atalho('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
-    atalho('#/certificado', 'certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C) + (projetoFeito ? 1 : 0), b: C.ordem.length + 1 }))));
+    atalho('#/certificado', 'certificado', t('certificado'), t(projetoFeito ? 'certificadoOk' : 'certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'faixa' }, placar, atalhos), arvore(projetoFeito), rodape()));
 }
 
-// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1040) e no do celular (img/mapa-celular.webp, 390 × 2220), em pixels do desenho.
+// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1040) e no do celular (img/mapa-celular.webp, 390 × 2272), em pixels do desenho.
 const LUGAR = [[190, 582], [360, 582], [752, 582], [922, 582], [92, 294], [248, 294], [404, 294], [710, 294], [866, 294], [1022, 294]];
-const LUGAR_C = [[100, 290], [290, 290], [100, 620], [290, 620], [100, 950], [290, 950], [290, 1146], [100, 1470], [290, 1470], [100, 1666]];
-const GALHO = [[276, 538], [836, 538], [204, 222], [908, 222]], GALHO_C = [[195, 204], [195, 534], [195, 864], [195, 1384]];
-const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 10.4).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 22.2).toFixed(2)}%`;
+const LUGAR_C = [[100, 290], [290, 290], [100, 620], [290, 620], [100, 950], [290, 950], [290, 1172], [100, 1496], [290, 1496], [100, 1718]];
+const GALHO = [[276, 538], [836, 538], [204, 222], [908, 222]], GALHO_C = [[195, 204], [195, 534], [195, 864], [195, 1410]];
+const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 10.4).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 22.72).toFixed(2)}%`;
 
 function arvore(projetoFeito) {
   const dev = itensDevidos(C).length;
@@ -134,7 +134,7 @@ function arvore(projetoFeito) {
     h('h2', { id: 'arv-t' }, t('arvore')), h('p', { class: 'sub' }, t('arvoreTx')),
     h('div', { class: 'mapa' },
       h('div', { class: 'mapa-in' },
-        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2220 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1040, loading: 'lazy' })),
+        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2272 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1040, loading: 'lazy' })),
         C.atos.map((a, i) => h('section', { class: 'galho', 'aria-labelledby': `ato-${i + 1}` },
           h('h3', { id: `ato-${i + 1}`, class: 'galho-nome', style: lugar(GALHO[i], GALHO_C[i]) }, `${t('ato', { n: i + 1 })} · ${tx(a)}`),
           h('ul', {}, C.mundos.filter(m => m.ato === i + 1).map(ninho)))),
@@ -162,7 +162,7 @@ function telaMundo(n) {
   limpar(raiz).append(h('div', { class: 'pagina-ninho' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'pn-in' },
-      h('div', { class: 'pn-ninho', 'aria-hidden': 'true' }, h('img', { src: `img/ninho-${f}${n % 2 ? '' : 'b'}.webp`, alt: '', width: 264, height: 352 }), emblema(m.icone)),
+      h('div', { class: 'pn-ninho', 'aria-hidden': 'true' }, h('img', { class: 'pn-galho', src: 'img/galho-esq.webp', alt: '', width: 620, height: 90 }), h('img', { src: `img/ninho-${f}${n % 2 ? '' : 'b'}.webp`, alt: '', width: 264, height: 352 }), emblema(m.icone)),
       h('section', { class: 'folha pn-sobre' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1])} · ${t('mundo', { n: m.numero })}`),
         h('h1', { tabindex: '-1' }, tx({ pt: m.nome_pt, en: m.nome }), h('small', {}, tx(m.tema))),
@@ -178,7 +178,7 @@ function telaMundo(n) {
             retrato(mi.quem || 'weaver', 'mini'),
             h('div', { class: 'cap-tx' },
               h('p', { class: 'cap-tit' }, rico(mi.titulo, 'span'), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null),
-              h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit), d ? ` · ${t(`nivel${d}`)}` : '')),
+              h('p', { class: 'cap-sit' }, t(sit === 'travada' ? 'nova' : sit), d ? ` · ${t(`nivelLista${d}`)}` : '')),
             sit === 'travada' ? h('span', { class: 'cap-trava' }, L('Depois da anterior', 'After the previous one'))
               : h('a', { class: `btn ${sit === 'concluida' ? 'palha' : 'barro'} mini`, href: `#/missao/${id}`, 'aria-label': `${acao}: ${tx(mi.titulo).replace(/[`*]/g, '')}` }, acao));
         }))))), rodape());
@@ -208,7 +208,7 @@ function telaPratica(ato) {
   limpar(raiz).append(h('div', { class: 'pagina-solta' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'folha pratica' }, h('h1', { tabindex: '-1' }, L('No GitHub de verdade', 'On the real GitHub')),
-      h('p', { class: 'sub' }, L('Aqui dentro nada quebra. Lá fora também dá para começar pequeno: um passo por galho, na sua conta. É opcional, não conta para o certificado e as marcas ficam só neste aparelho.', 'Nothing breaks in here. Out there you can start small too: a few steps per branch, on your own account. It\'s optional, doesn\'t count towards the certificate, and the ticks stay on this device.')),
+      h('p', { class: 'sub' }, L('Aqui dentro nada quebra. Lá fora também dá para começar pequeno: alguns passos por galho, na sua conta. É opcional, não conta para o certificado e as marcas ficam só neste aparelho.', 'Nothing breaks in here. Out there you can start small too: a few steps per branch, on your own account. It\'s optional, doesn\'t count towards the certificate, and the ticks stay on this device.')),
       conta,
       C.pratica.map((a, i) => h('section', { id: `pratica-${i + 1}` },
         h('h2', { tabindex: '-1' }, h('small', {}, `${t('ato', { n: i + 1 })} · ${tx(C.atos[i])}`), tx(a.titulo)),
@@ -242,6 +242,7 @@ function rota() {
   document.querySelectorAll('dialog[open]').forEach(d => { if (!d.classList.contains('ajustes')) return; });
   const [, tela, arg] = (location.hash || '#/').replace(/^#/, '').split('/');
   fecharFoco();
+  document.body.classList.remove('na-savana');
   montarTopo();
   document.title = t('titulo');
   if (tela === 'missao') telaMissao(C, raiz, arg);

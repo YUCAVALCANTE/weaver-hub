@@ -22,6 +22,7 @@ Faz parte da [Code Fauna](https://yucavalcante.com/code-fauna/): jogos educacion
 - **40 missões**, quatro por mundo, cada uma com um caso, a ideia explicada, prática com dicas, uma pergunta de transferência e o caminho no GitHub de verdade.
 - **A mesa**: um repositório simulado, com arquivos, commits, branches, issues, pull requests, revisão, conflitos, checks, regras de branch e releases. Nada é enviado ao GitHub e não precisa de conta.
 - **Projeto final** em sete entregas, com parecer por critério. No fim dá para baixar um pacote (README, guia de contribuição, modelos de issue e de pull request, workflow) e montar o mesmo projeto num repositório seu.
+- **Prática no GitHub de verdade**: 15 passos opcionais, separados por galho, para fazer na sua conta, com link para a documentação oficial.
 - **Certificado** com código de validação, revisão espaçada, caderno, selos e "Já sei um pouco".
 
 Fronteiras: Git no terminal é do [Raven.sh](https://yucavalcante.com/raven-sh/); a esteira de CI/CD é do [Termite.cicd](https://yucavalcante.com/termite-cicd/).
@@ -39,7 +40,7 @@ python3 -m http.server 8765
 
 | O quê | Onde | Depois |
 |---|---|---|
-| Missões e projeto final | `ferramentas/ato*.py`, `ferramentas/projeto_final.py` | `python3 ferramentas/gerar_conteudo.py`, `gerar_pagina.py` e `gerar_aulas.py` |
+| Missões e projeto final | `ferramentas/ato*.py`, `ferramentas/projeto_final.py`, `ferramentas/pratica.py` | `python3 ferramentas/gerar_conteudo.py`, `gerar_pagina.py` e `gerar_aulas.py` |
 | Ementa | `conteudo/site.json`, `conteudo/arte/` | `python3 scripts/gerar.py` |
 | Simulador de repositório | `js/jogo/repo.js` (regras) e `js/jogo/mesa.js` (tela) | testes abaixo |
 | Arte do jogo | `ferramentas/arte/` | gera `img/` |
@@ -51,6 +52,7 @@ python3 -m http.server 8765
 npm install --no-save playwright@1.66.0 axe-core@4
 node testes/repo.test.mjs                                    # regras do simulador
 node testes/solucoes.test.mjs                                # toda mesa e todo texto têm solução, nas duas línguas
+node testes/respostas.test.mjs                               # respostas boas passam e fracas não, nas duas línguas
 node testes/jogo.mjs http://localhost:8765/                  # joga as 40 missões, o projeto e o certificado
 node testes/conta.mjs http://localhost:8765/                 # conta, com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/        # axe em todas as telas
