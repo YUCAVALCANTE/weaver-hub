@@ -44,15 +44,17 @@ h1 { font-weight: 800; letter-spacing: -.02em; }
 /* acácia: cada mundo é um ninho pendurado */
 .trilha { display: none; } .widget { display: none; }
 .com-lugares .no { width: 150px; background: none; box-shadow: none !important; border: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 0; } .com-lugares .no .lugar { width: 118px; margin: 0 14px -6px; }
-.com-lugares .no-nome { order: 2; margin: 0; font: 700 1.08rem/1.2 var(--fonte); padding: 4px 11px 4px 5px; background: #fffaf0; color: #2d2117; border-radius: 0 12px 12px 0; box-shadow: none; z-index: 1; }
+.com-lugares .no-nome { order: 2; margin: 0 0 0 -1px; font: 700 1.08rem/1.2 var(--fonte); padding: 4px 11px 4px 5px; background: #fffaf0; color: #2d2117; border-radius: 0 12px 12px 0; box-shadow: none; z-index: 1; }
 .com-lugares .no-n { order: 1; position: static; height: auto; min-width: 0; font: 700 1.08rem/1.2 var(--fonte); padding: 4px 4px 4px 11px; background: #fffaf0; color: #93461a; border-radius: 12px 0 0 12px; box-shadow: none; z-index: 1; }
 .com-lugares .no[aria-pressed="true"] .no-nome, .com-lugares .no[aria-pressed="true"] .no-n { background: #a4501f; color: #fff; box-shadow: none; }
 .atos-rot .ato-rot { background: #5c3a18; box-shadow: none; padding: 5px 16px; border-radius: 14px; color: #fff3e2; white-space: nowrap; border: 0; } .atos-rot .ato-rot b { color: #ffdc94; font: 700 .95rem var(--fonte); letter-spacing: 0; } .atos-rot .ato-nome { color: #fff3e2; font: 800 1.24rem/1.15 var(--titulo); }
 /* a proposta, presa num quadro de barro */
 .pers .p-papel { color: #7c3a14 !important; border: 0; background: none; padding: 0; box-shadow: none; outline: 0; }
 .pg-celular { background: #8f4f22; border: 0; border-radius: 26px; padding: 22px; box-shadow: inset 0 5px 0 #b9743f, inset 0 -7px 0 #6b3813; } .pg-aviso { color: #fff; text-align: left; margin: 0 0 12px; font: 700 1.05rem var(--fonte); text-shadow: none; }
-.pg-parte { border-radius: 14px; background: #fffaf0; } .pg-op { border-radius: 16px; } .pg-balao { border-radius: 20px; } .pg-amigo { width: 160px; } .pg-guia > svg { transform: scaleX(-1); }
+.pg-parte { border-radius: 14px; background: #fffaf0; } .pg-op { border-radius: 16px; } .pg-balao { border-radius: 20px; } .pg-amigo { width: 160px; }
+/* o Weaver fica à direita do balão, virado para ele: espelhar o desenho apagaria a luz do barro */
+.pg-fala { grid-template-columns: 1fr 190px; } .pg-guia { order: 2; } .pg-balao::before { left: auto; right: -9px; }
 .palco-arte { display: none; } .p-desc { background: none; }
 .pers li .p-rosto, .pers li:nth-child(3) .p-rosto { width: 100% !important; height: 290px; box-sizing: border-box; margin: 0 auto 16px; padding: 20px 14px 10px; border-radius: 30px; background: #f3cf96; box-shadow: inset 0 6px 0 #fbe4b9, inset 0 -8px 0 #d9a765; filter: none; animation: none; display: flex; align-items: flex-end; justify-content: center; } .pers li .p-rosto svg { max-height: 100%; }
 .pers li:nth-child(2) .p-rosto { background: #c3d08c; box-shadow: inset 0 6px 0 #dbe5ae, inset 0 -8px 0 #98a85e; } .pers li:nth-child(3) .p-rosto { background: #bcd6d3; box-shadow: inset 0 6px 0 #d9eae8, inset 0 -8px 0 #8fb0ac; }
-@media (max-width: 880px) { .com-lugares .no { width: 142px; } .com-lugares .no .lugar { width: 104px; } .com-lugares .no-nome, .com-lugares .no-n { font-size: 1rem; } .pg-celular { padding: 14px; } .pg-amigo { width: 120px; } }
+@media (max-width: 880px) { .com-lugares .no { width: 142px; } .com-lugares .no .lugar { width: 104px; } .com-lugares .no-nome, .com-lugares .no-n { font-size: 1rem; } .pg-celular { padding: 14px; } .pg-amigo { width: 120px; } .pg-fala { grid-template-columns: 1fr 110px; } .placa-guia { flex-direction: row-reverse; justify-content: flex-end; } .balao::before { left: auto; right: -7px; border: 6px solid transparent; border-left-color: var(--tinta); border-right: 0; } }
