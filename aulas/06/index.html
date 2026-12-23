@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Revisão e conflitos: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 6 do Weaver.hub: Dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/06/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Revisão e conflitos: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 6 do Weaver.hub: Dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/06/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Revisão e conflitos",
+  "description": "Mundo 6 do Weaver.hub: Dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/06/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Bloqueante",
+   "Detalhe (nit)",
+   "Pedir mudanças",
+   "Sugestão",
+   "Conflito",
+   "Conflito de sentido",
+   "Fonte",
+   "Intenção"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Revisão e conflitos",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/06/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 6</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 6 · Revisão</p>
+    <h1>Revisão e conflitos</h1>
+    <p class="sub">Revisar duas mudanças incompatíveis enviadas por duas colegas da colônia. Ao final, você vai saber: dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação.</p>
+    <p><a class="btn barro" href="../../#/mundo/6">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 6.1</p>
+      <h2 id="c0">O que segura e o que é gosto</h2>
+      <p class="caso">Revisei errado por anos. Eu segurava um telhado bom por causa da cor do barro e deixava passar uma parede sem amarração. Um dia a parede caiu. Agora, antes de escrever qualquer coisa, pergunto: isto <strong>impede</strong> alguém de morar aqui?</p>
+      <h3>A ideia</h3>
+      <p>Revisar é procurar nesta ordem: <strong>segurança</strong> (dado pessoal, senha, risco), <strong>correção</strong> (está certo? quebra algo?), <strong>clareza</strong> (outra pessoa entende?) e só então <strong>estilo</strong>. Os dois primeiros <strong>bloqueiam</strong>. Clareza bloqueia quando causa erro. Estilo é sugestão, e o melhor é que uma ferramenta cuide dele.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Bloqueante</dt><dd>Problema que precisa ser resolvido antes de entrar.</dd></div>
+          <div><dt>Detalhe (nit)</dt><dd>Sugestão pequena, que a pessoa pode recusar.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Segura o PR ou é detalhe?</strong> Escreva <code>nit:</code> ou “detalhe:” antes do que é só gosto. Quem recebe sabe na hora o que é obrigatório.</li>
+        <li><strong>PR do Chico: “Acrescenta a farmácia”. Marque só o que <strong>segura</strong>.</strong> “Farmacia” sem acento merece um <code>detalhe:</code>; não segura. Já o 192 trocado por 129 é o tipo de erro que passa quando o olho está ocupado com o acento.</li>
+        <li><strong>O PR tem 38 arquivos. Você tem 20 minutos. O que fazer?</strong> Aprovar é assinar embaixo. Se você só leu uma parte, <strong>diga qual</strong>: “revisei só os mapas”.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>No fim da aba <strong>Files changed</strong>, o botão de revisão oferece <strong>Comment</strong>, <strong>Approve</strong> e <strong>Request changes</strong>. Quem abriu o PR não pode aprovar o próprio. <a href="https://docs.github.com/pt/pull-requests/concepts/giving-reviews">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Segurança, correção, clareza e, só então, estilo. Diga o que segura e o que é gosto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What blocks and what&#x27;s taste. Safety, correctness, clarity and only then style. Say what blocks and what&#x27;s taste.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 6.2</p>
+      <h2 id="c1">Comentário que ajuda</h2>
+      <p class="caso">Recebi três comentários no meu PR. Um dizia “???”. Outro, “isso está errado”. O terceiro dizia: “a rampa sumiu daqui; quem usa cadeira de rodas depende dessa linha. Foi sem querer?”. Adivinha qual eu resolvi em um minuto, sem ficar triste?</p>
+      <h3>A ideia</h3>
+      <p>Um comentário útil tem três partes: <strong>o que você viu</strong> (na linha exata), <strong>por que importa</strong> e <strong>um caminho</strong> (pergunta ou sugestão). Fale do texto, não da pessoa. No fim, dê um veredito: <strong>aprovar</strong>, <strong>pedir mudanças</strong> (algo bloqueia) ou <strong>comentar</strong> (sem decidir). E se pediu mudanças, volte: quem ficou esperando depende de você.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Pedir mudanças</dt><dd>Revisão que segura o PR até você revisar de novo.</dd></div>
+          <div><dt>Sugestão</dt><dd>Comentário com o texto pronto, que o autor aceita com um clique.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Qual comentário ajuda mais?</strong> Gentileza e clareza andam juntas: o mais gentil é poupar a pessoa de adivinhar.</li>
+        <li><strong>Revise o PR do Chico: comente as linhas com problema, dê o veredito, confira a correção e integre.</strong> O check achou o link quebrado; a rampa, só você achou. Nenhum robô sabia que aquela linha importava. E você <strong>voltou</strong> para ler a correção antes de aprovar.</li>
+        <li><strong>Sugira a correção pronta. No GitHub, um bloco <code>suggestion</code> vira um botão para o autor aceitar.</strong> O autor toca em <strong>Commit suggestion</strong> e está feito, com crédito para os dois. O bloco <strong>substitui a linha inteira</strong> comentada, então escreva a linha completa.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Passe o mouse numa linha do diff e toque no <strong>+</strong> para comentar. <strong>Start a review</strong> junta os comentários num aviso só, em vez de mandar um por um. <a href="https://docs.github.com/pt/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Comente a linha: o que viu, por que importa, um caminho. E volte para conferir.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A comment that helps. Comment on the line: what you saw, why it matters, a way forward. And come back to check.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 6.3</p>
+      <h2 id="c2">Quando dois mexem na mesma palha</h2>
+      <p class="caso">O Chico mudou a feira para as 7h. A Bia, no mesmo dia, escreveu na mesma linha que ela agora tem música. Quando fui juntar, o Git parou e perguntou: “qual das duas?”. Ele fez certo em perguntar.</p>
+      <h3>A ideia</h3>
+      <p>O Git junta sozinho mudanças em lugares <strong>diferentes</strong>. Quando as duas mexem no <strong>mesmo trecho</strong>, ele marca um <strong>conflito</strong>: entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> e <code>=======</code> está um lado; entre <code>=======</code> e <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, o outro. Resolver não é escolher um vencedor: é escrever o texto que cumpre <strong>as duas intenções</strong>, e apagar as marcas.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Conflito</dt><dd>Duas mudanças no mesmo trecho, que só uma pessoa consegue juntar.</dd></div>
+          <div><dt>Conflito de sentido</dt><dd>O Git junta sem reclamar, mas o resultado está errado.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Resolva o conflito sem perder o que o Chico <strong>e</strong> a Bia quiseram dizer.</strong> Os atalhos ajudam, mas aqui nenhum bastava: “ficar com os dois” deixaria duas frases que se contradizem. Quem resolve precisa <strong>ler o motivo</strong> de cada lado.</li>
+        <li><strong>Num PR, o Chico renomeou <code>horta.md</code> para <code>jardim.md</code>. Em outro, a Bia criou uma página com link para <code>horta.md</code>. O Git juntou os dois sem conflito. Está tudo bem?</strong> Cada PR estava certo sozinho; juntos, quebram. É por isso que se atualiza a branch e se roda o check <strong>da combinação</strong>.</li>
+        <li><strong>Na hora de integrar, há três formas. Qual combina com cada caso?</strong> <strong>Merge commit</strong> guarda tudo e marca a junção. <strong>Squash</strong> aperta o PR num commit só. <strong>Rebase</strong> refaz os commits no fim da <code>main</code>, com novos SHAs, sem a junção. Combine uma forma com a equipe.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>No PR, <strong>Resolve conflicts</strong> abre um editor com as marcas; depois, <strong>Mark as resolved</strong> e <strong>Commit merge</strong>. Conflitos mais complicados, como arquivo apagado de um lado e editado do outro, pedem o Git no computador. <a href="https://docs.github.com/pt/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Conflito é pergunta, não erro. Junte as intenções, apague as marcas e releia o resultado inteiro.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> When two pull the same straw. A conflict is a question, not an error. Join the intentions, delete the markers and reread the whole result.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 6.4</p>
+      <h2 id="c3">Duas propostas incompatíveis</h2>
+      <p class="caso">Dois PRs, a mesma linha da feira, dois colegas certos de que o seu é o bom. E você é quem revisa. Antes de decidir, vá à <strong>fonte</strong>: a associação da feira respondeu na issue #80.</p>
+      <h3>A ideia</h3>
+      <p>Quem revisa duas propostas incompatíveis não escolhe a de quem gosta mais nem a que chegou primeiro. Confere o que é <strong>verdade</strong>, integra uma, traz a outra para cima dela e resolve o que sobrar. Fazer isso <strong>em sequência</strong> mostra a diferença real entre as duas.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Fonte</dt><dd>Quem pode confirmar o fato: a associação, a placa, o documento.</dd></div>
+          <div><dt>Intenção</dt><dd>O que a pessoa queria alcançar com a mudança.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Leia a resposta da associação. O que é verdade?</strong> “Incompatíveis” era só no texto. Nos fatos, eles se completam.</li>
+        <li><strong>Leve as duas intenções para a <code>main</code>: revise, integre uma, atualize a outra e resolva o conflito.</strong> Duas propostas “rivais” viraram uma página melhor que as duas. E a aprovação do segundo PR veio <strong>depois</strong> da resolução, porque ela é a versão que foi para a <code>main</code>.</li>
+        <li><strong>Justifique a decisão para a Bia e o Chico, em um comentário.</strong> Daqui a um ano, alguém vai perguntar por que ficou assim. A resposta estará aqui, com a fonte.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Se um PR depende de outro, diga na descrição. Em discussões longas, uma conversa curta fora do GitHub ajuda, desde que a <strong>decisão volte escrita</strong> para o PR. <a href="https://docs.github.com/pt/pull-requests/reference/merge-conflicts">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Entre propostas incompatíveis, vá à fonte, integre em sequência e escreva o porquê.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Two incompatible proposals. Between incompatible proposals, go to the source, merge in sequence and write down why.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../05/">‹ Mundo 5</a> <a href="../07/">Mundo 7 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

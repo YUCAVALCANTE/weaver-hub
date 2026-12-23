@@ -9,6 +9,8 @@ export function tecelaoVivo({ classe = '' } = {}) {
   const camada = n => h('img', { class: `tv-${n}`, src: `img/weaver-${n}.webp`, alt: '', width: 292, height: 250, decoding: 'async' });
   const el = h('div', { class: `tecelao-vivo ${classe}`, 'aria-hidden': 'true' },
     camada('cauda'), camada('corpo'), h('div', { class: 'tv-cabeca-g' }, camada('cabeca'), camada('cabeca-fio'), camada('cabeca-feliz'), camada('cabeca-pensa'), camada('palpebra')), camada('asa'));
+  const pronto = () => el.classList.add('pronto');
+  Promise.allSettled([...el.querySelectorAll('img')].map(i => i.decode())).then(pronto);
   let tempo = null;
   return {
     el,

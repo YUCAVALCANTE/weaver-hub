@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>README, Markdown e estrutura: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 2 do Weaver.hub: Escrever documentação com objetivo, uso e instruções que dá para conferir. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/02/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="README, Markdown e estrutura: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 2 do Weaver.hub: Escrever documentação com objetivo, uso e instruções que dá para conferir. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/02/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "README, Markdown e estrutura",
+  "description": "Mundo 2 do Weaver.hub: Escrever documentação com objetivo, uso e instruções que dá para conferir. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/02/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Markdown",
+   "Prévia",
+   "Link relativo",
+   "Texto alternativo",
+   "Modelo (template)",
+   "Raiz",
+   "Pré-requisito",
+   "Resultado esperado"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "README, Markdown e estrutura",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/02/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 2</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 2 · Leia-me</p>
+    <h1>README, Markdown e estrutura</h1>
+    <p class="sub">Reescrever o guia para que outra pessoa saiba usar e contribuir. Ao final, você vai saber: escrever documentação com objetivo, uso e instruções que dá para conferir.</p>
+    <p><a class="btn barro" href="../../#/mundo/2">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 2.1</p>
+      <h2 id="c0">Texto simples que vira página</h2>
+      <p class="caso">Escrevi os avisos da feira com MAIÚSCULAS e um monte de espaços para alinhar. No meu computador ficou lindo. No GitHub virou uma linha só, sem fim.</p>
+      <h3>A ideia</h3>
+      <p>O GitHub transforma arquivos <code>.md</code> em página usando <strong>Markdown</strong>: sinais simples que dizem o <strong>papel</strong> de cada trecho. <code>#</code> é título, <code>-</code> é item de lista, <code>1.</code> é passo numerado, <code>**</code> é destaque, crase é código e <code>[texto](endereço)</code> é link. Você marca a estrutura; o GitHub cuida do visual.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Markdown</dt><dd>Jeito de marcar títulos, listas e links em texto puro.</dd></div>
+          <div><dt>Prévia</dt><dd>Como a página vai ficar, vista antes do commit.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Que sinal usar para cada parte do aviso?</strong> Número só quando a <strong>ordem importa</strong>. Frutas e queijos podem trocar de lugar; inscrição e montagem, não.</li>
+        <li><strong>Reescreva o aviso do Chico em Markdown. A prévia mostra o resultado na hora.</strong> Quem usa leitor de tela pula de título em título e de link em link. “Clique aqui” cinco vezes não diz nada; “mapa da praça” diz.</li>
+        <li><strong>O Chico pôs <code>###</code> no título da página porque “o tamanho ficou mais bonito”. Qual é o problema?</strong> O GitHub monta um <strong>sumário</strong> a partir dos títulos, e leitores de tela navegam por eles. Pular níveis quebra os dois.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Ao editar um <code>.md</code> no navegador, a aba <strong>Preview</strong> mostra a página antes do commit. O GitHub usa a própria variação, a <strong>GitHub Flavored Markdown</strong>, que acrescenta tabelas, listas de tarefas (<code>- [ ]</code>) e menções. <a href="https://docs.github.com/pt/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Markdown marca o papel do texto. Número é ordem, nível é hierarquia, e o link diz aonde leva.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Plain text that becomes a page. Markdown marks the text&#x27;s role. Numbers mean order, levels mean hierarchy, and a link says where it goes.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 2.2</p>
+      <h2 id="c1">O README em 30 segundos</h2>
+      <p class="caso">Uma família nova chegou ao bairro e abriu o repositório do guia. Ficou 30 segundos e fechou. O README dizia só: “Projeto do guia. Em construção. Obrigado a todos”.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>README</strong> é a porta do projeto: aparece logo abaixo da lista de arquivos. Em meio minuto ele responde quatro perguntas: <strong>o que é</strong>, <strong>para quem serve</strong>, <strong>como usar</strong> e <strong>como ajudar ou pedir ajuda</strong>. O resto (história, decisões, detalhes) vai para outras páginas, com link. Links para arquivos do próprio repositório são <strong>relativos</strong> (<code>docs/mapa.md</code>): funcionam em qualquer branch e em cópias.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Link relativo</dt><dd>Endereço a partir do arquivo atual, sem o https do site.</dd></div>
+          <div><dt>Texto alternativo</dt><dd>Descrição da imagem para quem não a vê ou quando ela não carrega.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O Jão quer cortar o README antigo. O que fica na porta e o que vai para outra página?</strong> O critério é a pergunta de quem <strong>acabou de chegar</strong>. Ata e regulamento importam, mas para outra pessoa, em outro momento.</li>
+        <li><strong>Escreva o README do guia. Precisa responder às quatro perguntas.</strong> Quatro perguntas respondidas e nenhum parágrafo sobrando. Repare no texto da imagem: ele descreve a cena, não diz “imagem da praça”.</li>
+        <li><strong>Você está escrevendo em <code>docs/horta.md</code> e quer apontar para <code>README.md</code>, que está na raiz. Qual link funciona?</strong> O caminho relativo sai <strong>do arquivo em que você está</strong>. <code>../</code> sobe uma pasta; o nome da pasta desce.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>O GitHub mostra o README que estiver em <code>.github/</code>, na raiz ou em <code>docs/</code>, nessa ordem. O ícone de lista no alto do arquivo abre o sumário montado com os seus títulos. <a href="https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> O README responde em 30 segundos: o que é, para quem, como usar, como ajudar.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The README in 30 seconds. The README answers in 30 seconds: what it is, who it&#x27;s for, how to use it, how to help.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 2.3</p>
+      <h2 id="c2">Cada coisa no seu galho</h2>
+      <p class="caso">O guia cresceu. Na raiz há 31 arquivos: <code>mapa2.md</code>, <code>foto (1).jpg</code>, <code>REGRAS.txt</code>, <code>NÃO MEXER.md</code>. Quem quer ajudar pergunta sempre as mesmas coisas: posso copiar? como contribuo? achei uma falha séria, conto onde?</p>
+      <h3>A ideia</h3>
+      <p>Alguns nomes de arquivo o GitHub <strong>reconhece</strong> e mostra na hora certa. <code>LICENSE</code> diz o que os outros podem fazer. <code>CONTRIBUTING.md</code> ensina a contribuir. <code>CODE_OF_CONDUCT.md</code> diz como as pessoas se tratam. <code>SECURITY.md</code> diz como avisar de uma falha sem expô-la. A pasta <code>.github/</code> guarda <strong>modelos</strong> de issue e de pull request. O resto se organiza por assunto, com nomes minúsculos, sem espaço nem acento.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Modelo (template)</dt><dd>Texto que já aparece preenchido quando alguém abre uma issue ou um pull request.</dd></div>
+          <div><dt>Raiz</dt><dd>A pasta principal do repositório, a primeira que se vê.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Quem responde a cada pergunta?</strong> Falha de segurança <strong>não</strong> vira issue pública: ela ensinaria o caminho a quem quer abusar antes de haver conserto. O <code>SECURITY.md</code> indica um canal reservado.</li>
+        <li><strong>Arrume a casa: crie o <code>CONTRIBUTING.md</code>, ligue-o ao README e tire da raiz o arquivo que ninguém entende.</strong> Apagar um arquivo também é uma mudança e também vira commit. Como o histórico guarda a versão antiga, não é preciso ter medo de limpar.</li>
+        <li><strong>Complete o modelo de pull request do guia, que já aparece preenchido para quem contribui.</strong> Esse arquivo mora em <code>.github/pull_request_template.md</code>. Um modelo curto é preenchido; um modelo com 20 campos é apagado sem ler.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Em repositórios públicos, <strong>Insights › Community Standards</strong> mostra uma lista do que já existe e do que falta: README, licença, conduta, contribuição, modelos. <a href="https://docs.github.com/pt/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Use os nomes que o GitHub conhece, e deixe o resto organizado por assunto.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Everything on its own branch. Use the names GitHub knows, and keep the rest organised by subject.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 2.4</p>
+      <h2 id="c3">O teste do Chico</h2>
+      <p class="caso">Instrução boa passa no teste do Chico: ele segue <strong>ao pé da letra</strong>, sem perguntar nada. Ontem dei a ele o nosso “Como sugerir um lugar”. Meia hora depois ele tinha apagado a lista de lugares. A culpa não é do Chico: é do texto.</p>
+      <h3>A ideia</h3>
+      <p>Instrução que funciona tem quatro peças: <strong>o que é preciso ter</strong> antes de começar, <strong>passos</strong> numerados com uma ação cada, <strong>como saber que deu certo</strong> e <strong>o que fazer se travar</strong>. Palavras como “é só”, “obviamente” e “a página certa” escondem um passo que você sabe e o leitor não.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Pré-requisito</dt><dd>O que a pessoa precisa ter antes do primeiro passo.</dd></div>
+          <div><dt>Resultado esperado</dt><dd>O que aparece quando o passo deu certo.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O Chico recebeu este texto. Em que pontos ele vai travar ou errar?</strong> Ser curto não é defeito. O problema é faltar justamente o que o leitor não tem como adivinhar.</li>
+        <li><strong>Reescreva <code>sugerir.md</code> para passar no teste do Chico e publique a mudança. O Chico vai testar.</strong> Documentação se testa como código: alguém que não a escreveu segue o texto, e cada pergunta que surgir é um defeito do texto.</li>
+        <li><strong>O Chico testou e disse: “no passo 2 eu não sabia o que era a <em>prévia</em>”. O que fazer com esse retorno?</strong> Toda pergunta repetida é um pedido de documentação. Conserte o texto uma vez em vez de responder dez.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Projetos maiores ligam um arquivo de contribuição a isso: o GitHub mostra um link para o <code>CONTRIBUTING.md</code> sempre que alguém abre uma issue ou um pull request. <a href="https://docs.github.com/pt/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Instrução boa diz o que é preciso, um passo por vez, como conferir e o que fazer se travar.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The Chico test. Good instructions say what you need, one step at a time, how to check and what to do if stuck.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../01/">‹ Mundo 1</a> <a href="../03/">Mundo 3 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

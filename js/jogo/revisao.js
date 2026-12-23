@@ -75,7 +75,7 @@ export function telaRevisao(C, raiz) {
         F.botoes.querySelector('button').focus();
       } else {
         ret.className = 'retorno nao'; ret.setAttribute('role', 'alert');
-        limpar(ret).append(h('p', { class: 'retorno-tit' }, t('ainda')), r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null);
+        limpar(ret).append(h('p', { class: 'retorno-tit' }, t('ainda')), r.porque ? rico(r.porque) : null, r.msg ? rico(r.msg) : null);
         vivo.reagir('pensa'); som.erro();
       }
       tentou = true;

@@ -61,6 +61,7 @@ for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"
 foto("galho", (0, -26, 460, 106), 460, C.galho_palco("g"), 2)
 FW, FH = 1600, 1000
 foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790), 1, False, q=74)
+foto("piso", (0, 40, 1440, 110), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
 foto("chao", (0, 0, 1440, 150), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328") + C.tufos(1440, 58, 78, 34, 3), 1.5)
 cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")
 i = cena.index('<g transform="translate(972 742)')

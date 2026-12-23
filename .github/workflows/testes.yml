@@ -1,10 +1,11 @@
 name: Testes
 
-# Roda a cada envio e a cada pull request: confere se os arquivos gerados estão em dia com o conteúdo, a sintaxe do
-# JavaScript e testa o jogo no Chromium: joga as 36 missões, o projeto final e o certificado, a conta com o Supabase
+# Roda em todo pull request e na main: confere se os arquivos gerados estão em dia com o conteúdo, a sintaxe do
+# JavaScript e testa o jogo no Chromium: joga as 40 missões, o projeto final e o certificado, a conta com o Supabase
 # simulado e a auditoria de acessibilidade (axe, WCAG 2.2 AA) em todas as telas, no computador, no iPhone e em 320 px.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -42,6 +43,8 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 1
+          node testes/repo.test.mjs
+          node testes/solucoes.test.mjs
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/

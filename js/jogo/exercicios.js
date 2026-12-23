@@ -172,7 +172,7 @@ const TIPOS = {
     }), '\n'));
     const ids = Object.keys(sel);
     return {
-      el: h('div', { class: 'lacunas' }, h('p', { class: 'instrucao' }, L('Complete cada lacuna.', 'Fill in each blank.')), h('div', { class: 'bloco-cod' }, ex.arq ? h('p', { class: 'cod-arq' }, tx(ex.arq)) : null, h('div', { class: 'cod' }, linhas))),
+      el: h('div', { class: 'lacunas' }, h('p', { class: 'instrucao' }, L('Complete cada lacuna.', 'Fill in each blank.')), h('div', { class: 'bloco-cod' }, ex.arq ? h('p', { class: 'cod-arq' }, tx(ex.arq)) : null, h('div', { class: 'cod', role: 'group', tabindex: '0', 'aria-label': tx(ex.arq) || L('Texto com lacunas', 'Text with blanks') }, linhas))),
       focar: () => sel[ids[0]],
       conferir() {
         if (ids.some(i => sel[i].value === '')) return { vazio: t('preenchaTudo') };
@@ -187,7 +187,7 @@ const TIPOS = {
   // escrever de verdade: um texto com critérios conferidos ao vivo (Markdown com prévia, conflito com atalhos ou texto puro)
   texto(ex) {
     const id = novoId('tx'), conf = ex.modo === 'conflito';
-    const crit = ex.criterios.map(c => ({ ...c, li: h('li', {}, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }), h('span', {}, tx(c.rot))) }));
+    const crit = ex.criterios.map(c => ({ ...c, li: h('li', {}, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }), rico(c.rot, 'span')) }));
     const vale = (c, v) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(r => new RegExp(tx(r), 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
     let area, visor = null, corpo;
     const mudou = () => {
@@ -232,7 +232,7 @@ const TIPOS = {
         } else li.append(num, sin, h('code', {}, l.s === '-' ? h('span', { class: 'visualmente-oculto' }, L('Removida: ', 'Removed: ')) : null, l.t || ' '));
         return li;
       });
-      return h('div', { class: 'diff' }, h('div', { class: 'diff-cab' }, h('p', { class: 'diff-arq' }, a.nome)), h('ol', { class: 'diff-linhas' }, ls));
+      return h('div', { class: 'diff' }, h('div', { class: 'diff-cab' }, h('p', { class: 'diff-arq' }, a.nome)), h('ol', { class: 'diff-linhas', tabindex: '0', 'aria-label': L(`Mudanças em ${a.nome}`, `Changes in ${a.nome}`) }, ls));
     });
     return {
       el: h('div', { class: 'revisar' }, h('p', { class: 'instrucao' }, L('Marque as linhas adicionadas que precisam de comentário antes de entrar.', 'Mark the added lines that need a comment before going in.')), arqs),

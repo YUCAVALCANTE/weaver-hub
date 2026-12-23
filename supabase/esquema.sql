@@ -53,8 +53,8 @@ grant execute on function public.apagar_minha_conta() to authenticated;
 ------------------------------------------------------------------------------------------
 -- 3. Certificado com código (base comum do hub, docs/certificados.md). As tabelas e funções já existem
 --    (code-fauna-tudo.sql). O Weaver.hub guarda as missões como objeto { id: { concluida: true, ... } }
---    em dados.missoes; o curso fecha com as 36 missões e o projeto final aprovado (nota mínima 70), que entra em
---    dados.missoes como "projeto-final": { concluida: true, nota }. Mínimo = 36 + 1 = 37.
+--    em dados.missoes; o curso fecha com as 40 missões e o projeto final aprovado (nota mínima 75), que entra em
+--    dados.missoes como "projeto-final": { concluida: true, nota }. Mínimo = 40 + 1 = 41.
 --    Missão pulada no "Já sei um pouco" não conta: precisa ser jogada (concluida = true).
 ------------------------------------------------------------------------------------------
 -- O check de certificado_cursos.tabela só aceita tabelas conhecidas. A lista é refeita somando progresso_hub
@@ -64,12 +64,14 @@ declare lista text;
 begin
   select string_agg(quote_literal(t), ', ' order by t) into lista from (
     select 'progresso_hub' as t
+    union select m[1] from pg_constraint c, regexp_matches(pg_get_constraintdef(c.oid), '''(progresso[a-z_]*)''', 'g') m
+      where c.conrelid = 'public.certificado_cursos'::regclass and c.conname = 'certificado_cursos_tabela_check'
     union select tabela from public.certificado_cursos) x;
   alter table public.certificado_cursos drop constraint if exists certificado_cursos_tabela_check;
   execute format('alter table public.certificado_cursos add constraint certificado_cursos_tabela_check check (tabela in (%s))', lista);
 end $$;
 insert into public.certificado_cursos (jogo, sigla, curso_pt, curso_en, tabela, chave, campo_ok, minimo)
-values ('hub', 'WVR', 'Weaver.hub · Governança de dados e IA', 'Weaver.hub · Data and AI governance', 'progresso_hub', 'missoes', 'concluida', 37)
+values ('hub', 'WVR', 'Weaver.hub · GitHub para iniciantes', 'Weaver.hub · GitHub for beginners', 'progresso_hub', 'missoes', 'concluida', 41)
 on conflict (jogo) do update set sigla = excluded.sigla, curso_pt = excluded.curso_pt, curso_en = excluded.curso_en,
   tabela = excluded.tabela, chave = excluded.chave, campo_ok = excluded.campo_ok, minimo = excluded.minimo;
 
@@ -83,6 +85,9 @@ begin
   select string_agg(quote_literal(j), ', ' order by j) into lista from (
     select 'hub' as j
     union select unnest(array['py', 'web', 'lab', 'rs', 'sql', 'flow', 'sec', 'net', 'sh', 'math', 'ux', 'stat', 'alg', 'sys', 'money', 'fin', 'sheet', 'bi'])
+    -- os que a regra atual já aceita, mesmo sem nenhum evento gravado ainda
+    union select m[1] from pg_constraint c, regexp_matches(pg_get_constraintdef(c.oid), '''([a-z]+)''', 'g') m
+      where c.conrelid = 'public.eventos'::regclass and c.conname in ('eventos_jogo', 'eventos_jogo_check')
     union select distinct jogo from public.eventos) x;
   alter table public.eventos drop constraint if exists eventos_jogo;
   alter table public.eventos drop constraint if exists eventos_jogo_check;

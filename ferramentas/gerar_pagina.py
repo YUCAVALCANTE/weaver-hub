@@ -5,6 +5,8 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo" / "jogo.json").read_text(encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=False)
+PT = lambda o: o["pt"] if isinstance(o, dict) else o  # texto igual nas duas línguas vem como texto puro
+EN = lambda o: o["en"] if isinstance(o, dict) else o
 URL = "https://yucavalcante.com/weaver-hub/"
 DESC = ("Curso de GitHub para iniciantes grátis, em forma de jogo: commits, README, issues, branches, pull requests, revisão, "
         "conflitos, open source, GitHub Pages e Actions, praticando num repositório simulado. Sem conta e sem instalar nada.")
@@ -14,9 +16,9 @@ ld = {"@context": "https://schema.org", "@type": "Course", "name": "Weaver.hub �
       "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"},
       "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT12H"},
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL", "category": "Free"},
-      "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']} · {m['nome_pt']}", "description": m["tema"]["pt"]} for m in C["mundos"]]}
+      "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']} · {m['nome_pt']}", "description": PT(m["tema"])} for m in C["mundos"]]}
 lista = "\n".join(
-    f'      <li><a href="aulas/{m["numero"]:02d}/">Mundo {m["numero"]} · {e(m["nome_pt"])} · {e(m["tema"]["pt"])}</a>: '
+    f'      <li><a href="aulas/{m["numero"]:02d}/">Mundo {m["numero"]} · {e(m["nome_pt"])} · {e(PT(m["tema"]))}</a>: '
     + "; ".join(e(C["missoes"][i]["titulo"]["pt"].replace("`", "")) for i in m["missoes"]) + "</li>" for m in C["mundos"])
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; "
        "connect-src 'self' https://mssudkzjvzbbdnlwnxso.supabase.co https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'")

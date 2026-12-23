@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Release, portfólio e equipe: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 10 do Weaver.hub: Entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/10/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Release, portfólio e equipe: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 10 do Weaver.hub: Entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/10/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Release, portfólio e equipe",
+  "description": "Mundo 10 do Weaver.hub: Entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/10/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Tag",
+   "Changelog",
+   "README de perfil",
+   "Fixar",
+   "CODEOWNERS",
+   "Registro de decisão",
+   "Rastreabilidade"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Release, portfólio e equipe",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/10/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 10</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 10 · Colônia</p>
+    <h1>Release, portfólio e equipe</h1>
+    <p class="sub">Conduzir o ciclo completo de uma melhoria com a equipe da colônia. Ao final, você vai saber: entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes.</p>
+    <p><a class="btn barro" href="../../#/mundo/10">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 10.1</p>
+      <h2 id="c0">Que versão é essa?</h2>
+      <p class="caso">Três bairros já usam o nosso guia como modelo. Ontem a gente renomeou <code>mapa.md</code>, e os três quebraram ao mesmo tempo. “Vocês podiam ter avisado…” Podiam. Existe um jeito combinado de avisar: a <strong>versão</strong>.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>release</strong> marca um ponto do projeto com um número, uma <strong>tag</strong> e notas para quem usa. O <strong>versionamento semântico</strong> dá sentido ao número <code>MAIOR.MENOR.CORREÇÃO</code>: muda o <strong>maior</strong> quando algo que as pessoas usam deixa de funcionar igual; o <strong>menor</strong> quando entra algo novo sem quebrar nada; a <strong>correção</strong> quando só se conserta. As notas contam o que muda <strong>para quem usa</strong>, não o que você fez.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Tag</dt><dd>Nome fixo para um commit, como v1.2.0.</dd></div>
+          <div><dt>Changelog</dt><dd>Lista do que mudou em cada versão, escrita para quem usa.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Estamos na 1.4.2. Qual é a próxima versão em cada caso?</strong> Ao subir um número, os da direita voltam a zero. E repare: renomear é pequeno para nós e <strong>grande</strong> para quem usa. O número fala do efeito, não do esforço.</li>
+        <li><strong>Escreva as notas da versão 2.0.0 para os três bairros que usam o guia.</strong> O que quebra vem primeiro, com o que fazer. É a única parte que ninguém pode deixar de ler.</li>
+        <li><strong>Leia o que mudou desde a v1.4.2 e publique a versão certa, com notas úteis.</strong> Havia um conserto (1.4.3) e uma novidade (1.5.0): vence a mais forte. E uma versão publicada não se corrige por cima; sai uma nova.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p><strong>Releases › Draft a new release</strong> cria a tag e as notas; <strong>Generate release notes</strong> lista os PRs integrados desde a última. Use como rascunho e escreva você o que quebra. <a href="https://docs.github.com/pt/repositories/releasing-projects-on-github/managing-releases-in-a-repository">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> O número diz o efeito para quem usa: quebrou, somou ou consertou. As notas dizem o que fazer.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Which version is this?. The number states the impact on users: broke, added or fixed. The notes say what to do.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 10.2</p>
+      <h2 id="c1">Um ninho que fala por você</h2>
+      <p class="caso">A gráfica do bairro está procurando alguém para cuidar do site. Pediram “o seu GitHub”. Eu tenho 23 repositórios! 19 chamam-se <code>teste</code>.</p>
+      <h3>A ideia</h3>
+      <p>Quem olha um portfólio tem poucos minutos e uma pergunta: <strong>como essa pessoa trabalha?</strong> Três projetos bem contados valem mais que vinte abandonados. Cada um mostra o problema, <strong>o seu papel</strong>, como ver funcionando e uma decisão que você tomou. Issues, PRs e revisões públicas são prova de trabalho em equipe. E <strong>não invente</strong>: num projeto de estudo ou em grupo, diga isso. O gráfico verde de contribuições não mede qualidade, nem a sua.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>README de perfil</dt><dd>Texto no alto do seu perfil, vindo de um repositório público com o seu nome de usuário.</dd></div>
+          <div><dt>Fixar</dt><dd>Escolher até seis itens para o topo do perfil.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O Chico pode fixar três projetos. Quais contam melhor como ele trabalha?</strong> A calculadora poderia entrar se dissesse “feita seguindo o tutorial X; acrescentei Y”. O problema não é estudar, é esconder.</li>
+        <li><strong>Escreva o README de perfil do Chico, com o que é verdade na ficha.</strong> Curto, verdadeiro e com prova a um clique. “Revisei PRs de colegas” diz mais sobre trabalho em equipe que “ótima comunicação”.</li>
+        <li><strong>Num projeto em grupo, o Chico fez os mapas; a Bia, o resto. Como contar isso à gráfica?</strong> O histórico é público: quem contrata confere em um minuto. Contar certo valoriza você <strong>e</strong> a Bia.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Crie um repositório <strong>público</strong> com o mesmo nome do seu usuário e um <code>README.md</code>: ele aparece no alto do perfil. <strong>Customize your pins</strong> escolhe até seis itens. <a href="https://docs.github.com/pt/account-and-profile/tutorials/using-your-github-profile-to-enhance-your-resume">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Poucos projetos, bem contados: problema, seu papel, prova. E só o que é verdade.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A nest that speaks for you. Few projects, well told: problem, your role, evidence. And only what&#x27;s true.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 10.3</p>
+      <h2 id="c2">A colônia sem o Weaver</h2>
+      <p class="caso">Vou passar um mês fora, tecendo do outro lado do lago. Ontem percebi que só eu publico o site, só eu tenho a senha do domínio e só eu sei por que a feira mudou de página. Um ninho que depende de um pássaro só cai com ele.</p>
+      <h3>A ideia</h3>
+      <p>Equipe saudável espalha três coisas. <strong>Acesso</strong>, cada um com o mínimo para o seu papel: <em>Read</em> lê, <em>Triage</em> organiza issues e PRs, <em>Write</em> envia código, <em>Maintain</em> cuida do dia a dia do repositório, <em>Admin</em> pode tudo, inclusive apagar. <strong>Conhecimento</strong>: decisão importante vira texto curto, com contexto, escolha e consequência. <strong>Responsabilidade</strong>: o <code>CODEOWNERS</code> diz quem revisa cada parte. E mais de uma pessoa precisa poder agir numa emergência.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>CODEOWNERS</dt><dd>Arquivo que diz quem é chamado para revisar cada caminho do repositório.</dd></div>
+          <div><dt>Registro de decisão</dt><dd>Texto curto: contexto, o que se decidiu, por quê e o que isso causa.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Que papel basta para cada pessoa? (Os papéis Triage e Maintain existem em repositórios de organizações.)</strong> O que fica de fora de todas: <em>Admin</em>. Dê a duas pessoas de confiança, nem uma, nem dez.</li>
+        <li><strong>Complete o <code>CODEOWNERS</code> para que cada parte chame a pessoa certa.</strong> Vale a <strong>última</strong> regra que combina com o caminho; por isso a geral vem primeiro. E os donos precisam ter permissão de escrita, senão a linha é ignorada.</li>
+        <li><strong>Registre a decisão que só o Weaver sabia, para quem chegar depois.</strong> Cinco linhas que poupam uma discussão inteira daqui a um ano. O melhor lugar para isso é o próprio repositório, por exemplo em <code>docs/decisoes/</code>.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p><strong>Settings › Collaborators</strong> convida pessoas. Num repositório de conta pessoal só há dono e colaborador, que tem escrita; os cinco papéis exigem uma <strong>organização</strong>, que tem plano gratuito. <a href="https://docs.github.com/pt/get-started/learning-about-github/access-permissions-on-github">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Espalhe acesso, conhecimento e responsabilidade. Cada um com a própria conta e o menor papel que resolve.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The colony without Weaver. Spread access, knowledge and responsibility. Everyone with their own account and the smallest role that works.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 10.4</p>
+      <h2 id="c3">O ciclo inteiro, sem rede</h2>
+      <p class="caso">O Weaver já foi. A avó do Chico mandou um pedido: “quero saber onde há rampa e banheiro acessível”. Não vou dizer os passos. Você já sabe todos. Estou aqui para revisar, não para carregar.</p>
+      <h3>A ideia</h3>
+      <p>Do pedido ao ar: <strong>issue</strong> com critérios, <strong>branch</strong>, <strong>commits</strong> claros, <strong>pull request</strong> ligado à issue, <strong>checks</strong>, <strong>revisão</strong>, <strong>merge</strong>, <strong>publicação</strong> e <strong>release</strong>. Cada passo deixa um rastro, e o rastro é o que permite a outra pessoa continuar de onde você parou.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Rastreabilidade</dt><dd>Poder ir do que está no ar até o motivo, e voltar.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Leve o pedido da avó do Chico até o site no ar, com versão nova.</strong> Do pedido de uma avó até uma página no ar, com o porquê gravado em cada passo. Ninguém disse o que fazer. Isso é colaborar.</li>
+        <li><strong>Seis meses depois, alguém pergunta: “por que existe a página de acessibilidade?”. Qual caminho responde mais rápido?</strong> É o mesmo caminho do mundo 1, quando o Jão procurou a ponte. Só que desta vez o rastro foi você quem deixou.</li>
+        <li><strong>O que deste jogo você leva para um projeto de verdade <strong>no primeiro dia</strong>?</strong> Quem chega vê o que os outros já não veem: a dúvida de quem é novo é uma contribuição.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Num commit, o número entre parênteses, como <code>(#12)</code>, leva ao PR, e o PR leva à issue. Pratique num repositório seu: o pacote do projeto final traz os arquivos para começar. <a href="https://docs.github.com/pt/get-started/using-github/github-flow">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Da issue à release, cada passo deixa rastro. É o rastro que faz de um grupo uma equipe.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The full cycle, no net. From issue to release, each step leaves a trail. The trail is what turns a group into a team.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../09/">‹ Mundo 9</a> <a href="../../#/projeto">Projeto final ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

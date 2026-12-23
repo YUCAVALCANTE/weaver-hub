@@ -49,7 +49,7 @@ export function telaMissao(C, raiz, id) {
     F.progresso(passo / total);
     F.tecer(Math.min(4, feitos()));
     // a mesa de trabalho pede a largura toda; o Weaver espera ao lado, menor
-    const atual = typeof passos[passo] === 'number' ? mi.etapas[passo] : passos[passo] === 'transf' ? mi.transf : null;
+    const atual = typeof passos[passo] === 'number' ? mi.etapas[passos[passo]] : passos[passo] === 'transf' ? mi.transf : null;
     F.corpo.parentElement.classList.toggle('larga', ['mesa', 'quadro'].includes(atual?.tipo));
     som.palha();
     const p = passos[passo];
@@ -141,7 +141,7 @@ export function telaMissao(C, raiz, id) {
         retorno.className = 'retorno nao'; retorno.setAttribute('role', 'alert');
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, r.quase ? t('quase') : t('ainda')),
           certeza === 3 && !transf && indice === 0 ? h('p', { class: 'calibra' }, t('surpresa')) : null,
-          r.porque ? rico(r.porque) : null, r.msg ? h('p', {}, r.msg) : null,
+          r.porque ? rico(r.porque) : null, r.msg ? rico(r.msg) : null,
           h('p', { class: 'small' }, L('Ajuste e verifique de novo, ou peça uma dica.', 'Adjust and check again, or get a hint.')));
         vivo.reagir('pensa'); som.erro();
         mostrarRetorno(retorno);

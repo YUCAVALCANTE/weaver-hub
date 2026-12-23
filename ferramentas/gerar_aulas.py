@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Gera as páginas estáticas das aulas do Weaver.hub (SEO e leitura sem JavaScript).
 
-aulas/index.html lista os 12 mundos; aulas/NN/index.html traz, para cada mundo, as três missões com o caso,
-a ideia central, as palavras novas e a regra que vai para o diário, mais o convite para praticar no jogo.
+aulas/index.html lista os 10 mundos; aulas/NN/index.html traz, para cada mundo, as quatro missões com o caso,
+a ideia central, as palavras novas, o que se pratica (com a explicação), onde fica no GitHub e a regra, mais o convite para praticar no jogo.
 O conteúdo vem de conteudo/jogo.json (gerado por ferramentas/gerar_conteudo.py).
 
     python3 ferramentas/gerar_aulas.py             # grava aulas/ e imprime as URLs para o sitemap
@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+PT = lambda o: o["pt"] if isinstance(o, dict) else o  # texto igual nas duas línguas vem como texto puro
+EN = lambda o: o["en"] if isinstance(o, dict) else o
 URL = "https://yucavalcante.com/weaver-hub/"
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; "
        "connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'")
@@ -25,11 +27,13 @@ def e(s):
 
 
 def rico(s):
-    return re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", e(s))
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", e(s))
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    return re.sub(r"\*([^*\s][^*]*)\*", r"<em>\1</em>", s)
 
 
 def plano(s):
-    return re.sub(r"\*\*([^*]+)\*\*", r"\1", str(s))
+    return re.sub(r"\*\*([^*]+)\*\*", r"\1", str(s)).replace("`", "").replace("*", "")
 
 
 def cabeca(titulo, descricao, url, nivel, ld):
@@ -43,7 +47,7 @@ def cabeca(titulo, descricao, url, nivel, ld):
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descricao)}">
 <link rel="canonical" href="{url}">
-<meta name="theme-color" content="#0f241c">
+<meta name="theme-color" content="#f6ead2">
 <link rel="icon" href="{r}img/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{e(titulo)}">
@@ -61,19 +65,18 @@ def cabeca(titulo, descricao, url, nivel, ld):
 </head>
 <body class="aula">
 <a class="pular" href="#aula">Pular para o conteúdo</a>
-<div class="filete" aria-hidden="true"></div>
 <header class="topo">
   <div class="topo-in">
     <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
-    <a class="marca" href="{r}">Elephant<b>.gov</b></a>
-    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn mini" href="{r}">Jogar</a></nav>
+    <a class="marca" href="{r}">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="{r}">Jogar</a></nav>
   </div>
 </header>
 '''
 
 
 RODAPE = '''<footer class="rodape">
-  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. O Arquivo Atlas e seus casos são fictícios, feitos para ensinar.</p>
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
   <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
 </footer>
 </body>
@@ -82,47 +85,54 @@ RODAPE = '''<footer class="rodape">
 
 
 def curso():
-    return {"@type": "Course", "name": "Weaver.hub · Curso de governança de dados e IA grátis", "url": URL,
+    return {"@type": "Course", "name": "Weaver.hub · Curso de GitHub para iniciantes grátis", "url": URL,
             "provider": {"@type": "Organization", "name": "Code Fauna", "url": "https://yucavalcante.com/code-fauna/"}}
 
 
 def pagina_mundo(C, m):
     n = m["numero"]
     url = f"{URL}aulas/{n:02d}/"
-    titulo = f'{m["tema"]["pt"]}: aula grátis de governança de dados · Weaver.hub'
-    desc = f'Mundo {n} do Weaver.hub: {m["sabe"]["pt"]} Três casos do Arquivo Atlas, com a ideia, as palavras novas e a regra de cada um.'
-    termos = [plano(t["t"]["pt"]) for mid in m["missoes"] for t in C["missoes"][mid].get("termos", [])]
-    ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(m["tema"]["pt"]), "description": desc, "url": url,
+    titulo = f'{PT(m["tema"])}: aula grátis de GitHub · Weaver.hub'
+    desc = f'Mundo {n} do Weaver.hub: {PT(m["sabe"])} Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.'
+    termos = [plano(PT(t["t"])) for mid in m["missoes"] for t in C["missoes"][mid].get("termos", [])]
+    ld = [{"@context": "https://schema.org", "@type": "LearningResource", "name": plano(PT(m["tema"])), "description": desc, "url": url,
            "inLanguage": "pt-BR", "isAccessibleForFree": True, "learningResourceType": ["Lesson", "Game"], "educationalLevel": "Iniciante",
            "teaches": termos, "image": URL + "img/og.jpg", "isPartOf": curso(), "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Code Fauna", "item": "https://yucavalcante.com/code-fauna/"},
               {"@type": "ListItem", "position": 2, "name": "Weaver.hub", "item": URL},
               {"@type": "ListItem", "position": 3, "name": "Aulas", "item": URL + "aulas/"},
-              {"@type": "ListItem", "position": 4, "name": plano(m["tema"]["pt"]), "item": url}]}]
+              {"@type": "ListItem", "position": 4, "name": plano(PT(m["tema"])), "item": url}]}]
     blocos = []
     for k, mid in enumerate(m["missoes"]):
         mi = C["missoes"][mid]
-        ts = "\n".join(f'          <div><dt>{e(t["t"]["pt"])}</dt><dd>{rico(t["d"]["pt"])}</dd></div>' for t in mi.get("termos", []))
-        blocos.append(f'''    <section class="pagina capitulo" aria-labelledby="c{k}">
+        ts = "\n".join(f'          <div><dt>{e(PT(t["t"]))}</dt><dd>{rico(PT(t["d"]))}</dd></div>' for t in mi.get("termos", []))
+        pr = "\n".join(f'        <li><strong>{rico(PT(x["enunciado"]))}</strong> {rico(PT(x["explica"]))}</li>' for x in mi["etapas"])
+        blocos.append(f'''    <section class="folha capitulo" aria-labelledby="c{k}">
       <p class="kicker">Missão {n}.{k + 1}</p>
-      <h2 id="c{k}">{e(mi["titulo"]["pt"])}</h2>
-      <p class="caso">{rico(mi["abertura"]["pt"])}</p>
+      <h2 id="c{k}">{rico(PT(mi["titulo"]))}</h2>
+      <p class="caso">{rico(PT(mi["abertura"]))}</p>
       <h3>A ideia</h3>
-      <p>{rico(mi["ideia"]["pt"])}</p>
-      {f'<h3>Palavras novas</h3>{chr(10)}        <dl class="termos">{chr(10)}{ts}{chr(10)}        </dl>' if ts else ""}
-      <p class="regra-aula"><span>Para o diário:</span> {rico(mi["regra"]["pt"])}</p>
-      <p lang="en" class="em-ingles"><span>In English:</span> {e(mi["titulo"]["en"])}. {rico(mi["regra"]["en"])}</p>
+      <p>{rico(PT(mi["ideia"]))}</p>
+      {f'<h3>Palavras novas</h3>{chr(10)}        <dl class="aula-termos">{chr(10)}{ts}{chr(10)}        </dl>' if ts else ""}
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+{pr}
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>{rico(PT(mi["real"]["texto"]))} <a href="{e(mi["real"]["url"])}">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> {rico(PT(mi["regra"]))}</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> {rico(EN(mi["titulo"]))}. {rico(EN(mi["regra"]))}</p>
     </section>''')
     ant = f'<a href="../{n - 1:02d}/">‹ Mundo {n - 1}</a>' if n > 1 else '<span></span>'
     prox = f'<a href="../{n + 1:02d}/">Mundo {n + 1} ›</a>' if n < len(C["mundos"]) else '<a href="../../#/projeto">Projeto final ›</a>'
     return cabeca(titulo, desc, url, 2, ld) + f'''<main id="aula" class="aula-in">
   <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo {n}</nav>
   <header class="aula-topo">
-    <p class="kicker-claro">Aula grátis · Mundo {n} · <span lang="en">{e(m["nome"])}</span></p>
-    <h1>{e(m["tema"]["pt"])}</h1>
-    <p class="sub">{e(m["missao"]["pt"])} Ao final, você vai saber: {e(m["sabe"]["pt"])[0].lower()}{e(m["sabe"]["pt"])[1:]}</p>
-    <p><a class="btn" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>
+    <p class="kicker">Aula grátis · Mundo {n} · {e(m["nome_pt"])}</p>
+    <h1>{e(PT(m["tema"]))}</h1>
+    <p class="sub">{rico(PT(m["missao"]))} Ao final, você vai saber: {rico(PT(m["sabe"])[0].lower() + PT(m["sabe"])[1:])}</p>
+    <p><a class="btn barro" href="../../#/mundo/{n}">Praticar este mundo jogando</a></p>
   </header>
 {chr(10).join(blocos)}
   <nav class="vizinhos" aria-label="Outros mundos">{ant} {prox}</nav>
@@ -132,22 +142,22 @@ def pagina_mundo(C, m):
 
 def pagina_indice(C):
     url = URL + "aulas/"
-    titulo = "Aulas grátis de governança de dados e IA · Weaver.hub"
-    desc = "As 12 aulas do Weaver.hub para ler sem instalar nada: confiança nos dados, catálogo, glossário, RACI, qualidade, dados mestres, linhagem, LGPD, acesso, modelos de IA, controles e comitê."
+    titulo = "Aulas grátis de GitHub para iniciantes · Weaver.hub"
+    desc = "As 10 aulas do Weaver.hub para ler sem instalar nada: commits, README, issues, quadros, branches, pull requests, revisão, conflitos, forks, licenças, GitHub Pages, Actions e releases."
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": titulo, "url": url, "itemListElement": [
-        {"@type": "ListItem", "position": m["numero"], "url": f'{URL}aulas/{m["numero"]:02d}/', "name": plano(m["tema"]["pt"])} for m in C["mundos"]]}]
+        {"@type": "ListItem", "position": m["numero"], "url": f'{URL}aulas/{m["numero"]:02d}/', "name": plano(PT(m["tema"]))} for m in C["mundos"]]}]
     atos = []
     for a, ato in enumerate(C["atos"], 1):
-        itens = "\n".join(f'        <li><a href="{m["numero"]:02d}/"><span class="num">{m["numero"]}</span> <span><strong>{e(m["tema"]["pt"])}</strong><br>{e(m["sabe"]["pt"])}</span></a></li>'
+        itens = "\n".join(f'        <li><a href="{m["numero"]:02d}/"><span class="num">{m["numero"]}</span> <span><strong>{e(PT(m["tema"]))}</strong><br>{rico(PT(m["sabe"]))}</span></a></li>'
                           for m in C["mundos"] if m["ato"] == a)
-        atos.append(f'    <section class="pagina capitulo" aria-labelledby="a{a}">\n      <h2 id="a{a}">Ato {a} · {e(ato["nome"]["pt"])}</h2>\n      <ol class="indice">\n{itens}\n      </ol>\n    </section>')
+        atos.append(f'    <section class="folha capitulo" aria-labelledby="a{a}">\n      <h2 id="a{a}">Galho {a} · {e(PT(ato))}</h2>\n      <ol class="indice">\n{itens}\n      </ol>\n    </section>')
     return cabeca(titulo, desc, url, 1, ld) + f'''<main id="aula" class="aula-in">
   <nav class="trilha" aria-label="Você está em"><a href="../">Weaver.hub</a> › Aulas</nav>
   <header class="aula-topo">
-    <p class="kicker-claro">Curso grátis · 12 mundos · 36 casos</p>
-    <h1>Aulas de governança de dados e IA</h1>
+    <p class="kicker">Curso grátis · 10 mundos · 40 casos</p>
+    <h1>Aulas de GitHub para iniciantes</h1>
     <p class="sub">{e(desc)} Cada aula resume o que o jogo ensina; para praticar com casos, dicas e revisão, jogue.</p>
-    <p><a class="btn" href="../">Jogar o Weaver.hub</a> <a class="btn couro" href="../ementa/">Ver a ementa</a></p>
+    <p><a class="btn barro" href="../">Jogar o Weaver.hub</a> <a class="btn palha" href="../ementa/">Ver a ementa</a></p>
   </header>
 {chr(10).join(atos)}
 </main>

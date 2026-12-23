@@ -10,15 +10,15 @@ const { chromium, devices } = require('playwright');
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = (process.argv[2] || 'http://localhost:8765/').replace(/\/?$/, '/');
 
-// progresso semeado: tudo concluído há dois dias (a revisão tem fichas e todas as telas abrem)
+// progresso semeado: tudo concluído há dois dias (a revisão tem perguntas e todas as telas abrem)
 const dia = 86400000;
-const SEMENTE = { v: 1, ajustes: { textoMaior: false, contraste: false, animacoes: null, sons: false, metricas: true }, licoes: {}, dias: [], meta: { porSemana: 3 },
+const SEMENTE = { v: 1, ajustes: { textoMaior: false, contraste: false, animacoes: null, sons: false, metricas: true }, licoes: {}, projeto: {}, dias: [], meta: { porSemana: 3 },
   revisao: {}, revisoes: [], antesVisto: true, diagnostico: false, xp: 400,
   missoes: Object.fromEntries(C.ordem.map(id => [id, { etapas: { 0: { pista: 0, demo: false } }, transf: null, concluida: true, concluidaEm: Date.now() - 2 * dia, passo: 0, previsoes: {}, erros: [] }])) };
 
 // uma missão por tipo de exercício, para auditar cada tela de pergunta
 const alvos = [];
-for (const tipo of ['escolha', 'multipla', 'classificar', 'ordenar', 'raci', 'regras', 'numero']) {
+for (const tipo of ['escolha', 'multipla', 'classificar', 'ordenar', 'numero', 'lacunas', 'texto', 'revisar', 'quadro', 'mesa']) {
   for (const id of C.ordem) {
     const k = C.missoes[id].etapas.findIndex(e => e.tipo === tipo);
     if (k >= 0) { alvos.push({ tipo, id, k }); break; }
@@ -33,7 +33,7 @@ async function auditar(p, nome) {
   const extra = await p.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`rolagem lateral (${document.documentElement.scrollWidth}px)`);
-    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.regra, label.cz').forEach(el => {
+    document.querySelectorAll('a, button, select, input:not(.visualmente-oculto), label.ficha, label.gaveta-op, label.cz').forEach(el => {
       const q = el.getBoundingClientRect(), cs = getComputedStyle(el);
       if (!q.width || !q.height || cs.visibility === 'hidden' || el.closest('p, li.cap-tit, dd, .cert-verifique')) return;
       if (q.width < 24 || q.height < 24) out.push(`alvo pequeno (${Math.round(q.width)}×${Math.round(q.height)}): ${(el.textContent || el.getAttribute('aria-label') || el.className).trim().slice(0, 40)}`);
@@ -59,13 +59,14 @@ for (const [rot, disp] of telas) {
     const ir = async hash => { const m = hash.match(/missao\/(\w+)/); if (m) await p.evaluate(id => { const e = JSON.parse(localStorage.getItem('weaver-hub:v1')); if (e?.missoes?.[id]) { e.missoes[id].passo = 0; localStorage.setItem('weaver-hub:v1', JSON.stringify(e)); } }, m[1]).catch(() => {}); await p.goto(`${BASE}?a=${++vez}${hash}`); await p.locator('main h1, .foco-corpo h1').first().waitFor(); };
     await ir('#/'); await auditar(p, n('início'));
     await p.locator('.topo-acoes .botao-icone').nth(1).click(); await p.locator('dialog.ajustes').waitFor(); await auditar(p, n('ajustes')); await p.keyboard.press('Escape');
-    await ir('#/mundo/7'); await auditar(p, n('volume aberto'));
-    await ir('#/diario'); await auditar(p, n('diário'));
+    await ir('#/mundo/7'); await auditar(p, n('ninho aberto'));
+    await ir('#/diario'); await auditar(p, n('caderno'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
     await ir('#/certificado'); await auditar(p, n('certificado'));
     await ir('#/revisao'); await auditar(p, n('revisão'));
     await ir('#/diagnostico'); await auditar(p, n('já sei um pouco'));
     await ir('#/projeto'); await auditar(p, n('projeto final'));
+    if (lang === 'pt') { await p.locator('[data-entrega=revisao]').click(); await auditar(p, n('projeto, entrega na mesa')); await p.locator('.mesa .pr-b').first().click(); await auditar(p, n('mesa, pull request aberto')); }
     if (lang === 'pt') {
       // páginas estáticas: ementa, aulas e 404 (leitura sem JavaScript, SEO)
       for (const [cam, nome] of [['ementa/', 'ementa'], ['aulas/', 'índice das aulas'], ['aulas/01/', 'aula do mundo 1'], ['aulas/10/', 'aula do mundo 10'], ['404.html', 'página 404']]) {
@@ -76,16 +77,16 @@ for (const [rot, disp] of telas) {
         const mi = C.missoes[a.id];
         await ir(`#/missao/${a.id}`);
         await p.locator('.piso-botoes .btn').last().click();
-        for (let k = 0; k < a.k; k++) { await responder(p, mi.etapas[k]); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor({ timeout: 4000 }).catch(() => { throw new Error(`${a.id} etapa ${k + 1}`); }); await botao(p, 'Seguir').click(); }
+        for (let k = 0; k < a.k; k++) { await responder(p, mi.etapas[k], true, `${a.id}.${k + 1}`); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor({ timeout: 4000 }).catch(() => { throw new Error(`${a.id} etapa ${k + 1}`); }); await botao(p, 'Seguir').click(); }
         await auditar(p, n(`pergunta (${a.tipo})`));
         await botao(p, 'Verificar').click(); await auditar(p, n(`aviso (${a.tipo})`));
         await botao(p, 'Pedir dica').click();
-        await responder(p, mi.etapas[a.k]); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor();
+        await responder(p, mi.etapas[a.k], true, `${a.id}.${a.k + 1}`); await botao(p, 'Verificar').click(); await p.locator('.retorno.ok').waitFor();
         await auditar(p, n(`acerto (${a.tipo})`));
       }
-      // erro, regra para o diário e fim
-      await ir('#/missao/m02a'); await p.locator('.piso-botoes .btn').last().click();
-      await p.locator('.foco-corpo .fichas label').last().click(); await botao(p, 'Verificar').click(); await auditar(p, n('erro'));
+      // erro, regra e fim
+      await ir('#/missao/m01a'); await p.locator('.piso-botoes .btn').last().click();
+      await responder(p, C.missoes.m01a.etapas[0], false); await botao(p, 'Verificar').click(); await auditar(p, n('erro'));
     }
     await ctx.close();
   }

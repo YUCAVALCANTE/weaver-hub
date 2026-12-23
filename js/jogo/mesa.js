@@ -2,7 +2,7 @@
 // pull requests e ajustes, com os objetivos da missão conferidos ao vivo. Interface própria, com os mesmos conceitos
 // que a pessoa vai encontrar no GitHub, e nada sai do navegador.
 import { tx, L } from './i18n.js';
-import { h, s, anunciar, NOMES } from './ui.js';
+import { h, s, rico, anunciar, NOMES } from './ui.js';
 import * as R_ from './repo.js';
 import { markdown, pagina } from './markdown.js';
 import { som } from './sons.js';
@@ -93,7 +93,7 @@ function galhos(R) {
   for (const c of todos) for (const p of c.pais) {
     const a = ids.get(p), b = ids.get(c.id); if (!a) continue;
     const meio = (a.x + b.x) / 2;
-    const d = a.y === b.y ? `M${a.x} ${a.y} C${meio} ${a.y + 3} ${meio} ${a.y - 2} ${b.x} ${b.y}` : `M${a.x} ${a.y} C${a.x + 26} ${a.y} ${b.x - 26} ${b.y} ${b.x} ${b.y}`;
+    const d = a.y === b.y ? `M${a.x} ${a.y} C${meio} ${a.y + 3} ${meio} ${a.y - 2} ${b.x} ${b.y}` : b.y > a.y ? `M${a.x} ${a.y} C${a.x + 24} ${a.y} ${a.x + 8} ${b.y} ${a.x + 40} ${b.y} L${Math.max(b.x, a.x + 40)} ${b.y}` : `M${a.x} ${a.y} L${Math.max(a.x, b.x - 40)} ${a.y} C${b.x - 8} ${a.y} ${b.x - 24} ${b.y} ${b.x} ${b.y}`;
     arestas.push(s('path', { d, class: 'gl-ramo' }), s('path', { d, class: 'gl-fibra' }));
   }
   for (const c of todos) { const q = ids.get(c.id); contas.push(s('circle', { cx: q.x, cy: q.y, r: 9, class: `gl-conta${c.pais.length > 1 ? ' uniao' : ''}${c.autor === 'voce' ? ' minha' : ''}` }), s('circle', { cx: q.x - 3, cy: q.y - 3, r: 2.4, class: 'gl-brilho' })); }
@@ -104,9 +104,10 @@ function galhos(R) {
     vistos[n] = 1;
     rotulos.push(s('text', { x: 26 + PX * k - 8, y, class: `gl-nome${n === R.ramo ? ' aqui' : ''}` }, n));
     if (y - 5 !== q.y) arestas.push(s('path', { d: `M${q.x} ${q.y} C${q.x + 20} ${q.y} ${q.x + 10} ${y - 5} ${q.x + 34} ${y - 5} L${26 + PX * k - 14} ${y - 5}`, class: 'gl-ponta' }));
+    else if (q.x < 26 + PX * (k - 1)) arestas.push(s('path', { d: `M${q.x} ${q.y} L${26 + PX * k - 18} ${q.y}`, class: 'gl-ponta' }));
   }
   const desc = L(`Branches: ${nomes.map(n => `${n} com ${R_.historico(R, n).length} commits`).join('; ')}. Você está em ${R.ramo}.`, `Branches: ${nomes.map(n => `${n} with ${R_.historico(R, n).length} commits`).join('; ')}. You are on ${R.ramo}.`);
-  return h('div', { class: 'galhos', role: 'img', 'aria-label': desc }, h('div', { class: 'galhos-in' }, s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' }, arestas, contas, rotulos)));
+  return h('div', { class: 'galhos', role: 'region', tabindex: '0', 'aria-label': L('Desenho das branches', 'Branch drawing') }, h('div', { class: 'galhos-in', role: 'img', 'aria-label': desc }, s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' }, arestas, contas, rotulos)));
 }
 
 // ---------- editor de conflito (também usado fora da mesa) ----------
@@ -172,7 +173,7 @@ export function montarMesa(ex) {
   // --- objetivos ---
   function painelObjetivos() {
     return h('section', { class: 'objetivos', 'aria-label': L('Objetivos da mesa', 'Bench goals') }, h('p', { class: 'nota-tit' }, L('Para fechar esta mesa', 'To finish this bench')),
-      h('ul', {}, objetivos.map(o => { const k = feito(o); return h('li', { class: k ? 'feito' : '' }, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }, k ? L('Feito: ', 'Done: ') : L('Falta: ', 'To do: ')), h('span', {}, tx(o.texto))); })));
+      h('ul', {}, objetivos.map(o => { const k = feito(o); return h('li', { class: k ? 'feito' : '' }, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }, k ? L('Feito: ', 'Done: ') : L('Falta: ', 'To do: ')), rico(o.texto, 'span')); })));
   }
 
   // --- arquivos ---

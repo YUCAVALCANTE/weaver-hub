@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Open source, fork e licença: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 7 do Weaver.hub: Respeitar licença, regras de contribuição, escopo e código de conduta. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/07/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Open source, fork e licença: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 7 do Weaver.hub: Respeitar licença, regras de contribuição, escopo e código de conduta. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/07/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Open source, fork e licença",
+  "description": "Mundo 7 do Weaver.hub: Respeitar licença, regras de contribuição, escopo e código de conduta. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/07/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Licença",
+   "Open source",
+   "Fork",
+   "Upstream",
+   "Coautoria",
+   "DCO",
+   "Mantenedor",
+   "Direito de imagem"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Open source, fork e licença",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/07/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 7</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 7 · Revoada</p>
+    <h1>Open source, fork e licença</h1>
+    <p class="sub">Ler as regras de um projeto aberto, preparar uma contribuição e dar o crédito certo. Ao final, você vai saber: respeitar licença, regras de contribuição, escopo e código de conduta.</p>
+    <p><a class="btn barro" href="../../#/mundo/7">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 7.1</p>
+      <h2 id="c0">Está na internet, posso usar?</h2>
+      <p class="caso">O Chico achou um mapa lindo num repositório público e já ia colar no nosso guia. “Está aberto, ué!” Aberto para ver, Chico. Para usar, depende do bilhete na porta: a licença.</p>
+      <h3>A ideia</h3>
+      <p>Público <strong>não</strong> quer dizer livre. Sem licença, valem os direitos autorais: dá para ver e fazer fork no GitHub, mas não copiar, mudar e distribuir. A <strong>licença</strong> diz o que pode e o que se pede em troca. <strong>MIT</strong> pede para manter o aviso; <strong>Apache-2.0</strong> pede isso e trata de patentes; <strong>GPL-3.0</strong> pede que versões distribuídas continuem abertas sob a mesma licença. Textos e imagens costumam usar <strong>Creative Commons</strong>, como a <strong>CC BY</strong>, que pede crédito.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Licença</dt><dd>Texto que diz o que os outros podem fazer com a obra e sob quais condições.</dd></div>
+          <div><dt>Open source</dt><dd>Código com licença que permite usar, estudar, mudar e distribuir.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O que cada licença pede, no essencial, de quem <strong>distribui</strong> uma versão modificada?</strong> O <strong>SA</strong> de CC BY-SA quer dizer <em>share alike</em>, compartilhar igual: além do crédito, a obra derivada leva a mesma licença. Isto é um resumo para se orientar; em caso sério, leia a licença inteira ou procure quem entende de direito.</li>
+        <li><strong>O mapa que o Chico achou está num repositório público <strong>sem</strong> arquivo LICENSE. O que ele pode fazer?</strong> Muita gente esquece a licença sem querer. Perguntar é rápido e deixa a resposta registrada.</li>
+        <li><strong>O segundo mapa é <strong>CC BY 4.0</strong>. Escreva o crédito completo: título, autora, fonte, licença e o que mudou.</strong> Título, autor, fonte e licença, mais a mudança. Com isso, qualquer pessoa chega ao original e sabe o que pode fazer.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Ao criar um arquivo chamado <code>LICENSE</code> pelo navegador, aparece <strong>Choose a license template</strong>. Depois, a licença fica visível no painel <strong>About</strong> do repositório. <a href="https://docs.github.com/pt/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Público é para ver; licença é para usar. Sem licença, pergunte. Com licença, cumpra.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> It&#x27;s online, can I use it?. Public means you can look; a licence means you can use. No licence, ask. With one, comply.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 7.2</p>
+      <h2 id="c1">Contribuir de fora</h2>
+      <p class="caso">A colônia vizinha mantém as “Trilhas da serra”, e a distância do mirante está errada. Você quer corrigir, mas não tem permissão para escrever no repositório deles. Nem precisa.</p>
+      <h3>A ideia</h3>
+      <p>Um <strong>fork</strong> é a sua cópia do repositório, na sua conta, ligada ao original. Você trabalha numa branch do fork e abre um PR <strong>do seu fork para o original</strong>, que costuma ser chamado de <strong>upstream</strong>. Como o original continua andando, antes de começar algo novo você <strong>sincroniza</strong> o fork. E mantenha a <code>main</code> do fork limpa: use branches, senão sincronizar vira conflito.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Fork</dt><dd>Cópia de um repositório na sua conta, ligada ao original.</dd></div>
+          <div><dt>Upstream</dt><dd>O repositório original de onde veio o fork.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Precisa de fork ou basta uma branch?</strong> A diferença é a <strong>permissão</strong>: quem pode escrever usa branch; quem não pode, fork. O terceiro caso é um fork que não quer voltar, e tudo bem, se a licença permitir.</li>
+        <li><strong>Seu fork está atrasado. Sincronize, corrija numa branch (o mirante fica a 7 km) e abra o PR para o original.</strong> Se você não tivesse sincronizado, mandaria uma versão sem a trilha da mata, ou com conflito. E o PR respondeu à pergunta que eles fariam, porque você leu as regras antes.</li>
+        <li><strong>Uma semana depois, ninguém respondeu ao PR. O que fazer?</strong> “Oi! Posso ajudar em algo para facilitar a revisão?” E se o projeto estiver parado, o fork é seu para usar, dentro da licença.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>O botão <strong>Fork</strong> fica no alto do repositório; <strong>Sync fork</strong>, no alto do seu fork. Ao abrir o PR, a opção <strong>Allow edits by maintainers</strong> deixa a equipe do projeto ajustar a sua branch. <a href="https://docs.github.com/pt/pull-requests/how-tos/work-with-forks/fork-a-repo">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Sem permissão de escrita: fork, sincronize, branch, PR para o original. E leia as regras da casa.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Contributing from outside. No write access: fork, sync, branch, PR to the original. And read the house rules.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 7.3</p>
+      <h2 id="c2">Regras da casa, crédito e gente</h2>
+      <p class="caso">Meu PR entrou no projeto dos vizinhos! Só que esqueci de contar que a Bia fez metade comigo. Ela viu o nome dela em lugar nenhum e ficou quieta. Quieta demais.</p>
+      <h3>A ideia</h3>
+      <p>Num projeto aberto, contribuir é <strong>conviver</strong>. O <code>CONTRIBUTING.md</code> diz como mandar; o código de conduta diz como tratar as pessoas e a quem recorrer. <strong>Crédito</strong> se dá onde fica registrado: no commit, com a linha <code>Co-authored-by:</code>. Alguns projetos pedem ainda uma declaração de que você pode ceder aquele trabalho: a linha <code>Signed-off-by:</code> (<strong>DCO</strong>) ou um acordo assinado (<strong>CLA</strong>). E contribuição não é só código: relatar, traduzir, revisar e responder dúvidas também contam.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Coautoria</dt><dd>Linha no fim do commit que credita quem fez junto.</dd></div>
+          <div><dt>DCO</dt><dd>Declaração, no commit, de que você tem o direito de contribuir com aquilo.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Reescreva a mensagem do commit, dando crédito à Bia do jeito que o GitHub reconhece.</strong> O GitHub mostra as duas pessoas no commit. O endereço <code>noreply</code> existe para isto: dar crédito sem publicar o e-mail de ninguém.</li>
+        <li><strong>Numa issue, alguém responde a uma novata: “se não sabe usar, não atrapalhe”. Você é colaborador. O que fazer?</strong> A resposta dos outros é o que ela vai lembrar do projeto. Casos graves vão ao canal reservado do <code>CODE_OF_CONDUCT.md</code> ou ao <strong>Report content</strong> do GitHub.</li>
+        <li><strong>O CONTRIBUTING de um projeto pede DCO. O que a sua linha <code>Signed-off-by:</code> declara?</strong> DCO é uma declaração leve, commit a commit. CLA é um acordo assinado uma vez, em geral com uma empresa ou fundação. Leia antes de assinar: se você fez no trabalho, o direito pode ser do seu empregador.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Em <strong>Settings › Emails</strong>, a opção <strong>Keep my email addresses private</strong> faz os seus commits pelo site usarem o endereço <code>noreply</code>. <a href="https://docs.github.com/pt/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Leia as regras, trate bem quem chega e dê crédito onde ele fica gravado.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> House rules, credit and people. Read the rules, treat newcomers well and give credit where it&#x27;s recorded.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 7.4</p>
+      <h2 id="c3">Cuidar da porta</h2>
+      <p class="caso">Agora o guia é aberto, e você cuida da porta. Chegou o PR #75, da Duda, primeira contribuição dela: duas fotos da festa. Ela está animada, e uma das fotos não pode entrar.</p>
+      <h3>A ideia</h3>
+      <p>Manter um projeto aberto é proteger três coisas ao mesmo tempo: <strong>o projeto</strong> (licença, privacidade, qualidade), <strong>as pessoas retratadas nele</strong> e <strong>quem contribui</strong>. Uma regra clara e um caminho possível protegem os três. Lembre também: fotos têm autor <strong>e</strong> têm gente dentro.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Mantenedor</dt><dd>Quem cuida do projeto: revisa, decide e responde.</dd></div>
+          <div><dt>Direito de imagem</dt><dd>O direito de cada pessoa sobre o uso da própria imagem.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Leia a conversa. O que impede <code>festa.jpg</code> de entrar?</strong> Três motivos independentes. Mesmo com autor e licença, faltaria a autorização de quem aparece, e com crianças o cuidado é ainda maior.</li>
+        <li><strong>Revise o PR da Duda: segure a foto errada, aproveite a certa e integre quando estiver em ordem.</strong> Metade do PR dela era ótima, e entrou. Repare num limite: a <code>festa.jpg</code> ainda existe nos commits da branch. Se o problema fosse grave, tirar da página não bastaria; seria preciso limpar o histórico e, em repositório público, pedir ajuda ao <strong>GitHub Support</strong> para remover o que ficou em cache.</li>
+        <li><strong>Para evitar que isso se repita, qual mudança ajuda mais?</strong> Boa regra ensina na hora certa, em vez de punir depois.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Para quem contribui pela primeira vez, o GitHub mostra um selo <strong>First-time contributor</strong> no PR. É a hora de caprichar na resposta. <a href="https://docs.github.com/pt/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Quem cuida da porta protege o projeto, as pessoas dentro dele e quem está chegando.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Minding the door. Whoever minds the door protects the project, the people in it and those arriving.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../06/">‹ Mundo 6</a> <a href="../08/">Mundo 8 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

@@ -25,20 +25,21 @@ export function telaCertificado(C, raiz) {
   const voltar = h('a', { class: 'voltar', href: '#/' }, '← ', t('voltarEstante'));
   const titulo = L('Certificado', 'Certificate');
 
+  const espera = () => h('div', { class: 'no-galho', 'aria-hidden': 'true' }, h('img', { class: 'ng-ave', src: 'img/weaver.webp', alt: '', width: 292, height: 250 }), h('img', { class: 'ng-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 }));
   const projetoFalta = C.projeto && !st.missoes[C.projeto.id]?.concluida;
   if (feitas === total && projetoFalta) {
-    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+    limpar(raiz).append(h('article', { class: 'pagina-cert pagina-espera envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Weaver.hub'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu as ${total} missões. Falta o projeto final, aprovado com ${C.projeto.minimo} de 100 pontos.`, `You've completed all ${total} missions. The final project is left, passed with ${C.projeto.minimo} out of 100 points.`)),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/projeto' }, L('Fazer o projeto final', 'Do the final project'))), espera()));
     return;
   }
   if (feitas < total) {
-    limpar(raiz).append(h('article', { class: 'pagina-cert envelope' }, voltar,
+    limpar(raiz).append(h('article', { class: 'pagina-cert pagina-espera envelope' }, voltar,
       h('p', { class: 'sobre' }, 'Weaver.hub'), h('h1', { tabindex: '-1' }, titulo),
       h('p', { class: 'lead' }, L(`Você concluiu ${feitas} de ${total} missões. O certificado sai quando as ${total} estiverem concluídas${C.projeto ? ' e o projeto final for aprovado' : ''}.`, `You have completed ${feitas} of ${total} missions. The certificate is available once all ${total} are complete${C.projeto ? ' and the final project is passed' : ''}.`)),
       h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
-      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/' }, L('Seguir a jornada', 'Continue the journey')))));
+      h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: '#/' }, L('Seguir a jornada', 'Continue the journey'))), espera()));
     return;
   }
 

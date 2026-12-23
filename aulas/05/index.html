@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Branch, diff e pull request: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 5 do Weaver.hub: Abrir um pull request numa branch própria, com mudança específica e bem explicada. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/05/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Branch, diff e pull request: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 5 do Weaver.hub: Abrir um pull request numa branch própria, com mudança específica e bem explicada. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/05/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Branch, diff e pull request",
+  "description": "Mundo 5 do Weaver.hub: Abrir um pull request numa branch própria, com mudança específica e bem explicada. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/05/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Branch",
+   "main",
+   "Diff",
+   "Contexto",
+   "Pull request",
+   "Rascunho",
+   "Atualizar a branch",
+   "Base"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Branch, diff e pull request",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/05/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 5</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 5 · Proposta</p>
+    <h1>Branch, diff e pull request</h1>
+    <p class="sub">Corrigir um arquivo sem mexer direto na versão principal. Ao final, você vai saber: abrir um pull request numa branch própria, com mudança específica e bem explicada.</p>
+    <p><a class="btn barro" href="../../#/mundo/5">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 5.1</p>
+      <h2 id="c0">Um galho só para a ideia</h2>
+      <p class="caso">A <code>main</code> é a versão que o bairro lê. Ontem o Chico testou uma ideia direto nela, e por duas horas o telefone do posto foi “XXXX TESTE”. Testar é ótimo. Testar no galho onde todo mundo mora, não.</p>
+      <h3>A ideia</h3>
+      <p>Uma <strong>branch</strong> é uma linha de trabalho separada. Ela nasce de um ponto da <code>main</code> e segue com os próprios commits, sem mexer em mais nada. Criar é instantâneo, porque a branch é só um <strong>nome que aponta para um commit</strong>. Se a ideia vingar, ela volta para a <code>main</code>; se não, a branch é apagada e nada aconteceu. Dê um nome que conte a ideia: <code>corrige-ramal-posto</code>.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Branch</dt><dd>Um nome que aponta para o último commit de uma linha de trabalho.</dd></div>
+          <div><dt>main</dt><dd>A branch principal, que vale como versão oficial.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O posto mudou para o ramal 27. Faça a correção numa branch própria e deixe a <code>main</code> intacta.</strong> Olhe os galhos: a sua conta está num galho novo, e a <code>main</code> parou onde estava. Troque de branch na lista e abra <code>contatos.md</code>: o ramal muda na sua frente, porque são duas versões do mesmo arquivo.</li>
+        <li><strong>Você terminou a correção na branch e um vizinho abre o guia agora. Que ramal ele vê?</strong> Separar não basta: é preciso <strong>propor a volta</strong>. Essa volta é o pull request, daqui a duas missões.</li>
+        <li><strong>Quais nomes de branch ajudam a equipe?</strong> Vale citar o número da issue ou uma área antes da barra. O nome da pessoa não ajuda: quem fez já aparece nos commits, e o Chico vai ter outras ideias.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>O botão com o nome da branch, no alto da lista de arquivos, troca e cria branches. Dentro de uma issue, <strong>Create a branch</strong> já cria uma com o número e o título dela. <a href="https://docs.github.com/pt/pull-requests/reference/branches">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> A <code>main</code> é de todos. Cada ideia ganha a própria branch, com um nome que a explica.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> A branch just for the idea. <code>main</code> belongs to everyone. Each idea gets its own branch, with a name that explains it.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 5.2</p>
+      <h2 id="c1">O que mudou de verdade</h2>
+      <p class="caso">O Chico avisou: “só arrumei uma vírgula”. Eu olhei o diff: arrumou a vírgula e apagou a saída de emergência. Ele não mentiu; ele não viu. Quem lê o diff vê.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>diff</strong> compara duas versões, linha a linha. <code>+</code> é linha que entrou, <code>−</code> é linha que saiu; sem sinal, é contexto para você se localizar. Mudar uma letra aparece como uma linha que sai e outra que entra. Leia primeiro o que <strong>saiu</strong>: é onde os acidentes se escondem, porque ninguém descreve o que apagou sem querer.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Diff</dt><dd>A diferença entre duas versões, linha a linha.</dd></div>
+          <div><dt>Contexto</dt><dd>Linhas iguais em volta da mudança, para você se situar.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O Chico disse que só trocou o horário. O que o diff conta?</strong> Uma linha − seguida de uma + parecida é uma <strong>alteração</strong>. Uma − sozinha é uma <strong>remoção</strong>.</li>
+        <li><strong>Numa página de 40 linhas, alguém trocou o título, juntou dois parágrafos de uma linha num só e acrescentou um link numa linha nova. Quantas linhas aparecem com <code>+</code>?</strong> Título novo (1), parágrafo juntado (1) e link (1): <strong>3</strong>. Com −, seriam também 3: o título antigo e os dois parágrafos. O tamanho da página não importa.</li>
+        <li><strong>A descrição diz: “Acrescenta o telefone da feira”. Marque as linhas que não têm a ver com isso.</strong> Pode ser engano ou pode ser de propósito; o diff não diz. Por isso a resposta é uma <strong>pergunta</strong>: “o horário e a entrada mudaram mesmo?”.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Em qualquer pull request, a aba <strong>Files changed</strong> mostra o diff. A engrenagem deixa escolher lado a lado (<strong>Split</strong>) ou uma coluna só (<strong>Unified</strong>), e a caixa <strong>Viewed</strong> marca os arquivos que você já leu. <a href="https://docs.github.com/pt/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Leia o diff, não a promessa. Comece pelas linhas que saíram.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What really changed. Read the diff, not the promise. Start with the lines that went out.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 5.3</p>
+      <h2 id="c2">A proposta que se explica</h2>
+      <p class="caso">A sua branch está pronta. Agora vem o convite: “olha o que eu fiz, posso juntar?”. O último convite que o Jão recebeu dizia só “PR”, sem descrição, com 14 arquivos. Ele deixou para depois. Faz um mês.</p>
+      <h3>A ideia</h3>
+      <p>O <strong>pull request</strong> (PR) propõe levar os commits de uma branch para outra e abre a conversa sobre eles. Um bom PR responde antes da pergunta: <strong>o que muda</strong>, <strong>por quê</strong> e <strong>como conferir</strong>. <code>Closes #61</code> na descrição liga a proposta à issue e a fecha quando o PR entra na branch padrão. Precisa ser em <strong>inglês</strong>: <code>close</code>, <code>fix</code> ou <code>resolve</code>; “Fecha #61” o GitHub não entende.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Pull request</dt><dd>Proposta para levar os commits de uma branch para outra, com conversa e revisão.</dd></div>
+          <div><dt>Rascunho</dt><dd>PR aberto cedo, para mostrar o caminho; ainda não pode ser integrado.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Corrija a rota da issue #61 numa branch e abra um pull request que o Jão consiga revisar em 2 minutos.</strong> Um arquivo, um motivo, um jeito de conferir. O Jão não vai deixar para depois.</li>
+        <li><strong>Você quer opinião sobre o caminho, mas ainda falta metade. O que fazer?</strong> Rascunho convida cedo e trava a integração. Quando estiver pronto, <strong>Ready for review</strong>.</li>
+        <li><strong>Este PR junta três coisas e tem uma descrição ruim. Escreva a descrição <strong>da parte que fica</strong> (o horário da feira, issue #58).</strong> PR pequeno é revisado melhor: em 14 arquivos, o olho cansa e aprova. Se a descrição pede “e também”, são dois PRs.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Depois de enviar uma branch, o GitHub mostra o botão <strong>Compare &amp; pull request</strong>. Confira o destino em <strong>base</strong> antes de criar. A seta ao lado de <strong>Create pull request</strong> oferece <strong>Create draft pull request</strong>. <a href="https://docs.github.com/pt/pull-requests/how-tos/create-pull-requests/creating-a-pull-request">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Um PR, uma ideia: o que muda, por quê, como conferir e <code>Closes #</code>.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> The proposal that explains itself. One PR, one idea: what changes, why, how to check and <code>Closes #</code>.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 5.4</p>
+      <h2 id="c3">Duas ideias e uma main que andou</h2>
+      <p class="caso">Comecei bem: abri a mesa e corrigi a rota da issue #61. Aí vi o cartaz e já mudei a cor. Agora está tudo misturado na mesa, e a festa é amanhã. Me ajuda a mandar <strong>só a rota</strong> hoje, sem perder o cartaz?</p>
+      <h3>A ideia</h3>
+      <p>Duas ideias pedem duas branches. As edições da mesa vão com você quando você cria ou troca de branch, desde que os arquivos editados sejam iguais nos dois lados; por isso dá para guardar uma ideia aqui e a outra ali. E enquanto o seu PR espera, a <strong><code>main</code> anda</strong>. Atualizar a branch traz os commits novos dela para a sua, e os checks passam a testar a <strong>combinação</strong>, que é o que vai para o ar.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Atualizar a branch</dt><dd>Trazer para ela os commits novos da main.</dd></div>
+          <div><dt>Base</dt><dd>A branch que vai receber a mudança.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Separe as duas ideias, mande a rota num PR, mantenha-o em dia com a <code>main</code> e integre depois da aprovação do Jão.</strong> Este é o dia a dia de quem colabora: separar, propor, acompanhar a <code>main</code>, integrar. E repare: a atualização veio <strong>antes</strong> da aprovação. Commit novo costuma derrubar aprovação antiga, porque ela valia para outro conteúdo.</li>
+        <li><strong>Os checks do seu PR passaram ontem, com a <code>main</code> de ontem. Hoje ela recebeu 6 commits, sem conflito com o seu. O que se pode afirmar?</strong> Por isso muitos projetos exigem a branch em dia antes do merge. Em projetos com muitos PRs, uma <strong>fila de merge</strong> faz isso sozinha.</li>
+        <li><strong>Ponha em ordem a vida de uma mudança.</strong> É o <strong>GitHub Flow</strong>. Apagar a branch depois do merge não perde nada: os commits já estão na <code>main</code>.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>O botão <strong>Update branch</strong> aparece no fim do PR quando a base andou e o projeto pede branch em dia. Depois do merge, <strong>Delete branch</strong> limpa; dá para restaurar pela mesma página. <a href="https://docs.github.com/pt/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Uma branch por ideia, sempre em dia com a <code>main</code>. O que foi testado precisa ser o que vai entrar.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Two ideas and a main that moved. One branch per idea, always up to date with <code>main</code>. What was tested must be what goes in.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../04/">‹ Mundo 4</a> <a href="../06/">Mundo 6 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

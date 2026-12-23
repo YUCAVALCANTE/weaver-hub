@@ -1,31 +1,15 @@
-/* Páginas estáticas das aulas: o mesmo couro do jogo, com as missões em folhas de papel. */
-.aula-in { max-width: 860px; margin: 0 auto; padding: 8px 32px 0; }
-.trilha { font-size: .92rem; color: #e6d8b4; margin: 10px 0 18px; }
-.trilha a { display: inline-flex; align-items: center; min-height: 44px; }
-.aula-topo { margin-bottom: 28px; }
-.aula-topo h1 { font-size: clamp(2rem, 5vw, 3rem); }
-.kicker-claro { font: 700 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-t); margin: 0 0 8px; }
-.aula-topo .btn { margin: 6px 8px 0 0; }
-.capitulo { margin: 0 0 26px; box-shadow: 2px 4px 8px rgba(0, 0, 0, .45); }
-.capitulo .kicker { font: 700 .8rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
-.capitulo h2 { font-size: 1.5rem; margin-top: 0; }
-.capitulo h3 { font: 700 1rem var(--sans); color: var(--tinta); margin: 18px 0 6px; }
-.capitulo a { color: #5a3a0c; }
-.caso { font: italic 400 1.05rem/1.6 var(--serifa); border-left: 3px solid var(--ocre); padding-left: 14px; }
-.termos { margin: 0; }
-.termos div { margin: 0 0 8px; }
-.termos dt { font-weight: 700; }
-.termos dd { margin: 0; }
-.regra-aula { background: var(--papel-e); padding: 10px 14px; margin-top: 18px; }
-.regra-aula span, .em-ingles span { font-weight: 700; }
-.em-ingles { font-size: .95rem; color: var(--tinta-s); }
-.indice { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.indice a { display: flex; gap: 14px; align-items: flex-start; padding: 10px 6px; text-decoration: none; color: var(--tinta); border-bottom: 1px solid #cdb98c; }
-.indice a:hover strong { text-decoration: underline; }
-.indice .num { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--verde); color: var(--ouro-t); font: 700 1rem var(--serifa); }
-.vizinhos { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 0; }
-.vizinhos a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-@media (max-width: 760px) { .aula-in { padding: 4px 22px 0; } }
-@media (max-width: 380px) { .aula-in { padding: 4px 14px 0; } .capitulo { padding: 22px 16px; } }
-.nao-achou { min-height: 100dvh; display: grid; align-content: center; justify-items: start; gap: 6px; }
-.nao-achou img { height: auto; filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, .5)); }
+/* Weaver.hub: páginas de aula (HTML puro, sem JavaScript). Usa as peças de css/jogo.css. */
+.aula-in { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+.trilha { font-size: .92rem; margin: 6px 0 16px; } .trilha a { display: inline-flex; align-items: center; min-height: 32px; }
+.aula-topo { margin-bottom: 26px; } .aula-topo h1 { font-size: clamp(2rem, 5vw, 3rem); } .aula-topo .sub { font-size: 1.1rem; }
+.aula-topo .btn { margin: 4px 14px 4px 0; }
+.capitulo { margin: 0 0 24px; } .capitulo { min-width: 0; } .capitulo h2 { font-size: 1.6rem; overflow-wrap: anywhere; } .capitulo h3 { font-size: 1.12rem; margin: 20px 0 6px; } .capitulo p { max-width: 68ch; margin: 0 0 10px; }
+.caso { background: #f8e8c4; border-radius: 16px; padding: 14px 18px; }
+.aula-termos { margin: 0; display: grid; gap: 10px; } .aula-termos dt { font-weight: 800; } .aula-termos dd { margin: 0; }
+.pratica { margin: 0; padding-left: 1.4em; } .pratica li { margin-bottom: 10px; max-width: 66ch; } .pratica li > strong:first-child { display: block; }
+.regra-aula { font: 600 1.15rem/1.5 var(--titulo); border-top: 2px dashed var(--fio); padding-top: 14px; margin-top: 18px !important; } .regra-aula span { color: var(--barro-e); }
+.em-ingles { color: var(--tinta-s); font-size: .95rem; } .em-ingles span { font-weight: 700; }
+.indice { list-style: none; margin: 0; padding: 0; } .indice a { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px 0; color: var(--tinta); text-decoration: none; } .indice a:hover strong { text-decoration: underline; }
+.indice .num { width: 52px; height: 52px; display: grid; place-items: center; font: 700 1.2rem var(--titulo); background: url(../img/conta-amarela.webp) center / contain no-repeat; } .indice strong { font: 700 1.15rem/1.3 var(--titulo); }
+.vizinhos { display: flex; justify-content: space-between; gap: 16px; font-weight: 700; } .vizinhos a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) { .aula-in { padding: 0 14px; } }
