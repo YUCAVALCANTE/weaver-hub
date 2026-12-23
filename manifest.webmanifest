@@ -4,13 +4,21 @@
   "start_url": "/weaver-hub/",
   "scope": "/weaver-hub/",
   "display": "standalone",
-  "background_color": "#f6ead2",
-  "theme_color": "#f6ead2",
+  "background_color": "#0f241c",
+  "theme_color": "#0f241c",
   "icons": [
     {
       "src": "img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "description": "Governança de dados e IA do zero, jogando, no Arquivo Atlas.",
+  "lang": "pt-BR"
 }

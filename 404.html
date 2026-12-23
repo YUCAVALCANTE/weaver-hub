@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Página não encontrada · Weaver.hub</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/weaver-hub/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/weaver-hub/css/estilo.css">
-<link rel="stylesheet" href="/weaver-hub/css/tema.css">
+<link rel="stylesheet" href="/weaver-hub/css/jogo.css?v=1">
+<link rel="stylesheet" href="/weaver-hub/css/aula.css?v=1">
 </head>
-<body>
-<main class="wrap" style="min-height:100vh;display:grid;place-content:center;gap:12px;max-width:40rem">
-  <p class="kicker">404 · Inclusão digital</p>
-  <h1 style="font-size:clamp(2.2rem,7vw,3.4rem)">Este caminho não existe.</h1>
-  <p class="lead">O endereço não leva a lugar nenhum. Volte para a ementa do Weaver.hub.<br><span lang="en">This address leads nowhere. Go back to the Weaver.hub syllabus.</span></p>
-  <p><a class="btn primario" href="/weaver-hub/">Voltar ao Weaver.hub</a></p>
+<body class="aula">
+<div class="filete" aria-hidden="true"></div>
+<main id="aula" class="aula-in nao-achou">
+  <img src="/weaver-hub/img/weaver.webp" alt="" width="260">
+  <p class="kicker-claro">404 · Arquivo Atlas</p>
+  <h1>Esta ficha não está no catálogo.</h1>
+  <p class="sub">O endereço não leva a nenhum volume do Arquivo. Volte para a estante e escolha outro.<br><span lang="en">This address isn't in the catalogue. Go back to the shelf and pick another volume.</span></p>
+  <p><a class="btn" href="/weaver-hub/">Voltar ao Weaver.hub</a> <a class="btn couro" href="/weaver-hub/aulas/">Ler as aulas</a></p>
 </main>
 </body>
 </html>
