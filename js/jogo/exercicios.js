@@ -19,6 +19,15 @@ import { montarMesa, blocoDiff, editorConflito } from './mesa.js';
 let serie = 0;
 const novoId = p => `${p}-${++serie}`;
 
+// Já há uma resposta para verificar? Vale para rádios, caixas, listas e campos; ordenar, quadro e mesa já nascem com uma.
+export function respondido(el) {
+  if (el.matches('.mesa, .quadro') || el.querySelector('.mesa, .quadro')) return true;
+  const e = [...el.querySelectorAll('input, select, textarea')], tipo = (...x) => e.filter(i => x.includes(i.type));
+  const grupos = [...new Set(tipo('radio').map(r => r.name))], cx = tipo('checkbox');
+  return grupos.every(g => e.some(i => i.name === g && i.checked)) && (!cx.length || cx.some(i => i.checked))
+    && e.filter(i => i.matches('select, textarea') || ['text', 'number'].includes(i.type)).every(i => i.value.trim() !== '');
+}
+
 // ---------- contextos ----------
 export function contexto(c) {
   if (c.tipo === 'tabela') return tabela(c.colunas, c.linhas, c.legenda);

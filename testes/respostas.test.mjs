@@ -43,6 +43,46 @@ const CASOS = {
     en: { sim: ['Edu, thank you for starting this market. We are keeping two items per token: 31 votes to 9. We will measure the queue at the next market and review it.'], nao: ['I understand. Two items. There was a vote. Next topic.'] } },
 };
 
+// Segunda leitura do especialista: [exercício, idioma, passa?, resposta]
+const SEGUNDA = [
+  ["m04d.3", "pt", false, "Na quinta-feira a página terá a programação e o mapa. O transporte ficou para depois porque uma colega adoeceu."],
+  ["m04d.3", "pt", true, "Em 3 dias entregamos a programação e o mapa. Transporte fica para depois, por conta da equipe reduzida."],
+  ["m04d.3", "pt", true, "Até quarta teremos a programação e o mapa. O transporte ficou para depois, devido à falta de pessoal."],
+  ["m04d.3", "en", true, "By Wednesday the schedule and the map will be ready. Transport comes later due to a smaller team."],
+  ["m04d.3", "en", false, "In 3 days the schedule and map. Transport later because a colleague is unwell."],
+  ["m03a.2", "pt", true, "Rota da escola passa pela ponte fechada\n\nOnde: mapa.md\nEsperado: rota aberta\nAcontece: manda atravessar a ponte\nImpacto: 40 pessoas por dia"],
+  ["m03a.2", "pt", true, "Trajeto até a escola usa a ponte interditada\n\nOnde: mapa.md\nEsperado: rota aberta\nAcontece: manda atravessar a ponte\nImpacto: 40 famílias"],
+  ["m03a.2", "en", true, "Directions to school use a closed bridge\n\nWhere: mapa.md\nExpected: open route\nHappens: sends over bridge\nImpact: 40 families"],
+  ["m06c.1", "pt", true, "# Feira\n\nSábado, 7h às 13h, com música.\nEntrada gratuita.\n"],
+  ["m06c.1", "en", true, "# Market\n\nSaturday, 7am to 1pm, with music.\nFree entry.\n"],
+  ["m06d.3", "en", true, "Thanks both! We kept the 7am opening and the lake road, as #80 confirms."],
+  ["m06d.3", "pt", true, "Obrigado aos dois! A opção de abrir às 7h e a rua do lago, conforme a #80. Ninguém perdeu."],
+  ["m07a.3", "pt", true, "Mapa das águas, por Nara Lins ([fonte](https://mapas.example/aguas)), sob a [licença CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Recortado."],
+  ["m07a.3", "pt", true, "[Mapa das águas](https://mapas.example/aguas), Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Editado para o bairro."],
+  ["m10a.2", "en", false, "## Breaking change\n\n- `mapa.md` became `docs/mapa.md`.\n- Transport page added."],
+  ["m10a.2", "pt", true, "## Mudança que quebra\n\n- `mapa.md` virou `docs/mapa.md`. Corrija seus links.\n- Página de transporte."],
+  ["m10a.2", "pt", false, "## Quebra\n- mapa.md foi para docs/mapa.md.\n- Transporte: página nova."],
+  ["m10c.3", "pt", true, "## Feira\nNo celular os links davam erro. A página foi para docs/feira.md, por causa do site publicar só docs. Copiar foi descartado. De agora em diante, só docs."],
+  ["m01b.3", "pt", true, "Biblioteca não abre mais aos domingos\n\nO telhado está em reforma até março."],
+  ["m01b.3", "en", true, "Library no longer opens on Sundays\n\nThe roof is under renovation until March."],
+  ["m03d.3", "pt", true, "Publicar a agenda da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["m03d.3", "pt", false, "Programação bonita da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["m05c.3", "pt", true, "Corrige o horário de abertura da feira para 7h, conforme a placa.\n\nPara conferir, olhe a foto.\n\nFixes #58"],
+  ["m07c.1", "pt", true, "Traduz a trilha da mata\n\nCo-authored-by: Bia Prado <12345+bia-prado@users.noreply.github.com>"],
+  ["projeto.readme", "pt", true, "# Ninho aberto\n\nFeira de trocas da vila, aberta a quem prefere trocar em vez de comprar.\n\n## Quando\nPrimeiro domingo, galpão\n\n## Ajudar\n[guia](CONTRIBUTING.md)\n\n## Licença\n[CC BY 4.0](LICENSE)"],
+  ["projeto.readme", "en", true, "# Open nest\n\nA swap market where neighbours trade instead of buying.\n\n## When\nFirst Sunday, village shed\n\n## Help\n[guide](CONTRIBUTING.md)\n\n## Licence\n[CC BY 4.0](LICENSE)"],
+  ["projeto.issue", "pt", true, "O site não informa o dia da feira. Dois vizinhos perderam a viagem.\nPrimeiro domingo, às 9 horas, galpão. Tem rampa.\n- [ ] Página com o dia e hora\n- [ ] Link no início"],
+  ["projeto.issue", "pt", true, "O site não avisa quando é a feira. Uma pessoa perdeu a viagem.\nDomingo, 9h, galpão. Rampa.\n- [ ] Página com o dia e hora\n- [ ] Link no início"],
+  ["projeto.issue", "pt", true, "Ninguém consegue descobrir o dia da feira. Dois vizinhos perderam a viagem.\nDomingo, 9:00, galpão. Rampa.\n- [ ] Página com o dia e hora\n- [ ] Link no início"],
+  ["projeto.issue", "en", true, "The site never says when the market is. Two neighbours came for nothing.\nSunday, 9:00, shed. Ramp.\n- [ ] Page with date and time\n- [ ] Link on home"],
+  ["projeto.decisao", "pt", false, "Obrigado, Edu. Sobre o PR #12: ficam duas peças. Vamos rever depois da feira."],
+  ["projeto.decisao", "en", false, "Thanks Edu. On PR #12: two items stay. We will review after the next market."],
+  ["projeto.decisao", "pt", true, "Edu, obrigado por criar a feira. Ficaram duas peças: 31 votos a 9. Obrigado por reclamar aqui, no lugar certo. Vamos medir a fila na próxima feira."],
+  ["projeto.decisao", "pt", true, "Edu, a sua preocupação com a fila é justa. Ficaram duas peças: 31 votos a 9. Vamos medir a fila na próxima feira."],
+  ["projeto.decisao", "en", true, "Edu, your worry about the queue is valid. Two items stay: 31 votes to 9. We will measure the queue at the next market."],
+];
+for (const [onde, l, passa, v] of SEGUNDA) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
+
 let n = 0; const erros = [];
 for (const [onde, linguas] of Object.entries(CASOS)) for (const [l, { sim = [], nao = [] }] of Object.entries(linguas)) {
   const cs = ex(onde).criterios; if (!cs) throw new Error(`${onde} não é um texto`);

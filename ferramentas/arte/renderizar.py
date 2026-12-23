@@ -54,7 +54,7 @@ def jao_chao(x, y, e):
 def chico_chao(x, y, e):
     pedra = peca("ped", "M-96 -2 C-100 -28 -60 -41 -10 -39 C44 -41 96 -28 92 -2 C90 13 48 16 0 16 C-50 16 -92 12 -96 -2Z", "#a06a45")
     return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{SOMBRA_CHAO}{pedra}<g transform="translate(-4 -26)">{A.chico()}</g>{capim(60, (-90, -56, 40, 84), 12)}</g>'
-foto("mapa", (0, 0, W, H), W, corpo + jao_chao(934, 1002, .82) + chico_chao(180, 988, .82), 1.5, False, q=80)
+foto("mapa", (0, 0, W, H), W, corpo + jao_chao(934, 1066, .82) + chico_chao(180, 1052, .82), 1.5, False, q=80)
 cw, ch, gc, _, _, base = C.mapa_celular()
 foto("mapa-celular", (0, 0, cw, ch), cw, gc + jao_chao(290, ch - 66, .66) + chico_chao(104, ch - 70, .62), 2, False, q=74)
 for e in range(5):
@@ -70,14 +70,14 @@ for n, cor in (("barro", "#a4501f"), ("oliva", "#5f6a1c"), ("palha", "#f0d9a4"),
     foto(f"placa-{n}", (0, 0, 300, 160), 300, C.placa("p", cor), 1.5)
 for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"), ("oliva", "#5f6a1c")):
     foto(f"conta-{n}", (-34, -34, 68, 68), 68, C.conta("c", cor), 2)
-foto("galho", (0, -26, 460, 106), 460, C.galho_palco("g"), 2)
+foto("galho", (-185, -60, 2100, 140), 2100, C.galho_palco("g"), 1.1)
 foto("galho-esq", (0, 0, 620, 90), 620, C.galho_esquerda("g"), 1.5)   # de onde pende o ninho grande, na página do mundo
 foto("trama", (24, 24, 144, 144), 144, C.trama(), 2, False)
 foto("seta", (0, 0, 40, 28), 20, defs("s") + peca("s", "M4 6 C12 4 28 4 36 6 C38 8 24 24 20 24 C16 24 2 8 4 6Z", "#a4501f"), 3)
 FW, FH = 1600, 1000
 foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790), 1, False, q=74)
 foto("piso", (0, 40, 1440, 110), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
-foto("chao", (0, 0, 1440, 150), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328") + C.tufos(1440, 58, 78, 34, 3), 1.5)
+foto("chao", (0, 0, 1440, 220), 1440, defs("h") + '<linearGradient id="h-m" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="h-some" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220"><rect width="1440" height="220" fill="url(#h-m)"/></mask><g mask="url(#h-some)">' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V290 H-30Z", "#8f5328") + "</g>" + C.tufos(1440, 58, 78, 34, 3), 1.5)
 cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")
 i = cena.index('<g transform="translate(972 742)')
 cena0 = C.arruma_cena(cena[cena.index(">") + 1:i])

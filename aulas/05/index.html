@@ -188,12 +188,12 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Separe as duas ideias, mande a rota num PR, mantenha-o em dia com a <code class="curto">main</code> e integre depois da aprovação do Jão.</strong> Este é o dia a dia de quem colabora: separar, propor, acompanhar a <code class="curto">main</code>, integrar. E repare: a atualização veio <strong>antes</strong> da aprovação. Commit novo costuma derrubar aprovação antiga, porque ela valia para outro conteúdo.</li>
+        <li><strong>Separe as duas ideias, mande a rota num PR, mantenha-o em dia com a <code class="curto">main</code> e integre depois da aprovação do Jão.</strong> Este é o dia a dia de quem colabora: separar, propor, acompanhar a <code class="curto">main</code>, integrar. E repare: a atualização veio <strong>antes</strong> da aprovação. Em muitos projetos, uma regra derruba a aprovação antiga quando o diff muda (<strong>Dismiss stale pull request approvals</strong>). Onde ela está desligada, a aprovação continua valendo, e pedir nova leitura é com você.</li>
         <li><strong>Os checks do seu PR passaram ontem, com a <code class="curto">main</code> de ontem. Hoje ela recebeu 6 commits, sem conflito com o seu. O que se pode afirmar?</strong> Por isso muitos projetos exigem a branch em dia antes do merge. Em projetos com muitos PRs, uma <strong>fila de merge</strong> faz isso sozinha.</li>
         <li><strong>Ponha em ordem a vida de uma mudança.</strong> É o <strong>GitHub Flow</strong>. Apagar a branch depois do merge não perde nada: os commits já estão na <code class="curto">main</code>.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>O botão <strong>Update branch</strong> aparece no fim do PR quando a base andou e o projeto pede branch em dia. Depois do merge, <strong>Delete branch</strong> limpa; dá para restaurar pela mesma página. <a href="https://docs.github.com/pt/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch">Ver na documentação do GitHub</a></p>
+      <p>O botão <strong>Update branch</strong> aparece no fim do PR quando a base andou e o projeto pede branch em dia, ou quando o repositório liga <strong>Always suggest updating pull request branches</strong>. Depois do merge, <strong>Delete branch</strong> limpa; dá para restaurar pela mesma página. <a href="https://docs.github.com/pt/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Uma branch por ideia, sempre em dia com a <code class="curto">main</code>. O que foi testado precisa ser o que vai entrar.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Two ideas and a main that moved. One branch per idea, always up to date with <code class="curto">main</code>. What was tested must be what goes in.</p>
     </section>

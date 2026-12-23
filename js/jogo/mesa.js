@@ -90,7 +90,7 @@ function galhos(R) {
   const alt = 40, PX = Math.min(84, Math.max(46, Math.floor(560 / todos.length)));
   todos.forEach(c => ids.set(c.id, { x: 26 + PX * k++, y: 22 }));
   outros.forEach((o, i) => o.cs.forEach(c => { ids.get(c.id).y = 22 + alt * (i + 1); }));
-  const W = Math.max(200, 26 + PX * Math.max(1, k) + 130), H = 44 + alt * outros.length;
+  const W = 26 + PX * Math.max(1, k) + 150, H = 44 + alt * outros.length;
   const arestas = [], contas = [], rotulos = [];
   for (const c of todos) for (const p of c.pais) {
     const a = ids.get(p), b = ids.get(c.id); if (!a) continue;
@@ -107,9 +107,10 @@ function galhos(R) {
     rotulos.push(s('text', { x: 26 + PX * k - 8, y, class: `gl-nome${n === R.ramo ? ' aqui' : ''}` }, n));
     if (y - 5 !== q.y) arestas.push(s('path', { d: `M${q.x} ${q.y} C${q.x + 20} ${q.y} ${q.x + 10} ${y - 5} ${q.x + 34} ${y - 5} L${26 + PX * k - 14} ${y - 5}`, class: 'gl-ponta' }));
     else if (q.x < 26 + PX * (k - 1)) arestas.push(s('path', { d: `M${q.x} ${q.y} L${26 + PX * k - 18} ${q.y}`, class: 'gl-ponta' }));
+    else { const d = `M${q.x} ${q.y} C${q.x + 14} ${q.y + 2} ${q.x + 26} ${q.y - 2} ${26 + PX * k - 22} ${q.y}`; arestas.push(s('path', { d, class: 'gl-ramo' }), s('path', { d, class: 'gl-fibra' })); }
   }
   const desc = L(`Branches: ${nomes.map(n => `${n} com ${R_.historico(R, n).length} commits`).join('; ')}. Você está em ${R.ramo}.`, `Branches: ${nomes.map(n => `${n} with ${R_.historico(R, n).length} commits`).join('; ')}. You are on ${R.ramo}.`);
-  return h('div', { class: 'galhos', role: 'region', tabindex: '0', 'aria-label': L('Desenho das branches', 'Branch drawing') }, h('div', { class: 'galhos-in', role: 'img', 'aria-label': desc }, s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' }, arestas, contas, rotulos)));
+  return h('div', { class: 'galhos', role: 'region', tabindex: '0', 'aria-label': L('Desenho das branches', 'Branch drawing') }, h('p', { class: 'gl-tit' }, L('Mapa das branches', 'Branch map'), h('span', { class: 'gl-aqui' }, L('você está em ', 'you are on '), h('code', {}, R.ramo))), h('div', { class: 'galhos-in', role: 'img', 'aria-label': desc }, s('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, 'aria-hidden': 'true', focusable: 'false' }, arestas, contas, rotulos)));
 }
 
 // ---------- editor de conflito (também usado fora da mesa) ----------
@@ -142,7 +143,7 @@ export function montarMesa(ex) {
   const abas = ex.abas || ['arquivos', 'historico'];
   let R = R_.criar(inicio);
   let aba = ex.aba || abas[0], arq = ex.arquivo ? tx(ex.arquivo) : null, prAberto = null, editando = null, verMd = true, travado = false;
-  let aviso = null, comentando = null, commitAberto = null;
+  let aviso = null, comentando = null, commitAberto = null, mexeu = false, certeza = false;
   const fala = [];              // o que os colegas disseram
   const guardado = {};          // campos em digitação, para não se perderem quando a tela é refeita
   const raiz = h('div', { class: 'mesa' });
@@ -153,6 +154,7 @@ export function montarMesa(ex) {
     const r = R_.agir(R, acao);
     aviso = r.ok ? null : { texto: (MOTIVOS[r.motivo] || (() => L('Não deu para fazer isso agora.', 'That can\'t be done right now.')))() };
     if (r.ok) {
+      mexeu = true;
       som.palha();
       const d = R_.reagir(R, eventos);
       d.forEach(x => fala.push(x));
@@ -171,6 +173,23 @@ export function montarMesa(ex) {
   };
   const botao = (rot, fn, cls = '', f) => h('button', { type: 'button', class: `btn mini ${cls}`, 'data-f': f || rot, onclick: fn, disabled: travado }, rot);
   const caixa = (rot, el, id) => { el.id = id; return h('div', { class: 'campo' }, h('label', { for: id }, rot), el); };
+
+  // --- voltar ao começo: só aparece depois da primeira mudança, e pergunta antes de apagar ---
+  function recomecar() {
+    R = R_.criar(inicio);
+    aba = ex.aba || abas[0]; arq = ex.arquivo ? tx(ex.arquivo) : null;
+    prAberto = editando = aviso = comentando = commitAberto = null; mexeu = certeza = false;
+    fala.length = 0; fora.clear(); Object.keys(guardado).forEach(k => delete guardado[k]);
+    R_.reagir(R, eventos).forEach(x => fala.push(x));
+    som.palha(); anunciar(L('A mesa voltou ao começo.', 'The bench is back to the start.'));
+    pintar(); foco(`aba-${aba}`);
+  }
+  function rodapeMesa() {
+    if (!mexeu || travado) return null;
+    if (!certeza) return h('div', { class: 'mesa-volta' }, botao(L('Recomeçar a mesa', 'Start this bench over'), () => { certeza = true; pintar(); foco('volta-nao'); }, 'palha', 'volta'));
+    return h('div', { class: 'mesa-volta', role: 'group', 'aria-label': L('Recomeçar a mesa', 'Start this bench over') }, h('p', {}, L('Tudo o que você fez nesta mesa some. Recomeçar?', 'Everything you did on this bench will be gone. Start over?')),
+      botao(L('Sim, recomeçar', 'Yes, start over'), recomecar, 'barro', 'volta-sim'), botao(L('Não, continuar', 'No, keep going'), () => { certeza = false; pintar(); foco('volta'); }, 'palha', 'volta-nao'));
+  }
 
   // --- objetivos ---
   function painelObjetivos() {
@@ -225,7 +244,7 @@ export function montarMesa(ex) {
   function barraRamos() {
     if (!pode.has('ramo') && Object.keys(R.ramos).filter(n => !n.includes(':')).length < 2) return null;
     const id = novoId('rm'), sel = h('select', { id, 'data-f': 'ramo', disabled: travado, onchange: e => { const v = e.target.value; fazer({ tipo: 'trocar', ramo: v }); } }, Object.keys(R.ramos).filter(n => !n.includes(':')).map(n => h('option', { value: n, selected: n === R.ramo }, n)));
-    return h('div', { class: 'ramos' }, h('div', { class: 'campo linha' }, h('label', { for: id }, L('Você está na branch', 'You are on branch')), sel),
+    return h('div', { class: 'ramos' }, h('div', { class: 'campo' }, h('label', { for: id }, L('Você está na branch', 'You are on branch')), sel),
       pode.has('ramo') ? h('div', { class: 'novo-ramo' }, caixa(L('Nova branch a partir daqui', 'New branch from here'), campo('ramoNovo', { placeholder: L('corrige-horario', 'fix-hours'), autocapitalize: 'off' }), novoId('rn')), botao(L('Criar branch', 'Create branch'), () => fazer({ tipo: 'ramo', nome: guardado.ramoNovo || '' }, { depois: () => { guardado.ramoNovo = ''; } }), 'palha')) : null);
   }
 
@@ -315,7 +334,7 @@ export function montarMesa(ex) {
     const abertos = new Set([...raiz.querySelectorAll('details[open] > summary')].map(x => x.textContent));
     const tabs = h('div', { class: 'abas', role: 'tablist', 'aria-label': L('Partes do repositório', 'Parts of the repository') }, abas.map(a => h('button', { type: 'button', role: 'tab', id: `${idP}-${a}`, 'aria-selected': String(a === aba), 'aria-controls': idP, tabindex: a === aba ? '0' : '-1', 'data-f': `aba-${a}`, onclick: () => { aba = a; aviso = null; pintar(); }, onkeydown: e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); aba = abas[(abas.indexOf(aba) + d + abas.length) % abas.length]; aviso = null; pintar(); foco(`aba-${aba}`); } }, ABAS[a](), a === 'prs' && R.prs.filter(p => p.estado === 'aberto').length ? h('span', { class: 'conta-aba' }, ` ${R.prs.filter(p => p.estado === 'aberto').length}`) : null)));
     raiz.replaceChildren(...[painelObjetivos(), R.ramos.main ? galhos(R) : null, h('div', { class: 'mesa-tampo' }, h('p', { class: 'repo-nome' }, `colonia/${R.nome}`), barraRamos(), tabs, aviso ? h('p', { class: 'mesa-aviso', role: 'alert' }, aviso.texto) : null,
-      h('div', { class: 'mesa-painel', role: 'tabpanel', id: idP, 'aria-labelledby': `${idP}-${aba}` }, PAINEL[aba]())), fala.length ? h('ul', { class: 'colegas', 'aria-label': L('O que os colegas disseram', 'What colleagues said') }, fala.map(f => h('li', {}, h('b', {}, NOMES(f.quem)), ' ', f.texto))) : null].filter(Boolean));
+      h('div', { class: 'mesa-painel', role: 'tabpanel', id: idP, 'aria-labelledby': `${idP}-${aba}` }, PAINEL[aba]())), fala.length ? h('ul', { class: 'colegas', 'aria-label': L('O que os colegas disseram', 'What colleagues said') }, fala.map(f => h('li', {}, h('b', {}, NOMES(f.quem)), ' ', f.texto))) : null, rodapeMesa()].filter(Boolean));
     if (travado) raiz.querySelectorAll('button:not([role=tab]), input, textarea, select').forEach(b => { b.disabled = true; });
     raiz.querySelectorAll('details > summary').forEach(x => { if (abertos.has(x.textContent)) x.parentElement.open = true; });
     if (ativo) { foco(ativo); const el = document.activeElement; if (pos != null && el?.dataset?.f === ativo) try { el.setSelectionRange(pos, pos); } catch { /* campo sem seleção */ } }

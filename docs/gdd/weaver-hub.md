@@ -130,7 +130,7 @@ Cada mundo combina introdução contextual, treino assistido, desafio independen
 
 **Conteúdo —** Revisão, comentários, testes, resolução e conflitos simples.
 
-**Missão —** Revisar mudanças incompatíveis enviadas por duas colegas fictícias.
+**Missão —** Revisar mudanças incompatíveis enviadas por dois colegas fictícios.
 
 **Aceite —** Feedback útil, conflito resolvido sem perder a intenção e aprovação justificada.
 

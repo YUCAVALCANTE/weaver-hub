@@ -16,9 +16,9 @@ def ninho(k, estado, seed=1):
         s += f'<path d="{FORMA}" fill="#fff1d0" fill-opacity=".96" stroke="#8a5a20" stroke-width="2.6" stroke-dasharray="1 8" stroke-linecap="round"/>'
     s += f'<clipPath id="{k}-c"><rect x="-70" y="-30" width="140" height="{y1+30}"/></clipPath><g clip-path="url(#{k}-c)">' + peca(k, FORMA, '#c08b3a')
     s += f'<clipPath id="{k}-f"><path d="{FORMA}"/></clipPath><g clip-path="url(#{k}-f)">'
-    for i in range(15):
-        y = 2 + i*9
-        s += ''.join(f'<path d="M{x-9} {y + (3 if (i+j) % 2 else 0)} q9 {-7 if (i+j) % 2 else 7} 18 0" stroke="{R.choice(PALHA)}" stroke-width="{R.uniform(3, 4.4):.1f}" fill="none" stroke-linecap="round"/>' for j, x in enumerate(range(-54, 60, 14)))
+    for i in range(64):   # fios longos e soltos, como os da capa
+        y = -2 + i*2.2 + R.uniform(-3, 3)
+        s += f'<path d="M-56 {y + R.uniform(-5, 5):.0f} C-20 {y + R.uniform(-10, 4):.0f} 18 {y + R.uniform(-3, 10):.0f} 56 {y + R.uniform(-6, 5):.0f}" stroke="{R.choice(PALHA + ["#9a6f28"])}" stroke-width="{R.uniform(1.5, 2.7):.1f}" fill="none" stroke-linecap="round"/>'
     s += '</g></g>'
     if 0 < estado < 4:
         s += ''.join(l(f'M{x} {y1-7} q{R.uniform(-6, 6):.0f} 9 {R.uniform(-10, 10):.0f} {R.uniform(15, 26):.0f}', R.choice(PALHA), 2.8) for x in range(-34, 38, 9))
@@ -53,7 +53,7 @@ EMBLEMAS = {
 }
 def disco(k, nome, cor='#fff3e2'):
     # o círculo é desenhado longe da origem para a ondulação do barro sair sem ponta embaixo
-    return '<g transform="translate(-300 -210)">' + peca(k, 'M262 210 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0', cor) + '</g>' + EMBLEMAS[nome]
+    return '<g transform="translate(-300 -210)">' + peca(k, 'M262 210 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0', cor) + '</g>' + f'<g filter="url(#{k}-barro)">{EMBLEMAS[nome]}</g>'
 
 # ---------- acácia ----------
 def folhas(k, x, y, w, sd):
@@ -72,27 +72,27 @@ def liga(x, y0, y1):
     return l(f'M{x} {y0} C{x+3} {(y0+y1)/2} {x-3} {(y0+y1)/2} {x} {y1}', '#8a5a20', 6) + l(f'M{x} {y0} C{x-3} {(y0+y1)/2} {x+3} {(y0+y1)/2} {x} {y1}', '#e8c46a', 2.4)
 
 def mapa(k='wm'):
-    W, H, chao = 1112, 1040, 850
+    W, H, chao = 1112, 1104, 914
     f = defs(k) + ceu(k, W, H) + morros(k, W, H, chao) + tufos(W, chao+20, H-8, 30)
-    f += peca(k, 'M60 262 C54 252 60 246 72 248 C230 262 400 262 500 330 C520 344 528 356 534 372 C530 330 530 200 540 104 H574 C584 200 584 330 580 372 C586 356 594 344 614 330 C712 262 880 262 1040 248 C1052 246 1058 252 1052 262 C900 288 740 292 640 372 C600 408 594 470 594 560 C594 580 600 590 616 588 C720 560 850 562 968 552 C982 550 988 558 980 568 C860 584 740 590 640 640 C600 664 596 720 600 780 C604 850 630 890 700 910 C668 924 632 918 606 912 C594 934 564 940 554 916 C538 938 512 934 500 912 C474 920 444 924 412 910 C482 890 508 850 512 780 C516 720 512 664 472 640 C372 590 250 584 132 568 C124 558 130 550 144 552 C262 562 392 560 496 588 C512 590 520 580 520 560 C520 470 514 408 474 372 C374 292 212 288 60 262Z', MA)
+    f += peca(k, 'M140 266 C134 256 140 250 152 252 C270 264 410 266 500 330 C520 344 528 356 534 372 C530 330 530 200 540 104 H574 C584 200 584 330 580 372 C586 356 594 344 614 330 C704 266 842 264 960 252 C972 250 978 256 972 266 C852 292 730 300 640 372 C600 408 594 494 594 584 C594 604 600 614 616 612 C720 580 880 584 1044 570 C1058 568 1064 576 1056 586 C900 608 740 614 640 664 C600 688 596 784 600 844 C604 914 630 954 700 974 C668 988 632 982 606 976 C594 998 564 1004 554 980 C538 1002 512 998 500 976 C474 984 444 988 412 974 C482 954 508 914 512 844 C516 784 512 688 472 664 C372 614 212 608 56 586 C48 576 54 568 68 570 C232 584 392 580 496 612 C512 614 520 604 520 584 C520 494 514 408 474 372 C384 300 260 292 140 266Z', MA)
     f += folhas(k, 290, 128, 560, 2) + folhas(k, 824, 124, 560, 3) + folhas(k, 556, 92, 620, 4)
     f += ''.join(peca(k, d, MA) for d in ('M300 160 C310 200 330 240 350 276 L330 276 C308 240 292 200 284 162Z', 'M812 160 C802 200 782 240 762 280 L784 276 C806 240 820 200 828 162Z'))
-    P = [(360, 660), (190, 660), (752, 660), (922, 660), (404, 372), (248, 372), (92, 372), (710, 372), (866, 372), (1022, 372)]
-    f += ''.join(liga(x, y0, y-78) for (x, y), y0 in zip(P, (576, 566, 574, 564, 292, 268, 260, 290, 268, 260)))
+    P = [(190, 372), (360, 372), (752, 372), (922, 372), (92, 684), (248, 684), (404, 684), (710, 684), (866, 684), (1022, 684)]
+    f += ''.join(liga(x, y0, y-78) for (x, y), y0 in zip(P, (266, 282, 282, 266, 584, 590, 600, 600, 590, 584)))
     return W, H, f, P
 def mapa_celular(k='wc'):
-    cw = 390; hs = [330, 330, 546, 546]; y0 = 190; ch = y0 + sum(hs) + 330; base = ch - 270
+    cw = 390; hs = [356, 356, 590, 590]; y0 = 190; ch = y0 + sum(hs) + 330; base = ch - 270
     g = defs(k) + ceu(k, cw, ch) + morros(k, cw, ch, base); Q, CA = [], []; y = y0; galhos = atras = cor = ''
     galhos += peca(k, f'M176 120 H214 C210 {ch*.4:.0f} 216 {ch*.7:.0f} 214 {base-60} C216 {base-20} 230 {base+4} 268 {base+20} C250 {base+32} 230 {base+28} 216 {base+24} C206 {base+42} 184 {base+42} 176 {base+26} C160 {base+32} 140 {base+32} 122 {base+20} C160 {base+4} 174 {base-20} 176 {base-60} C174 {ch*.7:.0f} 180 {ch*.4:.0f} 176 120Z', MA)
     for i, n in enumerate((2, 2, 3, 3)):
         b = y + 62; CA.append((195, y + 14))
         galhos += peca(k, f'M28 {b-4} C20 {b+2} 24 {b+10} 34 {b+10} C90 {b+16} 150 {b+16} 178 {b+42} H212 C240 {b+16} 300 {b+16} 356 {b+10} C366 {b+10} 370 {b+2} 362 {b-4} C300 {b+2} 240 {b} 208 {b+12} H182 C150 {b} 90 {b+2} 28 {b-4}Z', MA)
-        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+332)] if n == 3 else []); Q += pts
+        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+350)] if n == 3 else []); Q += pts
         if n == 3:
-            d = f'M202 {b+272} C230 {b+240} 290 {b+232} 352 {b+228} C364 {b+228} 366 {b+238} 356 {b+241} C300 {b+248} 250 {b+262} 198 {b+316}Z'
+            d = f'M202 {b+290} C230 {b+258} 290 {b+250} 352 {b+246} C364 {b+246} 366 {b+256} 356 {b+259} C300 {b+266} 250 {b+280} 198 {b+334}Z'
             if i == 3: d = re.sub(r'(\d+) (\d+(?:\.\d+)?)', lambda m: f'{390-int(m[1])} {m[2]}', d)
             atras += peca(k, d, MA)
-        cor += ''.join(liga(q[0], b + 8 if q[1] < b+200 else b+238, q[1]-72) for q in pts)
+        cor += ''.join(liga(q[0], b + 8 if q[1] < b+200 else b+256, q[1]-72) for q in pts)
         y += hs[i]
     return cw, ch, g + atras + galhos + folhas(k, 195, 112, 380, 8) + cor + tufos(cw, base+40, ch-10, 14), Q, CA, base
 
@@ -122,11 +122,13 @@ def placa(k, cor, w=300, h=160, raio=34):
     return defs(k) + f'<path d="{d}" fill="#3a2010" opacity=".42" transform="translate(0 5)" filter="url(#{k}-sombra)"/>' + peca(k, d, cor)
 def conta(k, cor):
     return defs(k) + peca(k, 'M-28 0 C-30 -18 -14 -30 2 -29 C20 -28 30 -14 29 2 C28 20 14 30 -2 29 C-18 28 -28 16 -28 0Z', cor)
+POLEIRO = 'M-172 -5 C-176 -13 -168 -17 -154 -16 C-90 -11 40 -13 160 -17 C420 -26 900 -32 2000 -46 V74 C900 44 420 28 160 15 C40 10 -90 9 -156 6 C-168 6 -171 2 -172 -5Z'
 def galho_palco(k):
-    """o galho em que o Weaver pousa ao lado da pergunta: entra pela direita da tela e afina para a esquerda"""
-    s = defs(k) + peca(k, 'M8 40 C6 32 14 28 26 29 C120 34 210 26 300 24 C360 22 400 18 460 12 V78 C400 66 350 62 300 60 C210 56 120 52 24 50 C14 50 9 46 8 40Z', MA)
-    s += palha(lambda i, r: f'M{r.uniform(20, 300):.0f} {r.uniform(33, 50):.0f} q{r.uniform(20, 50):.0f} {r.uniform(-3, 3):.0f} {r.uniform(60, 120):.0f} {r.uniform(-3, 2):.0f}', 12, ['#a4743c', '#5a3514', '#c08c4e'], (1.4, 2.4), 9, .75)
-    return s
+    """o galho em que o Weaver pousa, desenhado nas mesmas coordenadas da ave (aves.QUADRO): os dedos dobram sobre a borda de
+    cima e a sombra deles fica dentro do galho. É comprido para sempre passar da borda direita da janela."""
+    s = defs(k) + peca(k, POLEIRO, MA)
+    s += palha(lambda i, r: f'M{(x := r.uniform(-140, 1800)):.0f} {r.uniform(-6, 5) - max(0, x)*.004:.0f} q{r.uniform(20, 50):.0f} {r.uniform(-3, 3):.0f} {r.uniform(60, 130):.0f} {r.uniform(-3, 2):.0f}', 60, ['#a4743c', '#5a3514', '#c08c4e'], (1.4, 2.4), 9, .75)
+    return s + f'<clipPath id="{k}-p"><path d="{POLEIRO}"/></clipPath><g clip-path="url(#{k}-p)" fill="#2a1305" opacity=".5"><ellipse cx="-19" cy="1" rx="19" ry="7" filter="url(#{k}-sombra)"/><ellipse cx="14" cy="1" rx="19" ry="7" filter="url(#{k}-sombra)"/></g>'
 
 def galho_esquerda(k):
     """galho que entra pela esquerda da janela e afina para a direita"""
@@ -156,6 +158,6 @@ def arruma_cena(t):
     troca('M1150 900 C1146 800 1150 700 1140 620 C1120 560 1080 520 1010 500 L1018 482 C1090 500 1130 530 1150 570 C1150 510 1138 460 1110 420 L1128 410 C1160 456 1172 510 1168 570 C1190 520 1240 486 1310 470 L1314 488 C1250 504 1200 546 1186 610 C1180 700 1188 800 1196 900Z',
           'M1150 900 C1146 800 1150 700 1140 630 C1112 572 1066 540 990 524 C974 521 976 504 992 506 C1062 514 1112 536 1142 568 C1144 520 1132 460 1110 420 L1140 410 C1166 456 1174 510 1172 562 C1206 526 1300 498 1398 492 C1414 491 1416 508 1400 511 C1310 524 1206 556 1188 630 C1180 700 1188 800 1196 900Z')
     troca('M1146 728 C1060 720 920 722 760 736 L758 752 C920 740 1060 738 1150 744Z', 'M1146 726 C1060 718 920 720 768 733 C750 735 751 753 769 752 C920 741 1060 739 1150 746Z')
-    for a, x, y, e in (('translate(1050 468) scale(0.9)', 1052, 535, .74), ('translate(1240 466) scale(0.85)', 1296, 525, .84), ('translate(1350 456) scale(0.75)', 1378, 510, .7), ('translate(1150 486) scale(1.0)', 1226, 548, .66)):
+    for a, x, y, e in (('translate(1050 468) scale(0.9)', 1052, -400, .74), ('translate(1240 466) scale(0.85)', 1284, 527, .84), ('translate(1350 456) scale(0.75)', 1350, 513, .7), ('translate(1150 486) scale(1.0)', 1220, 550, .66)):
         troca(a, f'translate({x} {y}) scale({e})')
     return t

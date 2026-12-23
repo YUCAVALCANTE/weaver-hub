@@ -4,7 +4,7 @@ import { t, tx, L, getLang } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
-import { montarExercicio, contexto } from './exercicios.js';
+import { montarExercicio, contexto, respondido } from './exercicios.js';
 import { tecelaoVivo } from './mascote.js';
 import { emblema } from './icones.js';
 import { som } from './sons.js';
@@ -36,7 +36,7 @@ export function telaMissao(C, raiz, id) {
   const notaTermos = () => (mi.termos || []).length ? limpar(pinoCaso).append(h('p', { class: 'nota-tit' }, L('Palavras do caso', 'Words in this case')),
     h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', {}, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))) ) : notaCaso();
   notaCaso();
-  F.lado.append(pinoCaso, h('div', { class: 'lado-base' }, balao, vivo.el, h('img', { class: 'lado-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 })));
+  F.lado.append(pinoCaso, h('div', { class: 'lado-base' }, balao, vivo.el));
   ev('licao_inicio', { licao: id });
 
   const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, tx({ pt: mundo.nome_pt, en: mundo.nome }), ` · ${posNoMundo}/${mundo.missoes.length}${extra ? ` · ${extra}` : ''}`);
@@ -109,6 +109,9 @@ export function telaMissao(C, raiz, id) {
     });
     const bVer = botao(t('verificar'), 'barro', conferir);
     limpar(F.botoes).append(bDica, bVer);
+    // enquanto não há resposta, o botão fica apagado; quem apertar mesmo assim lê o que falta
+    const acende = () => bVer.classList.toggle('espera', !respondido(x.el)); acende();
+    ['input', 'change', 'click'].forEach(e => x.el.addEventListener(e, () => requestAnimationFrame(acende)));
     focarTitulo();
 
     function conferir() {

@@ -12,8 +12,8 @@ def fio(k, d):
     return palha(lambda i, r: d(i), 4, PALHA, (2, 3), 7)
 
 def corpo(k):
-    s = f'<g filter="url(#{k}-barro)"><path d="M-8 -40 L-14 -14 M14 -40 L12 -14" stroke="#d99a86" stroke-width="7" stroke-linecap="round"/>'
-    s += '<path d="M-26 -8 C-20 -17 -8 -17 -4 -8 M0 -8 C6 -17 18 -17 24 -8" stroke="#d99a86" stroke-width="6.5" fill="none" stroke-linecap="round"/></g>'
+    s = f'<g filter="url(#{k}-barro)"><path d="M-10 -40 L-17 -15 M15 -40 L16 -15" stroke="#d99a86" stroke-width="7" stroke-linecap="round"/>'
+    s += '<path d="M-17 -15 C-25 -18 -31 -13 -32 -3 M-17 -15 C-20 -15 -21 -8 -21 0 M-17 -15 C-12 -17 -9 -11 -10 -2 M16 -15 C8 -18 2 -13 1 -3 M16 -15 C13 -15 12 -8 12 0 M16 -15 C21 -17 24 -11 23 -2" stroke="#d99a86" stroke-width="5.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'
     return s + peca(k, "M-70 -112 C-78 -150 -46 -176 -8 -166 C44 -156 78 -124 76 -88 C74 -56 44 -34 4 -34 C-36 -34 -60 -56 -66 -82 C-70 -94 -70 -104 -70 -112Z", AMARELO)
 
 def cauda(k):

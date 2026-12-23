@@ -1,7 +1,7 @@
 // Weaver.hub: abertura do jogo, rotas e telas da acácia (início, ninho, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/pratica[/N]  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
-import { h, rico, anunciar, limpar, retrato } from './ui.js';
+import { h, s, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
 import { tecelaoVivo } from './mascote.js';
 import { icone, emblema } from './icones.js';
@@ -89,7 +89,7 @@ function telaInicio() {
   const projetoFeito = !!st.missoes[C.projeto.id]?.concluida;
   const cena = h('section', { class: 'cena', 'aria-labelledby': 'titulo' },
     h('div', { class: 'cena-in' },
-      h('img', { class: 'cena-fundo', src: 'img/cena.webp', width: 1440, height: 860, fetchpriority: 'high', alt: L('Savana de barro ao entardecer: uma acácia com quatro ninhos de palha pendurados e o Weaver, um tecelão-mascarado amarelo de cara preta, pousado num galho com um fio de palha.', 'Clay savanna at dusk: an acacia with four hanging straw nests and Weaver, a yellow weaver bird with a black face, perched on a branch with a strand of straw.') }),
+      h('img', { class: 'cena-fundo', src: 'img/cena.webp', width: 1440, height: 860, fetchpriority: 'high', alt: L('Savana de barro ao entardecer: uma acácia com três ninhos de palha pendurados e o Weaver, um tecelão-mascarado amarelo de cara preta, pousado num galho com um fio de palha.', 'Clay savanna at dusk: an acacia with three hanging straw nests and Weaver, a yellow weaver bird with a black face, perched on a branch with a strand of straw.') }),
       vivo.el),
     h('div', { class: 'entrada' },
       h('p', { class: 'kicker' }, L('GitHub para iniciantes', 'GitHub for beginners')),
@@ -120,36 +120,43 @@ function telaInicio() {
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'faixa' }, placar, atalhos), arvore(projetoFeito), rodape()));
 }
 
-// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1040) e no do celular (img/mapa-celular.webp, 390 × 2272), em pixels do desenho.
-const LUGAR = [[190, 582], [360, 582], [752, 582], [922, 582], [92, 294], [248, 294], [404, 294], [710, 294], [866, 294], [1022, 294]];
-const LUGAR_C = [[100, 290], [290, 290], [100, 620], [290, 620], [100, 950], [290, 950], [290, 1172], [100, 1496], [290, 1496], [100, 1718]];
-const GALHO = [[276, 538], [836, 538], [204, 222], [908, 222]], GALHO_C = [[195, 204], [195, 534], [195, 864], [195, 1410]];
-const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 10.4).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 22.72).toFixed(2)}%`;
+// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1104) e no do celular (img/mapa-celular.webp, 390 × 2412), em pixels do desenho.
+const LUGAR = [[190, 294], [360, 294], [752, 294], [922, 294], [92, 606], [248, 606], [404, 606], [710, 606], [866, 606], [1022, 606]];
+const LUGAR_C = [[100, 290], [290, 290], [100, 646], [290, 646], [100, 1002], [290, 1002], [290, 1242], [100, 1592], [290, 1592], [100, 1832]];
+const GALHO = [[276, 224], [814, 224], [204, 554], [908, 554]], GALHO_C = [[195, 204], [195, 560], [195, 916], [195, 1506]];
+const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 11.04).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 24.12).toFixed(2)}%`;
 
 function arvore(projetoFeito) {
   const dev = itensDevidos(C).length;
   const projetoAberto = totalFeitas(C) === C.ordem.length;
+  const prox = C.missoes[proximaMissao(C)]?.mundo;
   const bicho = (cls, href, rot, sub) => { const dentro = [h('b', {}, rot), h('small', {}, sub)]; return h('div', { class: `no-chao ${cls}` }, href ? h('a', { class: 'plaquinha', href }, dentro) : h('span', { class: 'plaquinha fechada' }, dentro)); };
   return h('section', { class: 'acacia', 'aria-labelledby': 'arv-t' },
     h('h2', { id: 'arv-t' }, t('arvore')), h('p', { class: 'sub' }, t('arvoreTx')),
     h('div', { class: 'mapa' },
       h('div', { class: 'mapa-in' },
-        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2272 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1040, loading: 'lazy' })),
+        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2412 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1104, loading: 'lazy' })),
         C.atos.map((a, i) => h('section', { class: 'galho', 'aria-labelledby': `ato-${i + 1}` },
           h('h3', { id: `ato-${i + 1}`, class: 'galho-nome', style: lugar(GALHO[i], GALHO_C[i]) }, `${t('ato', { n: i + 1 })} · ${tx(a)}`),
           h('ul', {}, C.mundos.filter(m => m.ato === i + 1).map(ninho)))),
+        prox ? h('img', { class: `nh-weaver${POUSO_C[prox - 1] ? '' : ' so-largo'}`, src: 'img/weaver.webp', alt: '', width: 292, height: 250, style: lugar(POUSO[prox - 1], POUSO_C[prox - 1] || [0, 0]) }) : null,
         bicho('do-chico', dev ? '#/revisao' : null, t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
         bicho('do-jao', projetoAberto ? '#/projeto' : null, t('projeto'), projetoFeito ? L('Aprovado', 'Passed') : projetoAberto ? t('projetoTx') : t('projetoTrava')))));
 }
 
+// Onde o Weaver pousa ao lado do próximo ninho: a borda de cima do galho, nos dois desenhos
+const POUSO = [[160, 253], [407, 286], [705, 286], [945, 253], [80, 571], [312, 585], [455, 600], [657, 600], [795, 585], [1040, 571]];
+const POUSO_C = [[50, 250], [342, 250], [50, 606], [342, 606], [50, 962], [342, 962], null, [50, 1552], [342, 1552], null];
+const TRACO = { visto: ['M3 8.5 L6.5 12 L13 4.5'], fio: ['M2 11 C5 3 8 13 14 5'], cadeado: ['M4.8 7.5 V5.2 a3.2 3.2 0 0 1 6.4 0 V7.5', 'M3 7.5 H13 V14 H3Z'] };
+const SINAL = n => s('svg', { class: `sinal ${n}`, viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false' }, TRACO[n].map(d => s('path', { d })));
 function ninho(m) {
-  const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.numero;
+  const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.numero, pronto = f === m.missoes.length;
+  const atual = lib && !pronto && C.missoes[proximaMissao(C)]?.mundo === n;
   const dentro = [
     h('img', { class: 'nh-img', src: `img/ninho-${f}${n % 2 ? '' : 'b'}.webp`, alt: '', width: 132, height: 176, loading: 'lazy' }),
     emblema(m.icone, 'nh-em'),
-    h('span', { class: 'nh-placa' }, h('b', {}, `${n}. ${tx({ pt: m.nome_pt, en: m.nome })}`), h('small', {}, tx(m.tema))),
-    h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: m.missoes.length }) : t('travado', { n: n - 1 })}`)];
-  const atual = lib && f < m.missoes.length && C.missoes[proximaMissao(C)]?.mundo === n;
+    h('span', { class: 'nh-placa' }, h('b', {}, `${n}. ${tx({ pt: m.nome_pt, en: m.nome })}`), h('small', {}, tx(m.tema)),
+      h('small', { class: 'nh-est' }, SINAL(pronto ? 'visto' : lib ? 'fio' : 'cadeado'), pronto ? L('Pronto', 'Done') : lib ? L(`${atual ? 'Agora' : 'Aberto'} · ${f} de ${m.missoes.length}`, `${atual ? 'Now' : 'Open'} · ${f} of ${m.missoes.length}`) : L(`Abre depois do ${n - 1}`, `Opens after ${n - 1}`)))];
   return h('li', { class: `ninho${lib ? '' : ' travado'}${f === m.missoes.length ? ' completo' : ''}${atual ? ' atual' : ''}`, style: lugar(LUGAR[n - 1], LUGAR_C[n - 1]) },
     lib ? h('a', { href: `#/mundo/${n}` }, dentro) : h('span', { class: 'nh-in' }, dentro));
 }
@@ -190,7 +197,7 @@ function telaDiario() {
   const feitas = C.ordem.filter(id => E.estado().missoes[id]?.concluida);
   limpar(raiz).append(h('div', { class: 'pagina-solta' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
-    h('article', { class: 'folha caderno' }, h('h1', { tabindex: '-1' }, t('diario')),
+    h('article', { class: 'folha caderno' }, h('div', { class: 'cad-cab' }, h('h1', { tabindex: '-1' }, t('diario')), retrato('jao', 'mini')),
       feitas.length ? C.mundos.filter(m => m.missoes.some(id => feitas.includes(id))).map(m => h('section', {},
         h('h2', {}, `${m.numero}. `, `${tx({ pt: m.nome_pt, en: m.nome })} · ${tx(m.tema)}`),
         h('ul', {}, m.missoes.filter(id => feitas.includes(id)).map(id => h('li', {}, rico(C.missoes[id].titulo, 'b'), rico(C.missoes[id].regra, 'span'))))))
@@ -232,7 +239,7 @@ function telaConquistas() {
       h('p', { class: 'sub' }, L('Selos de barro por coisas que o jogo consegue ver você fazer. Não liberam nada: só celebram.', 'Clay seals for things the game can see you do. They unlock nothing: they just celebrate.')),
       h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : '' }, selo(c, c.ganha),
         h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
-        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`)))))), rodape());
+        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : c.prog ? L(c.prog.pt, c.prog.en).replace('{a}', c.a).replace('{b}', c.b) : `${c.a}/${c.b}`)))))), rodape());
   raiz.querySelector('h1').focus();
 }
 

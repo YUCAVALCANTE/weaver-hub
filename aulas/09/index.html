@@ -40,6 +40,7 @@
    "Job",
    "Workflow",
    "Menor privilégio",
+   "Dependabot",
    "Segredo",
    "Revogar",
    "pull_request_target",
@@ -135,7 +136,7 @@
     <section class="folha capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 9.2</p>
       <h2 id="c1">Escrever o vigia</h2>
-      <p class="caso">O nosso vigia de links não nasceu pronto: é um arquivo de 15 linhas no repositório. Hoje você escreve um. E dá a ele só a chave da sala que ele precisa abrir.</p>
+      <p class="caso">O nosso vigia de links não nasceu pronto: é um arquivo de onze linhas no repositório. Hoje você escreve um. E dá a ele só a chave da sala que ele precisa abrir.</p>
       <h3>A ideia</h3>
       <p>Um <strong>workflow</strong> é um arquivo YAML em <code class="curto">.github/workflows/</code>. Ele diz <strong>quando</strong> rodar (<code class="curto">on</code>), <strong>onde</strong> (<code class="curto">runs-on</code>) e <strong>o quê</strong> (<code class="curto">steps</code>). Uma <strong>action</strong> é um passo pronto, feito por alguém, que você chama com <code class="curto">uses</code>. Duas regras de cuidado: dê <strong>permissões mínimas</strong> (<code class="curto">contents: read</code> basta para ler arquivos) e fixe actions de terceiros por <strong>SHA completo</strong>, porque uma tag como <code class="curto">v4</code> pode ser movida por quem cuida da action para outro código. (Montar a esteira inteira, com deploy e ambientes, é assunto do Termite.cicd.)</p>
       <h3>Palavras novas</h3>
@@ -143,15 +144,16 @@
           <div><dt>Job</dt><dd>Um grupo de passos que roda numa máquina só, o <strong>runner</strong>.</dd></div>
           <div><dt>Workflow</dt><dd>Arquivo que descreve um trabalho automático do repositório.</dd></div>
           <div><dt>Menor privilégio</dt><dd>Dar só a permissão necessária para a tarefa.</dd></div>
+          <div><dt>Dependabot</dt><dd>Robô do GitHub que avisa de dependências com falha conhecida e abre PRs para atualizá-las.</dd></div>
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Complete o vigia: ele roda em cada PR, só lê arquivos e confere os links.</strong> Quinze linhas, e nenhum link <strong>interno</strong> quebrado passa sem aviso; os que levam a outros sites podem cair depois. O comentário <code class="curto"># v6.0.0</code> ajuda pessoas e o Dependabot a saber que versão é aquele SHA.</li>
+        <li><strong>Escreva o vigia: ele roda em cada pull request, só lê arquivos, baixa o repositório e executa <code class="curto">node scripts/links.mjs</code>.</strong> Onze linhas, e nenhum link <strong>interno</strong> quebrado passa sem aviso; os que levam a outros sites podem cair depois. O comentário <code class="curto"># v6.1.0</code> ajuda pessoas e o Dependabot a saber que versão é aquele SHA. No arquivo de verdade, qualquer recuo errado impede o workflow de rodar: a aba <strong>Actions</strong> mostra a linha do erro.</li>
         <li><strong>O workflow existe e fica vermelho, mas mesmo assim alguém integrou um PR com link quebrado. O que faltou?</strong> As regras da branch (<strong>rulesets</strong>) juntam tudo: PR obrigatório, aprovação e checks. O vigia avisa; a regra tranca.</li>
         <li><strong>Tranque a <code class="curto">main</code>: ligue as três regras e veja o que elas fazem com os dois PRs abertos. Integre só o que pode entrar.</strong> “Rápido e simples” não passou pela tranca, e ninguém precisou brigar: a regra vale igual para todos, inclusive para você.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p><strong>Settings › Rules › Rulesets</strong> cria as regras da <code class="curto">main</code>. No plano gratuito, elas só valem em repositório público. Um detalhe: um check pulado por condição no job conta como aprovado; um workflow que nem começou deixa o check esperando para sempre. <a href="https://docs.github.com/pt/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository">Ver na documentação do GitHub</a></p>
+      <p><strong>Settings › Rules › Rulesets</strong> cria as regras da <code class="curto">main</code>. No plano gratuito, elas só valem em repositório público. Um detalhe: um check pulado por condição no job conta como aprovado; um workflow que nem começou deixa o check esperando para sempre. Em projetos com muitas actions, um <strong>arquivo de trava</strong> (<code class="curto">actions.lock</code>) guarda o SHA de todas. <a href="https://docs.github.com/pt/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Workflow com permissão mínima e versão fixa. O check avisa; a regra da branch é que tranca.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Writing the guard. Workflows with minimum permission and pinned versions. The check warns; the branch rule is what locks.</p>
     </section>
@@ -170,7 +172,7 @@
       <ol class="pratica">
         <li><strong>A chave está exposta agora. Ponha o socorro em ordem.</strong> Enquanto a chave funciona, limpar o arquivo é enxugar o chão com a torneira aberta.</li>
         <li><strong>Socorra o Chico: a mesma chave está no PR #95, e o check já apitou.</strong> O check ficou verde, mas olhe o Histórico: a chave antiga <strong>continua lá</strong>, no commit do Chico. Só não faz mal porque está revogada. É por isso que revogar vem primeiro. E <code class="curto">${{ secrets.… }}</code> só funciona <strong>dentro de um workflow</strong>: no seu computador, a chave fica num <code class="curto">.env</code> ignorado pelo Git.</li>
-        <li><strong>Isso protege contra o quê?</strong> Em repositórios públicos, o secret scanning é gratuito. Mas ele conhece <strong>formatos</strong>: uma senha comum, como <code class="curto">bairro123</code>, passa despercebida. A última defesa é o olho de quem revisa.</li>
+        <li><strong>O que cada um faz?</strong> Em repositórios públicos, o secret scanning é gratuito. Mas ele conhece <strong>formatos</strong>: uma senha comum, como <code class="curto">bairro123</code>, passa despercebida. A última defesa é o olho de quem revisa.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Secrets ficam em <strong>Settings › Secrets and variables › Actions</strong>. Depois de salvo, ninguém lê o valor pela tela; mas quem pode escrever no repositório pode criar um workflow que o usa. Dê acesso de escrita com critério. <a href="https://docs.github.com/pt/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret">Ver na documentação do GitHub</a></p>
@@ -190,7 +192,7 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Leia o workflow do PR #97 e marque as linhas que, juntas, abrem a porta.</strong> O <code class="curto">run</code> nem mudou! Só que agora <code class="curto">links.mjs</code> é a versão <strong>do PR</strong>, e roda com a sua chave e permissão de escrita. Qualquer desconhecido poderia abrir um PR e levar tudo. O GitHub hoje bloqueia esse evento por padrão em repositórios públicos, mas a regra pode ser desligada, e o checkout do código de fora também tem uma opção que libera o risco: não conte só com elas.</li>
+        <li><strong>Leia o workflow do PR #97 e marque as linhas que, juntas, abrem a porta.</strong> O <code class="curto">run</code> nem mudou! Só que agora <code class="curto">links.mjs</code> é a versão <strong>do PR</strong>, e roda com a sua chave e permissão de escrita. Isso só passa a valer <strong>depois do merge</strong>, porque esse evento usa o workflow da branch padrão, não o do PR; dali em diante, qualquer desconhecido poderia abrir um PR e levar tudo. O GitHub hoje bloqueia esse evento por padrão em repositórios públicos, mas a regra pode ser desligada, e o checkout do código de fora também tem uma opção que libera o risco: não conte só com elas.</li>
         <li><strong>Decida o destino do PR #97. O bairro quer os links; a colônia não quer a porta aberta.</strong> Você não precisou decidir se a pessoa era má. Talvez tenha copiado de um tutorial ruim. O que se avalia é a <strong>mudança</strong>, e a mudança não entrou.</li>
         <li><strong>Alguém diz: “mas o PR tinha duas aprovações!”. As duas foram dadas em menos de um minuto. O que melhora o processo?</strong> Com a regra de <strong>code owners</strong> ligada na <code class="curto">main</code>, mudança em <code class="curto">.github/</code> só entra com a aprovação de quem cuida dela.</li>
       </ol>

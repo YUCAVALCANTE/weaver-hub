@@ -33,7 +33,7 @@ export function telaProjeto(C, raiz) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
   const vivo = tecelaoVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el, h('img', { class: 'lado-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 })));
+  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(rico(txt));
   const antes = idsGanhas(C, E.estado());
   const largo = sim => F.corpo.parentElement.classList.toggle('larga', sim);
@@ -53,9 +53,9 @@ export function telaProjeto(C, raiz) {
         h('ul', { class: 'entregas' }, P.entregas.map((e, i) => ({ e, i })).filter(({ e }) => e.criterio === c.id).map(({ e, i }) => { const r = guardadas[e.id];
           return h('li', { class: r ? (r.critico ? 'critica' : r.f === 1 ? 'cheia' : 'parte') : '' }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)),
             h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(e.nome)), h('p', { class: 'cap-sit' }, r ? L(`Entregue: ${num(pontos(e, r))} de ${e.pontos} pontos`, `Handed in: ${pontos(e, r)} of ${e.pontos} points`) : L(`Vale ${e.pontos} pontos`, `Worth ${e.pontos} points`), r?.critico ? L(' · falha crítica', ' · critical failure') : '')),
-            h('button', { type: 'button', class: `btn mini ${i === prox ? 'barro' : 'palha'}`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
+            h('button', { type: 'button', class: `btn mini palha`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
     dizer(a.completo ? L('Tudo entregue. Quer ver o parecer?', 'Everything is in. Want to see the report?') : a.entregues ? L(`Faltam ${P.entregas.length - a.entregues}. Pode fazer na ordem que quiser.`, `${P.entregas.length - a.entregues} to go. Do them in any order you like.`) : L('Eles pediram alguém para cuidar do projeto. É você.', 'They asked for someone to look after the project. That\'s you.'));
-    limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L('Próxima entrega', 'Next deliverable') : L('Começar o projeto', 'Start the project'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', parecer));
+    limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L(`Fazer a entrega ${prox + 1}`, `Do deliverable ${prox + 1}`) : L('Começar pela entrega 1', 'Start with deliverable 1'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', parecer));
     focar();
   }
 

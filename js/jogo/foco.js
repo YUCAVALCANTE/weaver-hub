@@ -26,7 +26,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar, ninho = false } =
     tecer(n) { if (!ninhoEl) return; ninhoEl.src = `img/ninho-${n}.webp`; if (n) { ninhoEl.classList.remove('teceu'); void ninhoEl.offsetWidth; ninhoEl.classList.add('teceu'); } },
     progresso(frac, texto) {
       rotulo.hidden = !texto; rotulo.textContent = texto || '';
-      const p = Math.max(0.03, Math.min(1, frac)); // um fio de palha já no começo: a barra nunca parece um campo vazio
+      const p = Math.max(0, Math.min(1, frac));
       barra.style.width = `${(p * 100).toFixed(1)}%`;
       caixa.setAttribute('aria-valuenow', String(Math.round(p * 100)));
     },

@@ -434,6 +434,7 @@ export function testar(R, q) {
     case 'emOutroRamo': return Object.keys(R.ramos).some(n => n !== 'main' && !R.prs.some(p => p.de === n) && re(x[1]).test(arquivosDe(R, n)[x[0]] || '') && (!x[2] || re(x[3]).test(arquivosDe(R, n)[x[2]] || '')));
     case 'algumArquivo': return Object.entries(arquivosDe(R, x[0])).some(([k, t]) => re(x[2] || '').test(k) && re(x[1]).test(t));
     case 'inicioLiga': return Object.entries(arquivosDe(R, 'main')).some(([k, t]) => k !== 'index.html' && re(x[0]).test(t) && (arquivosDe(R, 'main')['index.html'] || '').includes(`"${k}"`));
+    case 'historicoSem': return !historico(R, x[0]).some(c => x[1] in c.arq);
     case 'mesaTem': return re(x[1]).test(naMesa(R)[x[0]] || '');
     case 'mesaLimpa': return !Object.keys(R.mesa).length;
     case 'commitSo': return historico(R, x[0]).some(c => { const m = c.autor === 'voce' ? mudancas(R, c.id).map(k => k.arq) : []; return m.length === x[1].length && x[1].every(k => m.includes(k)); });
