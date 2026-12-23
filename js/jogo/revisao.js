@@ -1,4 +1,4 @@
-// Weaver.hub: revisão espaçada (caixas de Leitner) com as fichas das missões já concluídas.
+// Weaver.hub: revisão espaçada (caixas de Leitner) com as perguntas das missões já concluídas.
 // Acertar de primeira empurra a ficha para mais longe (1, 3, 7, 16 e 35 dias); errar a traz de volta para amanhã.
 import { t, tx, L } from './i18n.js';
 import { h, rico, anunciar, limpar } from './ui.js';
@@ -13,7 +13,7 @@ export const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
 const diaDe = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) / 86400000);
 
-// Fichas de revisão: as perguntas de revisão de cada missão e as etapas de escolha única
+// Perguntas de revisão: as perguntas de revisão de cada missão e as etapas de escolha única
 export function itensDisponiveis(C) {
   const st = E.estado(), itens = [];
   for (const mid of C.ordem) {
@@ -41,10 +41,10 @@ export function telaRevisao(C, raiz) {
   F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!fila.length) {
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há fichas', 'No cards yet')),
-      h('p', { class: 'sub' }, L('As fichas de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review cards show up the day after you finish each mission.')));
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há o que revisar', 'Nothing to review yet')),
+      h('p', { class: 'sub' }, L('As perguntas de revisão aparecem no dia seguinte ao fim de cada missão.', 'Review questions show up the day after you finish each mission.')));
     dizer(L('Conclua uma missão e volte amanhã.', 'Finish a mission and come back tomorrow.'));
-    limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
+    limpar(F.botoes).append(h('a', { class: 'btn barro', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
     return;
   }
@@ -57,9 +57,9 @@ export function telaRevisao(C, raiz) {
     let tentou = false;
     limpar(F.corpo).append(
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),
-      h('h1', { tabindex: '-1' }, tx(it.ex.enunciado)), (it.ex.contexto || []).map(contexto), x.el, ret);
+      rico(it.ex.enunciado, 'h1', { tabindex: '-1' }), (it.ex.contexto || []).map(contexto), x.el, ret);
     dizer(L('Puxe pela memória. Sem pressa.', 'Dig into your memory. No rush.'));
-    const b = h('button', { type: 'button', class: 'btn ouro', onclick: () => {
+    const b = h('button', { type: 'button', class: 'btn barro', onclick: () => {
       const r = x.conferir();
       ret.hidden = false;
       if (r.vazio) { ret.className = 'retorno aviso'; limpar(ret).append(h('p', { class: 'retorno-tit' }, r.vazio)); return; }
@@ -71,7 +71,7 @@ export function telaRevisao(C, raiz) {
         ret.className = 'retorno ok'; ret.setAttribute('role', 'status');
         limpar(ret).append(h('p', { class: 'retorno-tit' }, t('certo')), rico(it.ex.explica));
         vivo.reagir('feliz'); som.certo();
-        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
+        limpar(F.botoes).append(h('button', { type: 'button', class: 'btn barro', onclick: () => { i++; i < fila.length ? mostrar() : fim(); } }, t('seguir')));
         F.botoes.querySelector('button').focus();
       } else {
         ret.className = 'retorno nao'; ret.setAttribute('role', 'alert');
@@ -92,8 +92,8 @@ export function telaRevisao(C, raiz) {
       h('p', { class: 'fim-xp' }, L(`${acertos} de ${fila.length} de primeira`, `${acertos} of ${fila.length} on the first try`)),
       h('p', { class: 'small' }, L('As que você errou voltam amanhã; as certas, daqui a mais tempo.', 'The ones you missed come back tomorrow; the right ones, later on.')));
     vivo.reagir('feliz');
-    dizer(L('Memória de elefante, literalmente.', 'Elephant memory, literally.'));
-    limpar(F.botoes).append(h('a', { class: 'btn ouro', href: '#/' }, t('paraEstante')));
+    dizer(L('Puxei cada fio e nenhum soltou.', 'I tugged every strand and none came loose.'));
+    limpar(F.botoes).append(h('a', { class: 'btn barro', href: '#/' }, t('paraEstante')));
     F.corpo.querySelector('h1').focus();
   }
   mostrar();

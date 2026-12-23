@@ -1,11 +1,12 @@
 // Weaver.hub: uma missão inteira em tela focada.
-// Abertura (o caso e a ideia) → etapas → caso novo (transferência) → regra para o diário → resultado.
-import { t, tx, L } from './i18n.js';
+// Abertura (o caso e a ideia) → 3 etapas → caso novo (transferência) → regra e onde fica no GitHub → resultado.
+import { t, tx, L, getLang } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
 import { abrirFoco } from './foco.js';
 import { montarExercicio, contexto } from './exercicios.js';
 import { tecelaoVivo } from './mascote.js';
+import { emblema } from './icones.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
@@ -25,7 +26,8 @@ export function telaMissao(C, raiz, id) {
   const retomou = passo > 0;
   const ganhasAntes = idsGanhas(C, E.estado());
   let xpGanho = 0;
-  const F = abrirFoco(raiz, {});
+  const F = abrirFoco(raiz, { ninho: true });
+  const feitos = () => Object.keys(reg.etapas).length + (reg.transf ? 1 : 0);
   const vivo = tecelaoVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
   const pinoCaso = h('div', { class: 'caso-preso' });
@@ -34,10 +36,10 @@ export function telaMissao(C, raiz, id) {
   const notaTermos = () => (mi.termos || []).length ? limpar(pinoCaso).append(h('p', { class: 'nota-tit' }, L('Palavras do caso', 'Words in this case')),
     h('dl', { class: 'nota-termos' }, mi.termos.map(tm => h('div', {}, h('dt', {}, tx(tm.t)), h('dd', {}, rico(tm.d, 'span'))))) ) : notaCaso();
   notaCaso();
-  F.lado.append(pinoCaso, h('div', { class: 'lado-base' }, h('img', { class: 'lado-estante', src: 'img/estante-lado.webp', alt: '', width: 380, height: 520 }), balao, vivo.el));
+  F.lado.append(pinoCaso, h('div', { class: 'lado-base' }, balao, vivo.el, h('img', { class: 'lado-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 })));
   ev('licao_inicio', { licao: id });
 
-  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, h('span', { lang: 'en' }, mundo.nome), ` · ${posNoMundo}/3${extra ? ` · ${extra}` : ''}`);
+  const kicker = extra => h('p', { class: 'kicker' }, `${t('mundo', { n: mundo.numero })} · `, tx({ pt: mundo.nome_pt, en: mundo.nome }), ` · ${posNoMundo}/${mundo.missoes.length}${extra ? ` · ${extra}` : ''}`);
   const dizer = (txt) => { limpar(balao).append(typeof txt === 'string' ? h('p', {}, txt) : rico(txt)); };
   const botao = (rot, cls, fn, attrs = {}) => h('button', { type: 'button', class: `btn ${cls || ''}`, onclick: fn, ...attrs }, rot);
 
@@ -45,9 +47,13 @@ export function telaMissao(C, raiz, id) {
     passo = n;
     E.salvarPasso(id, Math.min(passo, total - 1));
     F.progresso(passo / total);
-    som.pagina();
+    F.tecer(Math.min(4, feitos()));
+    // a mesa de trabalho pede a largura toda; o Weaver espera ao lado, menor
+    const atual = typeof passos[passo] === 'number' ? mi.etapas[passo] : passos[passo] === 'transf' ? mi.transf : null;
+    F.corpo.parentElement.classList.toggle('larga', ['mesa', 'quadro'].includes(atual?.tipo));
+    som.palha();
     const p = passos[passo];
-    if (p === 'abertura') { vivo.reagir('com-ficha'); return abertura(); }
+    if (p === 'abertura') { vivo.reagir('com-fio'); return abertura(); }
     vivo.neutra();
     if (p === 'transf') return exercicio(mi.transf, true);
     if (p === 'regra') return regra();
@@ -59,13 +65,14 @@ export function telaMissao(C, raiz, id) {
     notaCaso();
     limpar(F.corpo).append(
       kicker(mi.desafio ? t('desafioAto') : ''),
-      h('h1', { tabindex: '-1' }, tx(mi.titulo)),
-      fala(mi.quem || 'elephant', rico(mi.abertura)),
+      rico(mi.titulo, 'h1', { tabindex: '-1' }),
+      fala(mi.quem, rico(mi.abertura)),
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), rico(mi.ideia)),
       mi.termos?.length ? h('section', { class: 'termos' }, h('h2', {}, t('termos')),
-        h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null);
+        h('dl', {}, mi.termos.map(x => h('div', { class: 'termo' }, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))) : null,
+      (mi.exemplo || []).map(contexto));
     dizer(retomou && passo === 0 ? t('retomando') : L('Leia o caso com calma. Depois é com você.', 'Read the case calmly. Then it\'s your turn.'));
-    limpar(F.botoes).append(botao(t('comecarMissao'), 'ouro', () => ir(1)));
+    limpar(F.botoes).append(botao(t('comecarMissao'), 'barro', () => ir(1)));
     focarTitulo();
   }
 
@@ -78,15 +85,15 @@ export function telaMissao(C, raiz, id) {
     const certezaEl = (!transf && indice === 0) ? h('fieldset', { class: 'certeza' }, h('legend', {}, t('certeza')),
       ...[1, 2, 3].map(n => { const idc = `cz-${n}`; const r = h('input', { type: 'radio', name: 'certeza', id: idc, value: String(n), class: 'visualmente-oculto', onchange: () => { certeza = n; } }); return h('label', { for: idc, class: 'cz' }, r, h('span', {}, t(`certeza${n}`))); })) : null;
     limpar(F.corpo).append(
-      transf ? h('p', { class: 'kicker' }, t('casoNovo')) : kicker(L(`passo\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)),
-      h('h1', { tabindex: '-1' }, tx(ex.enunciado)),
+      transf ? kicker(t('casoNovo')) : kicker(L(`passo\u00a0${indice + 1}\u00a0de\u00a0${mi.etapas.length}`, `step\u00a0${indice + 1}\u00a0of\u00a0${mi.etapas.length}`)),
+      rico(ex.enunciado, 'h1', { tabindex: '-1' }),
       transf ? h('p', { class: 'sub' }, t('casoNovoTx')) : null,
       ex.apoio ? rico(ex.apoio, 'p', { class: 'apoio' }) : null,
       (ex.contexto || []).map(contexto),
       x.el, certezaEl, retorno);
-    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
+    dizer(ex.fala || (transf ? L('Caso novo. Mesma ideia, outro lugar.', 'New case. Same idea, different place.') : ex.tipo === 'mesa' ? L('A mesa é sua. Mexa à vontade: nada aqui quebra de verdade.', 'The bench is yours. Try things out: nothing here breaks for real.') : ex.tipo === 'texto' ? L('Escreva do seu jeito. Eu só olho se nada importante ficou de fora.', 'Write it your way. I only check that nothing important is missing.') : L('Escolha com calma; dá para tentar de novo.', 'Take your time; you can try again.')));
 
-    const bDica = botao(t('pedirDica'), 'couro', () => {
+    const bDica = botao(t('pedirDica'), 'palha', () => {
       if (pista < npistas) {
         pista++;
         dizer(ex.pistas[pista - 1]);
@@ -99,7 +106,7 @@ export function telaMissao(C, raiz, id) {
       }
       anunciar(balao.textContent);
     });
-    const bVer = botao(t('verificar'), 'ouro', conferir);
+    const bVer = botao(t('verificar'), 'barro', conferir);
     limpar(F.botoes).append(bDica, bVer);
     focarTitulo();
 
@@ -123,9 +130,9 @@ export function telaMissao(C, raiz, id) {
         limpar(retorno).append(h('p', { class: 'retorno-tit' }, t('certo')),
           certeza === 3 && !transf && indice === 0 ? h('p', { class: 'calibra' }, t('calibrou')) : null,
           r.porque ? rico(r.porque) : null, rico(ex.explica));
-        dizer(ex.falaOk || L('Isso. Ficou registrado.', 'Right. It\'s on record.'));
-        vivo.reagir('feliz'); som.certo();
-        limpar(F.botoes).append(botao(t('seguir'), 'ouro', () => ir(passo + 1)));
+        dizer(ex.falaOk || L('Isso. Mais uma faixa no ninho.', 'Right. One more band on the nest.'));
+        vivo.reagir('feliz'); som.certo(); F.tecer(Math.min(4, feitos()));
+        limpar(F.botoes).append(botao(t('seguir'), 'barro', () => ir(passo + 1)));
         F.botoes.querySelector('button').focus();
         mostrarRetorno(retorno);
         anunciar(`${t('certo')} ${retorno.textContent}`);
@@ -143,7 +150,7 @@ export function telaMissao(C, raiz, id) {
     }
   }
 
-  // no celular, o retorno e a Elephant ficam abaixo da pergunta: rola até eles, acima do piso de botões
+  // no celular, o retorno e o Weaver ficam abaixo da pergunta: rola até eles, acima do piso de botões
   function mostrarRetorno(el) {
     if (!matchMedia('(max-width: 760px)').matches) return;
     const alvo = F.lado.querySelector('.lado-base') || el;
@@ -152,10 +159,11 @@ export function telaMissao(C, raiz, id) {
 
   function regra() {
     limpar(F.corpo).append(kicker(), h('h1', { tabindex: '-1' }, t('regraDiario')),
-      h('div', { class: 'livro-razao' }, h('p', { class: 'lr-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'lr-regra' })));
-    dizer(L('Essa vai para o diário. Você vai precisar dela.', 'This one goes in the journal. You\'ll need it.'));
+      h('div', { class: 'caderno-regra' }, h('p', { class: 'lr-tit' }, tx(mi.titulo)), rico(mi.regra, 'p', { class: 'lr-regra' })),
+      h('section', { class: 'real' }, h('h2', {}, t('real')), rico(mi.real.texto), h('p', {}, h('a', { href: getLang() === 'en' ? mi.real.url.replace('/pt/', '/en/') : mi.real.url, target: '_blank', rel: 'noopener' }, t('realLink'), h('span', { class: 'visualmente-oculto' }, L(' (abre em outra aba)', ' (opens in a new tab)'))))));
+    dizer(L('Essa vai para o caderno. E ao lado está onde fica no GitHub de verdade.', 'This one goes in the notebook. And here\'s where it lives on the real GitHub.'));
     vivo.reagir('feliz');
-    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'ouro', concluir));
+    limpar(F.botoes).append(botao(L('Anotar e concluir', 'Write it down and finish'), 'barro', concluir));
     focarTitulo();
   }
 
@@ -174,16 +182,16 @@ export function telaMissao(C, raiz, id) {
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, tx(mi.titulo)),
       h('h1', { tabindex: '-1' }, t('fimTitulo')),
-      h('div', { class: 'selo-fim', 'aria-hidden': 'true' }, h('span', {}, '✓')),
+      h('div', { class: 'ninho-fim', 'aria-hidden': 'true' }, h('img', { src: `img/ninho-${mundo.missoes.filter(x => E.estado().missoes[x]?.concluida).length}.webp`, alt: '', width: 132, height: 176 }), emblema(mundo.icone)),
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
       avisoNovas(novas)));
-    dizer(L('Mais um número com dono, origem e sentido.', 'One more number with an owner, an origin and a meaning.'));
+    dizer(mi.desafio ? L('Este ninho está pronto. Quem quiser, já pode morar nele.', 'This nest is done. Anyone who likes can move in.') : L('Uma faixa a mais, e ela segura as outras.', 'One more band, and it holds the others.'));
     vivo.reagir('feliz');
     limpar(F.botoes).append(
-      botao(t('paraEstante'), 'couro', () => { location.hash = '#/'; }),
-      prox ? botao(t('proxima'), 'ouro', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'ouro', () => { location.hash = '#/projeto'; }) : null);
+      botao(t('paraEstante'), 'palha', () => { location.hash = '#/'; }),
+      prox ? botao(t('proxima'), 'barro', () => { location.hash = `#/missao/${prox}`; }) : projetoAberto ? botao(t('projeto'), 'barro', () => { location.hash = '#/projeto'; }) : null);
     focarTitulo();
     anunciar(`${t('fimTitulo')}. ${xpGanho ? t('fimXp', { n: xpGanho }) : ''}`);
   }

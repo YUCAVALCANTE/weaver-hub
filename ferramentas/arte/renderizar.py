@@ -1,0 +1,86 @@
+"""Gera as imagens do jogo em img/ a partir dos desenhos em SVG (massinha e palha).
+Uso: python3 ferramentas/arte/renderizar.py [nome ...]   (precisa de Node com Playwright e do Pillow)"""
+import json, re, subprocess, sys, tempfile
+from pathlib import Path
+from PIL import Image
+AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+from barro import defs, peca, palha, PALHA
+import aves as A, cenario as C
+RAIZ = AQUI.parents[1]; IMG = RAIZ / "img"; TMP = Path(tempfile.mkdtemp())
+FONTES = (RAIZ / "fontes").as_uri()
+CSS = f"<style>@font-face{{font-family:Fraunces;font-weight:700;src:url({FONTES}/fraunces-latin-700-normal.woff2)}}@font-face{{font-family:Nunito;font-weight:700;src:url({FONTES}/nunito-latin-700-normal.woff2)}}html,body{{margin:0;background:transparent}}svg{{display:block}}</style>"
+FILA = []
+SO = set(sys.argv[1:])
+def foto(nome, vb, w, corpo, escala=2, transparente=True, formato="webp", q=84):
+    if SO and nome not in SO and nome.split("-")[0] not in SO: return
+    h = round(w * vb[3] / vb[2])
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb[0]} {vb[1]} {vb[2]} {vb[3]}" width="{w}" height="{h}">{corpo}</svg>'
+    (TMP / f"{nome}.html").write_text(f"<!doctype html><meta charset='utf-8'>{CSS}{svg}", encoding="utf-8")
+    FILA.append(dict(nome=nome, html=str(TMP / f"{nome}.html"), png=str(TMP / f"{nome}.png"), w=w, h=h, escala=escala, transparente=transparente, formato=formato, q=q))
+
+# o tecelão em camadas
+for n, f in A.CAMADAS.items():
+    foto(f"weaver-{n}", A.QUADRO, 292, A.d2("w") + f("w"), 2.4)
+foto("weaver", A.QUADRO, 292, A.d2("w") + A.tecelao("w", "fio"), 2)
+
+# retratos: a ave dentro de um ninho aberto, sobre barro de cor própria
+def retrato(nome, bicho, cor, x, y, e):
+    s = defs("r") + f'<clipPath id="r-c"><circle cx="100" cy="100" r="92"/></clipPath>' + peca("r", "M4 100 a96 96 0 1 0 192 0 a96 96 0 1 0 -192 0", cor)
+    s += f'<g clip-path="url(#r-c)"><g transform="translate({x} {y}) scale({e})">{bicho}</g></g>'
+    borda = "M6 142 C40 168 160 168 194 142 C190 178 150 198 100 198 C50 198 10 178 6 142Z"
+    s += peca("r", borda, "#a8752c") + f'<clipPath id="r-b"><path d="{borda}"/></clipPath><g clip-path="url(#r-b)">' + palha(lambda i, r: f"M{r.uniform(-10, 60):.0f} {146 + i*1.5:.0f} C60 {r.uniform(160, 176) + i*1.1:.0f} 140 {r.uniform(160, 176) + i*1.1:.0f} {r.uniform(150, 210):.0f} {146 + i*1.5:.0f}", 34, PALHA, (2.4, 4), 4) + "</g>"
+    s += palha(lambda i, r: f"M{14 + i*17 + r.uniform(-4, 4):.0f} {150 + 14*(1 - abs(i-5)/5):.0f} l{r.uniform(-12, 12):.0f} {-r.uniform(10, 20):.0f}", 11, PALHA, (2.4, 3.4), 12)
+    foto(f"retrato-{nome}", (0, 0, 200, 200), 200, s, 1.5)
+retrato("weaver", A.d2("w") + A.tecelao("w"), "#a9c3bd", 168, 318, 1.28)
+retrato("chico", A.chico(), "#c6d18e", 152, 318, 1.42)
+retrato("jao", A.jao(), "#e9b98a", 146, 366, 1.3)
+
+# mapa: a acácia no computador e no celular
+W, H, corpo, _ = C.mapa()
+def jao_chao(x, y, e): return f'<g transform="translate({x} {y}) scale({e})">{A.jao()}</g>'
+def chico_chao(x, y, e):
+    pedra = peca("ped", "M-92 2 C-98 -26 -60 -40 -10 -38 C44 -40 92 -26 88 2 C60 10 -60 10 -92 2Z", "#a06a45")
+    return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{pedra}<g transform="translate(-4 -26)">{A.chico()}</g></g>'
+foto("mapa", (0, 0, W, H), W, corpo + jao_chao(900, 1000, .86) + chico_chao(214, 994, .82), 1.5, False, q=80)
+cw, ch, gc, _, _, base = C.mapa_celular()
+foto("mapa-celular", (0, 0, cw, ch), cw, gc + jao_chao(290, ch - 66, .66) + chico_chao(104, ch - 70, .62), 2, False, q=74)
+for e in range(5):
+    for v in (1, 2):
+        foto(f"ninho-{e}{'b' if v == 2 else ''}", (-66, -30, 132, 176), 132, defs("n") + C.ninho("n", e, v), 2)
+for n in C.EMBLEMAS:
+    foto(f"emblema-{n}", (-42, -42, 84, 86), 84, defs("e") + C.disco("e", n), 2)
+
+# interface
+foto("moldura", (0, 0, 240, 240), 240, C.moldura(), 2)
+foto("tranca", (0, 0, 96, 18), 96, C.tranca(96, 18), 2)
+for n, cor in (("barro", "#a4501f"), ("oliva", "#5f6a1c"), ("palha", "#f0d9a4"), ("creme", "#fff8ea"), ("madeira", "#6e4420"), ("certa", "#e3ebbd"), ("errada", "#f7d3bf")):
+    foto(f"placa-{n}", (0, 0, 300, 160), 300, C.placa("p", cor), 1.5)
+for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"), ("oliva", "#5f6a1c")):
+    foto(f"conta-{n}", (-34, -34, 68, 68), 68, C.conta("c", cor), 2)
+foto("galho", (0, -26, 460, 106), 460, C.galho_palco("g"), 2)
+FW, FH = 1600, 1000
+foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790), 1, False, q=74)
+foto("chao", (0, 0, 1440, 150), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328") + C.tufos(1440, 58, 78, 34, 3), 1.5)
+cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")
+i = cena.index('<g transform="translate(972 742)')
+cena0 = cena[cena.index(">") + 1:i]
+foto("cena", (0, 0, 1440, 860), 1440, cena0, 1.4, False, q=80)
+
+# compartilhamento, ícones e capa
+marca = '<g font-family="Fraunces" font-weight="700" fill="#2d2117"><text x="86" y="250" font-size="100">Weaver<tspan fill="#a4501f">.hub</tspan></text><text x="90" y="318" font-size="40" font-family="Nunito">GitHub para iniciantes,</text><text x="90" y="366" font-size="40" font-family="Nunito">do primeiro commit à equipe</text></g>'
+og = f'<g transform="translate(-60 -44) scale(.88)">{cena0}</g><g transform="translate(795 609) scale(1.36)">{A.d2("w")}{A.tecelao("w", "fio")}</g>' + marca
+foto("og", (0, 0, 1200, 630), 1200, og, 1, False, "jpg", 88)
+icone = defs("i") + '<rect width="200" height="200" fill="#a9c3bd"/>' + f'<g transform="translate(196 330) scale(1.52)">{A.d2("w")}{A.tecelao("w")}</g>'
+foto("icone-512", (0, 0, 200, 200), 512, icone, 1, False, "png")
+foto("icone-192", (0, 0, 200, 200), 192, icone, 1, False, "png")
+foto("apple-touch-icon", (0, 0, 200, 200), 180, icone, 1, False, "png")
+
+(TMP / "lista.json").write_text(json.dumps(FILA), encoding="utf-8")
+subprocess.run(["node", str(AQUI / "render.cjs"), str(TMP / "lista.json")], check=True)
+for k in FILA:
+    im = Image.open(k["png"]); alvo = IMG / f'{k["nome"]}.{k["formato"]}'
+    if k["formato"] == "jpg": im.convert("RGB").save(alvo, quality=k["q"])
+    elif k["formato"] == "png": im.convert("RGB").save(alvo)
+    else: im.save(alvo, quality=k["q"], method=6)
+print(len(FILA), "imagens,", sum((IMG / f'{k["nome"]}.{k["formato"]}').stat().st_size for k in FILA) // 1024, "KB")

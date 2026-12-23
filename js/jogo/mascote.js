@@ -1,24 +1,24 @@
-// Weaver.hub: a Elephant viva, em camadas de couro (corpo, cabeça, olho e orelha) que o CSS anima:
-// respira, pisca, abana a orelha; ao abrir a missão mostra a ficha do caso; no acerto ergue a tromba (pose alegre)
-// e abana mais; no erro enrola a tromba no queixo e inclina a cabeça, pensando.
-// Com "reduzir movimento" fica parada (as reações viram só uma troca de pose).
+// Weaver.hub: o Weaver vivo, em camadas de massinha (cauda, corpo, cabeça e asa) que o CSS anima como stop motion:
+// em poucos quadros, aos pulinhos. Respira, pisca, mexe a cauda; ao abrir a missão traz um fio no bico;
+// no acerto canta e levanta a asa; no erro inclina a cabeça e olha para cima, pensando.
+// Com "reduzir movimento" fica parado (as reações viram só uma troca de pose).
 import { h } from './ui.js';
 
+const POSES = ['feliz', 'pensa', 'com-fio'];
 export function tecelaoVivo({ classe = '' } = {}) {
-  const camada = n => h('img', { class: `el-${n}`, src: `img/elefante-${n}.webp`, alt: '', width: 572, height: 382, decoding: 'async' });
+  const camada = n => h('img', { class: `tv-${n}`, src: `img/weaver-${n}.webp`, alt: '', width: 292, height: 250, decoding: 'async' });
   const el = h('div', { class: `tecelao-vivo ${classe}`, 'aria-hidden': 'true' },
-    camada('corpo'), h('div', { class: 'el-cabeca-g' }, camada('cabeca'), camada('cabeca-alegre'), camada('cabeca-pensa'), camada('cabeca-ficha'), camada('olho'), camada('orelha')));
+    camada('cauda'), camada('corpo'), h('div', { class: 'tv-cabeca-g' }, camada('cabeca'), camada('cabeca-fio'), camada('cabeca-feliz'), camada('cabeca-pensa'), camada('palpebra')), camada('asa'));
   let tempo = null;
   return {
     el,
     reagir(tipo) {
-      el.classList.remove('feliz', 'pensa', 'com-ficha');
+      el.classList.remove(...POSES);
       void el.offsetWidth;
       el.classList.add(tipo);
       clearTimeout(tempo);
-      // a alegria (tromba erguida) e a ficha ficam até a próxima reação; o "pensando" passa sozinho
       if (tipo === 'pensa') tempo = setTimeout(() => el.classList.remove(tipo), 2600);
     },
-    neutra() { clearTimeout(tempo); el.classList.remove('feliz', 'pensa', 'com-ficha'); },
+    neutra() { clearTimeout(tempo); el.classList.remove(...POSES); },
   };
 }
