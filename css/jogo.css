@@ -114,7 +114,7 @@ body.em-foco .topo { display: none; }
 .meta > span { font-weight: 700; } .meta .small { width: 100%; text-align: center; margin: 0; }
 .meta .seg { border-color: #f0d9a4; } .meta .seg button + button { border-color: var(--barro-e); }
 .meta .seg button[aria-pressed=true] { background: var(--amarelo); color: var(--tinta); }
-.atalhos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.atalhos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .atalho { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; color: #fff3df; text-decoration: none; padding: 4px; border-radius: 14px; }
 .atalho:hover { color: #fff; } .atalho:hover .emblema { transform: rotate(-4deg) translateY(-3px); }
 .atalho b { display: block; line-height: 1.25; } .atalho small { font-size: .85rem; line-height: 1.3; display: block; }
@@ -176,6 +176,10 @@ a.plaquinha:hover { color: #fff; filter: brightness(1.08); }
 .cap-tx p { margin: 0; } .cap-tit { font: 700 1.15rem/1.3 var(--titulo); } .cap-sit, .cap-trava { font-size: .92rem; color: var(--tinta-s); }
 .cap-tit .tag { margin-left: 8px; vertical-align: middle; }
 .retrato { width: 96px; height: 96px; flex: none; } .retrato.mini { width: 64px; height: 64px; }
+.pratica h2 { font-size: 1.3rem; margin: 26px 0 6px; scroll-margin-top: 90px; } .pratica h2 small { display: block; font: 700 .92rem/1.3 var(--sans); color: var(--barro); } .pr-conta { font-weight: 800; margin: 0; }
+.pr-passos { list-style: none; margin: 0; padding: 0; } .pr-passos li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px dashed rgba(164, 80, 31, .35); } .pr-passos li:last-child { border-bottom: 0; }
+.pr-passos input { width: 26px; height: 26px; margin: 1px 0 0; accent-color: var(--barro); } .pr-passos label { display: block; cursor: pointer; max-width: 68ch; } .pr-passos a { display: inline-block; padding: 3px 0; font-size: .95rem; } .pr-passos input:checked + div label { color: var(--tinta-s); }
+.modelo pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: 400 .95rem/1.55 var(--mono); } .fim-pratica { font-size: 1.05rem; } .fim-pratica a { font-weight: 700; }
 .caderno h2 { font-size: 1.15rem; margin: 22px 0 6px; } .caderno ul { margin: 0; padding-left: 1.2em; } .caderno li { margin-bottom: 10px; } .caderno li > b { display: block; } .caderno li > span { display: block; }
 .selos { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 24px 16px; text-align: center; }
 .selos p { margin: 0; } .selo { display: inline-block; } .selo .emblema { width: 84px; }

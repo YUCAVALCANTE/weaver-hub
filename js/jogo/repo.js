@@ -336,7 +336,24 @@ export function agir(R, a) {
       R.issues.push({ n, titulo: a.titulo.trim(), corpo: a.corpo || '', aberta: true, autor: 'voce', rotulos: a.rotulos || [] });
       return { ok: true, n };
     }
-    case 'fecharIssue': { const i = R.issues.find(x => x.n === a.n); if (!i) return nao('prFechada'); i.aberta = false; i.razao = a.razao; return { ok: true }; }
+    case 'fecharIssue': {
+      const i = R.issues.find(x => x.n === a.n); if (!i) return nao('prFechada');
+      if (a.razao === 'duplicada' && !R.issues.some(x => x.n === a.original && x.n !== a.n)) return nao('faltaOriginal');
+      i.aberta = false; i.razao = a.razao; if (a.razao === 'duplicada') i.original = a.original;
+      return { ok: true };
+    }
+    case 'reabrirIssue': { const i = R.issues.find(x => x.n === a.n); if (!i || i.aberta !== false) return nao('prFechada'); i.aberta = true; delete i.razao; return { ok: true }; }
+    case 'comentarIssue': {
+      const i = R.issues.find(x => x.n === a.n); if (!i) return nao('prFechada');
+      if (String(a.texto || '').trim().length < 12) return nao('comentarioCurto');
+      (i.conversa = i.conversa || []).push({ quem: 'voce', texto: a.texto.trim() }); return { ok: true };
+    }
+    // quem escreveu a proposta avisa que ajustou e quer outra leitura
+    case 'pedirRevisao': {
+      if (!pr || pr.estado !== 'aberto') return nao('prFechada');
+      if (!pr.revisoes.some(r => r.tipo === 'pedir')) return nao('semRevisao');
+      pr.repedida = true; return { ok: true };
+    }
     case 'regras': R.regras = { ...R.regras, ...a.regras }; return { ok: true };
     case 'revogar': { const c = R.chaves.find(x => x.id === a.id); if (!c) return nao('prFechada'); c.revogada = true; R.fatos.revogouEm = ++R.seq; return { ok: true }; }
     case 'guardarNoCofre': {
@@ -389,6 +406,7 @@ export function reagir(R, eventos = []) {
         depoisDeMudar(R, nome);
       } else if (f.tipo === 'revisao' && alvo) alvo.revisoes.push({ quem: f.quem || 'jao', tipo: f.veredito, texto: f.texto });
       else if (f.tipo === 'resolverTudo' && alvo) alvo.comentarios.forEach(c => { c.resolvido = true; });
+      else if (f.tipo === 'fato') R.fatos[f.nome] = true;
       else if (f.tipo === 'comentario' && alvo) alvo.comentarios.push({ quem: f.quem || 'jao', arq: f.arq, texto: f.texto, resolvido: false });
     }
     if (ev.diz) ditos.push(ev.diz);
@@ -437,7 +455,11 @@ export function testar(R, q) {
     case 'comenteiTexto': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && re(x[1]).test(c.texto)); }
     case 'prNovo': return R.prs.filter(p => p.autor === 'voce' && !p.antiga).length >= x[0];
     case 'prFechouMinhaIssue': return R.issues.some(i => !i.antiga && i.autor === 'voce' && i.por != null);
-    case 'issueFechada': { const i = R.issues.find(k => k.n === x[0]); return !!i && !i.aberta && (!x[1] || i.razao === x[1]); }
+    case 'issueFechada': { const i = R.issues.find(k => k.n === x[0]); return !!i && !i.aberta && (!x[1] || i.razao === x[1]) && (!x[2] || i.original === x[2]); }
+    case 'issueAberta': return R.issues.some(k => k.n === x[0] && k.aberta !== false);
+    case 'comenteiIssue': return !!R.issues.find(k => k.n === x[0])?.conversa?.some(c => c.quem === 'voce' && new RegExp(x[1], x[2] === 'caixa' ? '' : 'i').test(c.texto));
+    case 'conversei': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && c.arq == null && re(x[1]).test(c.texto)); }
+    case 'repedi': return !!alvoPR(R, x[0])?.repedida;
     case 'issueNova': return R.issues.some(i => i.autor === 'voce' && !i.antiga && re(x[0]).test(`${i.titulo}\n${i.corpo}`));
     case 'issueNovaCaso': return R.issues.some(i => i.autor === 'voce' && !i.antiga && new RegExp(x[0]).test(`${i.titulo}\n${i.corpo}`));
     case 'regra': return x[1] === undefined ? !!R.regras[x[0]] : R.regras[x[0]] >= x[1];

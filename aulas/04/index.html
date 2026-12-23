@@ -143,11 +143,11 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Leia as notas e ponha cada cartão na coluna que diz a verdade sobre ele.</strong> Quadro que mente é pior que não ter quadro, porque as pessoas decidem com base nele.</li>
-        <li><strong>“Fazendo” tem limite 2 e está cheia. Você terminou a sua parte e está livre. O que fazer?</strong> Olhe o quadro <strong>da direita para a esquerda</strong>: primeiro o que falta pouco para terminar.</li>
-        <li><strong>Três tecelões terminam, juntos, 3 tarefas por semana. Com 9 em andamento, quantas semanas, em média, cada tarefa leva do começo ao fim?</strong> 9 em andamento ÷ 3 por semana = <strong>3 semanas</strong>. Com 3 em andamento e o mesmo ritmo, seria 1. É a <strong>lei de Little</strong>: menos coisas ao mesmo tempo, cada uma pronta mais cedo.</li>
+        <li><strong>“Fazendo” tem limite 2 e está cheia. Você terminou a sua parte e está livre. O que fazer?</strong> A conta explica: com 9 em andamento e 3 prontas por semana, cada tarefa leva em média <strong>3 semanas</strong>; com 3 em andamento, uma. Olhe o quadro <strong>da direita para a esquerda</strong>: primeiro o que falta pouco para terminar.</li>
+        <li><strong>O quadro cresceu. Complete as buscas que a equipe abre toda manhã na aba Issues e na de pull requests.</strong> <code>@me</code> vale por quem está logado, então a mesma busca serve à equipe inteira. A visão de um projeto (<strong>Projects</strong>) aceita filtros parecidos, como <code>assignee:@me</code> e <code>status:Todo</code>, e guarda cada um numa aba.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
-      <p>Os quadros ficam em <strong>Projects</strong>. Um projeto mostra as mesmas issues como tabela, quadro ou linha do tempo, e o limite por coluna está no menu da coluna, em <strong>Set limit</strong> (ele avisa, não impede). <a href="https://docs.github.com/pt/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout">Ver na documentação do GitHub</a></p>
+      <p>Os quadros ficam em <strong>Projects</strong>. Um projeto mostra as mesmas issues como tabela, quadro ou linha do tempo, e o limite por coluna está no menu da coluna, em <strong>Set column limit</strong> (ele avisa, não impede). <a href="https://docs.github.com/pt/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-board-layout">Ver na documentação do GitHub</a></p>
       <p class="regra-aula"><span>Para o caderno:</span> Pare de começar, comece a terminar. O quadro só ajuda se disser a verdade.</p>
       <p lang="en" class="em-ingles"><span>In English:</span> Everything started, nothing finished. Stop starting, start finishing. The board only helps if it tells the truth.</p>
     </section>
@@ -165,8 +165,8 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Ponha as tarefas na ordem em que precisam ficar prontas.</strong> A tarefa mais chata, um pedido por mensagem, segura todas as outras. É a primeira.</li>
-        <li><strong>Olhe as durações. Começando hoje e fazendo em paralelo o que der, em quantos dias, no mínimo, o cartaz está pronto?</strong> Atrações (3) + programação (2) + página (2) + cartaz (2) = <strong>9 dias</strong>. O mapa (4 dias) anda em paralelo e a página só espera por ele até o dia 4, então ele não conta.</li>
-        <li><strong>O tecelão do mapa avisa que vai levar <strong>1 dia a mais</strong> (5 em vez de 4). E agora?</strong> Saber a folga evita pânico. Mas atenção: agora o mapa <strong>não tem mais</strong> folga. Outro dia de atraso já muda a data.</li>
+        <li><strong>Olhe as durações. Começando hoje e fazendo em paralelo o que der, em quantos dias, no mínimo, o cartaz está pronto?</strong> Atrações (3) + programação (2) + página (2) + cartaz (2) = <strong>9 dias</strong>. O mapa (4 dias) anda em paralelo e a página só espera por ele até o dia 4, então ele não conta: tem 1 dia de <strong>folga</strong>.</li>
+        <li><strong>O PR com <code>Closes #52</code> entrou na <code>main</code>. No projeto novo, ninguém mexeu nas automações. O que acontece com o cartão da #52?</strong> Em <strong>Workflows</strong>, no menu do projeto, ficam as automações prontas: ao fechar ou integrar, o status vira <strong>Done</strong>. Cuidado com o que a missão passada ensinou: <strong>Done</strong> automático diz que fechou, não que alguém conferiu.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Marcando <strong>blocked by</strong> numa issue, o aviso de bloqueio aparece nela e no quadro. Num projeto, a visão <strong>Roadmap</strong> mostra as tarefas numa linha do tempo. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/creating-issue-dependencies">Ver na documentação do GitHub</a></p>
@@ -186,7 +186,7 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Limite de 2 em “Fazendo”, e só duas pessoas disponíveis: Chico e Weaver. Deixe o quadro pronto para os 3 dias.</strong> Programação hoje, página amanhã, mapa em paralelo: cabe em 3 dias com um de sobra na trilha da programação. As outras duas não foram jogadas fora; foram <strong>decididas</strong>.</li>
+        <li><strong>Limite de 2 em “Fazendo”, e só duas pessoas disponíveis: Chico e Weaver. Deixe o quadro pronto para os 3 dias.</strong> Programação hoje, página amanhã, mapa em paralelo: cabe em 3 dias. A página sai sem esperar o mapa, que entra nela quando ficar pronto. As outras duas não foram jogadas fora; foram <strong>decididas</strong>.</li>
         <li><strong>A diretora oferece dois voluntários novos para “acelerar”. Faltam 3 dias. O que responder?</strong> É a <strong>lei de Brooks</strong>: pôr gente num projeto atrasado costuma atrasá-lo mais, por causa do tempo de explicar e combinar. A saída é dar tarefas que não dependem disso.</li>
         <li><strong>Escreva o recado para a prefeitura: o que estará pronto em 3 dias, o que ficou para depois e por quê.</strong> Quem espera prefere uma má notícia cedo a uma surpresa no dia. E a ausência de alguém se conta sem contar a vida da pessoa.</li>
       </ol>

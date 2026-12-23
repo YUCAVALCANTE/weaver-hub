@@ -69,7 +69,7 @@ Tudo aqui é gratuito num repositório público. Os nomes dos botões podem muda
 - [ ] Envie os arquivos desta pasta, inclusive a pasta \`.github\`. No computador, dá para usar o GitHub Desktop: pelo site, pastas que começam com ponto costumam ficar escondidas no seletor de arquivos
 - [ ] Em **CODEOWNERS**, troque \`SEU-USUARIO\` pelo seu nome de usuário
 - [ ] Em **CONTRIBUTING.md**, confira se tudo vale para o seu projeto
-- [ ] Escolha a licença: para textos, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode.txt); para código, veja https://choosealicense.com
+- [ ] O arquivo \`LICENSE\` traz um resumo da CC BY 4.0. Troque-o pelo texto completo (https://creativecommons.org/licenses/by/4.0/legalcode.txt). Para código, escolha outra em https://choosealicense.com
 
 ## 2. A proteção
 
@@ -103,9 +103,9 @@ Everything here is free on a public repository. Button names may shift a little;
 
 - [ ] Create the \`ninho-aberto\` repository at https://github.com/new, public, without an automatic README
 - [ ] Upload the files in this folder, including the \`.github\` folder. On a computer you can use GitHub Desktop: on the website, folders starting with a dot are often hidden in the file picker
-- [ ] In **CODEOWNERS**, replace \`SEU-USUARIO\` with your username
+- [ ] In **CODEOWNERS**, replace \`YOUR-USERNAME\` with your username
 - [ ] In **CONTRIBUTING.md**, check that everything holds for your project
-- [ ] Choose the licence: for texts, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode.txt); for code, see https://choosealicense.com
+- [ ] The \`LICENSE\` file has a summary of CC BY 4.0. Replace it with the full text (https://creativecommons.org/licenses/by/4.0/legalcode.txt). For code, pick another at https://choosealicense.com
 
 ## 2. Protection
 
@@ -210,8 +210,9 @@ Closes #
 - [ ] I opened the changed pages and clicked the links
 - [ ] There are no keys, passwords or personal data
 `));
+  add('LICENSE', L('Ninho aberto © quem escreveu\n\nTextos sob a licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).\nTexto completo: https://creativecommons.org/licenses/by/4.0/legalcode.pt', 'Ninho aberto © its authors\n\nTexts licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).\nFull text: https://creativecommons.org/licenses/by/4.0/legalcode.en'));
   add('.github/workflows/links.yml', WORKFLOW);
-  add('.github/CODEOWNERS', L('# Quem é chamado para revisar cada parte. Vale a última regra que casar.\n*                   @SEU-USUARIO\n/.github/           @SEU-USUARIO\n', '# Who is asked to review each part. The last matching rule wins.\n*                   @SEU-USUARIO\n/.github/           @SEU-USUARIO\n'));
+  add('.github/CODEOWNERS', L('# Quem é chamado para revisar cada parte. Vale a última regra que casar.\n*                   @SEU-USUARIO\n/.github/           @SEU-USUARIO\n', '# Who is asked to review each part. The last matching rule wins.\n*                   @YOUR-USERNAME\n/.github/           @YOUR-USERNAME\n'));
   add('scripts/links.mjs', LINKS_MJS);
   add('docs/primeira-issue.md', e.issue?.texto);
   add('docs/decisao.md', e.decisao?.texto);

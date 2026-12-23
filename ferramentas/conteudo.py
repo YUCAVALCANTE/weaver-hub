@@ -103,7 +103,7 @@ def lacunas(enunciado, codigo, buracos, explica, *pistas, arq=None, ctx=None, ap
 
 def texto(enunciado, criterios, solucao, explica, *pistas, inicio="", modo="puro", linhas=None, rotulo=None, ctx=None, apoio=None):
     """criterios = [(rótulo, regex | [regex] | ('nao', regex) | ('linha', n), porquê)]. modo: puro, md ou conflito.
-    solucao fica só no arquivo de testes."""
+    solucao vai para os testes e, nas missões, aparece como modelo depois da última dica."""
     cs = []
     for rot, rx, porque in criterios:
         c = {"rot": rot, "porque": porque}
@@ -111,12 +111,14 @@ def texto(enunciado, criterios, solucao, explica, *pistas, inicio="", modo="puro
             c["linhas"] = rx[1]
         elif isinstance(rx, tuple) and rx[0] == "titulo":   # vale só para a primeira linha
             c["rx"], c["linha1"] = [rx[1]], True
+        elif isinstance(rx, tuple) and rx[0] == "maiusculas":   # proibido, e aqui maiúscula e minúscula são diferentes
+            c["rx"], c["nao"], c["caixa"] = [rx[1]], True, True
         elif isinstance(rx, tuple) and rx[0] == "nao":
             c["rx"], c["nao"] = [rx[1]], True
         else:
             c["rx"] = rx if isinstance(rx, list) else [rx]
         cs.append(c)
-    return _base("texto", enunciado, explica, pistas, ctx, apoio=apoio, criterios=cs, inicio=inicio, modo=modo, linhas=linhas, rotulo=rotulo, _solucao=solucao)
+    return _base("texto", enunciado, explica, pistas, ctx, apoio=apoio, criterios=cs, inicio=inicio, modo=modo, linhas=linhas, rotulo=rotulo, modelo=solucao, _solucao=solucao)
 
 def revisar(enunciado, arquivos, problemas, explica, *pistas, ctx=None, apoio=None):
     """arquivos = [(nome, antes, depois)]; problemas = [(arquivo, trecho da linha, porquê, pista)]"""

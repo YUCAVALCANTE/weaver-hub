@@ -40,6 +40,7 @@
    "Hipótese",
    "Triagem",
    "Formulário de issue",
+   "YAML",
    "Critério de aceite",
    "Sub-issue"
   ],
@@ -132,7 +133,7 @@
     <section class="folha capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 3.2</p>
       <h2 id="c1">Aqui funciona</h2>
-      <p class="caso">Me disseram que o link do mapa não abre. Eu cliquei e abriu! Respondi “aqui funciona” e fechei a issue. Aí mais quatro pessoas reclamaram da mesma coisa.</p>
+      <p class="caso">Me disseram que o link do mapa não abre. Eu cliquei e abriu! Respondi “aqui funciona” e fechei a issue. Aí mais três pessoas reclamaram da mesma coisa.</p>
       <h3>A ideia</h3>
       <p><strong>Reproduzir</strong> é fazer o problema acontecer de novo, de propósito. Enquanto você não consegue, está chutando. Quando “aqui funciona”, a pergunta útil é: <strong>o que é diferente</strong> entre lá e cá? Quem consegue reproduzir com poucos passos já resolveu metade.</p>
       <h3>Palavras novas</h3>
@@ -143,8 +144,8 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Compare os relatos. O que há em comum entre os casos que falham?</strong> Duas colunas despistam: horário e aparelho variam dos dois lados. Só o caminho separa <strong>todos</strong> os que falham de <strong>todos</strong> os que funcionam.</li>
-        <li><strong>Ache a causa nos arquivos e abra uma issue que o Weaver consiga resolver sem perguntar nada.</strong> No GitHub, <code>Mapa.md</code> e <code>mapa.md</code> são nomes <strong>diferentes</strong>. No Windows e no Mac, em geral, dá na mesma, e por isso muita gente só descobre depois de publicar. Este é o “aqui funciona” mais comum que existe.</li>
-        <li><strong>Na sua issue, separe o que você <strong>viu</strong> do que você <strong>acha</strong>.</strong> Hipótese é bem-vinda, desde que <strong>escrita como hipótese</strong>. Quem for resolver testa a sua ideia sem tomar palpite por fato.</li>
+        <li><strong>O Chico fechou a issue #11 cedo demais. Ache a causa nos arquivos, conte-a na própria #11 e reabra a issue.</strong> No GitHub, <code>Mapa.md</code> e <code>mapa.md</code> são nomes <strong>diferentes</strong>. No Windows e no Mac, em geral, dá na mesma, e por isso muita gente só descobre depois de publicar. Este é o “aqui funciona” mais comum que existe.</li>
+        <li><strong>No seu relato, separe o que você <strong>viu</strong> do que você <strong>acha</strong>.</strong> Hipótese é bem-vinda, desde que <strong>escrita como hipótese</strong>. Quem for resolver testa a sua ideia sem tomar palpite por fato.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Uma issue fechada pode ser <strong>reaberta</strong> (<strong>Reopen issue</strong>). E procure antes de abrir: a caixa de busca da aba Issues aceita <code>is:issue mapa</code>, que inclui as fechadas. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests">Ver na documentação do GitHub</a></p>
@@ -154,19 +155,20 @@
     <section class="folha capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 3.3</p>
       <h2 id="c2">Triagem de segunda-feira</h2>
-      <p class="caso">Segunda-feira, nove issues novas. Umas repetidas, outras sem informação, uma que é pergunta e uma que não vamos fazer. Triar é decidir rápido <strong>o próximo passo de cada uma</strong>, sem resolver nenhuma ainda.</p>
+      <p class="caso">Segunda-feira, quatro issues novas. Uma repetida, uma que não vamos fazer, uma que já se resolveu e uma que é de verdade. Triar é decidir rápido <strong>o próximo passo de cada uma</strong>, sem resolver nenhuma ainda.</p>
       <h3>A ideia</h3>
-      <p>Na triagem, cada issue sai com um destino: <strong>aceita</strong> (vai para a fila), <strong>falta informação</strong> (pergunta feita), <strong>duplicada</strong> (fecha apontando para a primeira) ou <strong>não planejada</strong> (fecha explicando o motivo). Fechar não é grosseria; grosseria é deixar alguém sem resposta. Um <strong>formulário de issue</strong> evita metade desse trabalho, porque pergunta o necessário já na entrada.</p>
+      <p>Na triagem, cada issue sai com um destino: <strong>aceita</strong> (vai para a fila), <strong>falta informação</strong> (pergunta feita), <strong>duplicada</strong> (fecha apontando para a primeira) ou <strong>não planejada</strong> (fecha explicando o motivo). Pergunta de uso não é issue: responda ou leve para as <strong>Discussions</strong>, a área de conversa do repositório. Fechar não é grosseria; grosseria é deixar alguém sem resposta. Um <strong>formulário de issue</strong> evita metade desse trabalho, porque pergunta o necessário já na entrada.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Triagem</dt><dd>Passar por cada item novo decidindo o próximo passo.</dd></div>
-          <div><dt>Formulário de issue</dt><dd>Arquivo YAML em <code>.github/ISSUE_TEMPLATE/</code> que vira campos para preencher.</dd></div>
+          <div><dt>Formulário de issue</dt><dd>Arquivo em <code>.github/ISSUE_TEMPLATE/</code> que vira campos para preencher.</dd></div>
+          <div><dt>YAML</dt><dd>Formato de texto feito de <code>nome: valor</code>, em que os espaços no começo da linha importam.</dd></div>
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>Faça a triagem das quatro issues abertas. Uma delas é de verdade e deve continuar aberta.</strong> O <strong>motivo</strong> do fechamento importa: “não planejada” e “concluída” contam histórias diferentes para quem busca depois. E a decisão sobre escopo saiu do README, não do humor de quem fez a triagem.</li>
         <li><strong>Vai fechar a #23 (feiras do país todo). Qual comentário deixar?</strong> Um não claro e gentil respeita mais do que um talvez eterno.</li>
-        <li><strong>Complete o formulário para que os próximos relatos já cheguem com o que você precisa.</strong> Dois campos obrigatórios resolvem as perguntas que você fazia toda segunda. Peça pouco: cada campo a mais espanta alguém. (Em repositório privado, o <code>required</code> do formulário não bloqueia o envio.)</li>
+        <li><strong>Complete o formulário para que os próximos relatos já cheguem com o que você precisa.</strong> Dois campos obrigatórios resolvem as perguntas que você fazia toda segunda. Peça pouco: cada campo a mais espanta alguém. A etiqueta <code>bug</code> precisa já existir no repositório; se não existir, a issue abre sem ela. (Em repositório privado, o <code>required</code> não bloqueia o envio.)</li>
       </ol>
       <h3>No GitHub de verdade</h3>
       <p>Em <strong>Close issue</strong>, a seta ao lado do botão abre os motivos: concluída, não planejada ou duplicada. Os formulários aparecem quando alguém toca em <strong>New issue</strong>. <a href="https://docs.github.com/pt/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms">Ver na documentação do GitHub</a></p>

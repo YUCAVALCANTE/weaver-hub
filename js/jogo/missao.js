@@ -103,6 +103,7 @@ export function telaMissao(C, raiz, id) {
         demo = true;
         limpar(balao).append(h('p', { class: 'balao-tit' }, t('exemplo')), rico(ex.explica));
         bDica.disabled = true;
+        if (ex.modelo) x.el.after(h('div', { class: 'nota-papel modelo' }, h('p', { class: 'nota-tit' }, L('Um jeito de responder (não precisa ser igual)', 'One way to answer (yours needn\'t match)')), h('pre', { tabindex: '0', role: 'region', 'aria-label': L('Resposta de exemplo', 'Sample answer') }, tx(ex.modelo))));
       }
       anunciar(balao.textContent);
     });
@@ -178,6 +179,7 @@ export function telaMissao(C, raiz, id) {
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const idx = C.ordem.indexOf(id);
     const prox = C.ordem[idx + 1];
+    const galhoPronto = C.mundos.filter(m => m.ato === mundo.ato).every(m => m.missoes.every(x => E.estado().missoes[x]?.concluida));
     const projetoAberto = !prox && C.projeto;
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('p', { class: 'kicker' }, tx(mi.titulo)),
@@ -186,6 +188,7 @@ export function telaMissao(C, raiz, id) {
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')),
       h('p', { class: 'fim-nivel' }, t('fimNivel', { n: t(`nivel${d}`) })),
       h('p', { class: 'small' }, t(`nivelExp${d}`)),
+      mi.desafio && galhoPronto ? h('p', { class: 'fim-pratica' }, L('Este galho está completo. ', 'This branch is complete. '), h('a', { href: `#/pratica/${mundo.ato}` }, L('Faça o mesmo na sua conta do GitHub', 'Now do it on your own GitHub account')), '.') : null,
       avisoNovas(novas)));
     dizer(mi.desafio ? L('Este ninho está pronto. Quem quiser, já pode morar nele.', 'This nest is done. Anyone who likes can move in.') : L('Uma faixa a mais, e ela segura as outras.', 'One more band, and it holds the others.'));
     vivo.reagir('feliz');

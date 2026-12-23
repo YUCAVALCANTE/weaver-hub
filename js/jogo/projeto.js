@@ -17,10 +17,12 @@ import { baixarPacote } from './pacote.js';
 const pontos = (en, r) => r ? Math.round(en.pontos * r.f * 10) / 10 : 0;
 export function avaliar(P, entregas) {
   const criterios = P.criterios.map(c => ({ ...c, feitos: Math.round(P.entregas.filter(e => e.criterio === c.id).reduce((s, e) => s + pontos(e, entregas[e.id]), 0) * 10) / 10 }));
+  criterios.forEach(c => { c.baixo = c.feitos < (P.minimo_criterio || 0); });
+  const baixo = criterios.filter(c => c.baixo);
   const nota = Math.floor(criterios.reduce((s, c) => s + c.feitos, 0));
   const critico = P.entregas.some(e => entregas[e.id]?.critico);
   const entregues = P.entregas.filter(e => entregas[e.id]).length;
-  return { criterios, nota, critico, entregues, completo: entregues === P.entregas.length, aprovado: entregues === P.entregas.length && nota >= P.minimo && !critico };
+  return { criterios, nota, critico, baixo, entregues, completo: entregues === P.entregas.length, aprovado: entregues === P.entregas.length && nota >= P.minimo && !baixo.length && !critico };
 }
 const num = n => String(n).replace('.', L(',', '.'));
 
@@ -100,6 +102,7 @@ export function telaProjeto(C, raiz) {
       h('h1', { tabindex: '-1' }, a.aprovado ? L('O ninho está aberto', 'The nest is open') : L('Quase: ainda não dá para abrir', 'Almost: it can\'t open yet')),
       h('p', { class: 'fim-xp' }, L(`${a.nota} de 100 pontos (mínimo ${P.minimo})`, `${a.nota} out of 100 points (minimum ${P.minimo})`)),
       a.critico ? h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Falha crítica de segurança', 'Critical security failure')), h('p', {}, L('Uma chave que ainda funciona ou um dado pessoal no ar reprova qualquer projeto, com qualquer nota. Refaça a última entrega.', 'A key that still works or personal data online fails any project, whatever the score. Redo the last deliverable.'))) : null,
+      a.baixo.length ? h('div', { class: 'retorno aviso' }, h('p', { class: 'retorno-tit' }, L(`Cada critério pede ao menos ${P.minimo_criterio} pontos`, `Every criterion needs at least ${P.minimo_criterio} points`)), h('p', {}, L('Abaixo disso: ', 'Below that: '), a.baixo.map(c => `${tx(c.nome)} (${num(c.feitos)})`).join('; '), '.')) : null,
       avisoNovas(novasDesde(C, E.estado(), antes)),
       a.criterios.map(c => h('section', { class: 'criterio' }, h('h2', {}, tx(c.nome), ' ', h('small', {}, L(`${num(c.feitos)} de ${c.pontos}`, `${c.feitos} of ${c.pontos}`))),
         P.entregas.filter(e => e.criterio === c.id).map(e => { const r = guardadas[e.id], its = itensDe(e, r); return h('div', { class: 'par-ent' }, h('h3', {}, `${tx(e.nome)} · ${num(pontos(e, r))}/${e.pontos}`),

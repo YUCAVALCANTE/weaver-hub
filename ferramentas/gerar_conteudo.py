@@ -5,6 +5,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from conteudo import ATOS, MUNDOS
+from pratica import PRATICA
 RAIZ = AQUI.parent
 SITE = json.loads((RAIZ / "conteudo" / "site.json").read_text(encoding="utf-8"))
 
@@ -33,6 +34,7 @@ for m in missoes:
         separar(f"{m['id']}.{k + 1}", ex)
     separar(f"{m['id']}.T", m["transf"])
 for e in (PROJETO or {}).get("entregas", []):
+    e["exercicio"].pop("modelo", None)   # no projeto final não há resposta pronta
     separar(f"projeto.{e['id']}", e["exercicio"])
 
 mundos = []
@@ -43,7 +45,8 @@ for n, ato, nome, icone, tema in MUNDOS:
     assert s["nome"] == nome, (s["nome"], nome)
     mundos.append({"numero": n, "nome": nome, "nome_pt": s.get("nome_pt"), "icone": icone, "tema": tema, "ato": ato, "missao": s["missao"], "sabe": s["sabe"], "missoes": ms})
 dados = {"versao": 1, "atos": ATOS, "mundos": mundos, "ordem": [x for mu in mundos for x in mu["missoes"]],
-         "missoes": {m["id"]: m for m in missoes}}
+         "missoes": {m["id"]: m for m in missoes}, "pratica": PRATICA}
+assert len(PRATICA) == len(ATOS)
 if PROJETO:
     dados["projeto"] = PROJETO
 

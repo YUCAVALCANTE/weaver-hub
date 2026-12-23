@@ -39,6 +39,7 @@
    "Diff",
    "Contexto",
    "Pull request",
+   "Merge",
    "Rascunho",
    "Atualizar a branch",
    "Base"
@@ -143,7 +144,7 @@
       <h3>O que você pratica</h3>
       <ol class="pratica">
         <li><strong>O Chico disse que só trocou o horário. O que o diff conta?</strong> Uma linha − seguida de uma + parecida é uma <strong>alteração</strong>. Uma − sozinha é uma <strong>remoção</strong>.</li>
-        <li><strong>Numa página de 40 linhas, alguém trocou o título, juntou dois parágrafos de uma linha num só e acrescentou um link numa linha nova. Quantas linhas aparecem com <code>+</code>?</strong> Título novo (1), parágrafo juntado (1) e link (1): <strong>3</strong>. Com −, seriam também 3: o título antigo e os dois parágrafos. O tamanho da página não importa.</li>
+        <li><strong>Numa página de 40 linhas, alguém trocou o título, juntou dois itens de lista num só e acrescentou um link logo abaixo deles, sem linha em branco. Quantas linhas aparecem com <code>+</code>?</strong> Título novo (1), item juntado (1) e link (1): <strong>3</strong>. Com −, seriam também 3: o título antigo e os dois itens. O tamanho da página não importa.</li>
         <li><strong>A descrição diz: “Acrescenta o telefone da feira”. Marque as linhas que não têm a ver com isso.</strong> Pode ser engano ou pode ser de propósito; o diff não diz. Por isso a resposta é uma <strong>pergunta</strong>: “o horário e a entrada mudaram mesmo?”.</li>
       </ol>
       <h3>No GitHub de verdade</h3>
@@ -160,6 +161,7 @@
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Pull request</dt><dd>Proposta para levar os commits de uma branch para outra, com conversa e revisão.</dd></div>
+          <div><dt>Merge</dt><dd>Juntar os commits de uma branch em outra; aqui também dizemos integrar.</dd></div>
           <div><dt>Rascunho</dt><dd>PR aberto cedo, para mostrar o caminho; ainda não pode ser integrado.</dd></div>
         </dl>
       <h3>O que você pratica</h3>
@@ -178,7 +180,7 @@
       <h2 id="c3">Duas ideias e uma main que andou</h2>
       <p class="caso">Comecei bem: abri a mesa e corrigi a rota da issue #61. Aí vi o cartaz e já mudei a cor. Agora está tudo misturado na mesa, e a festa é amanhã. Me ajuda a mandar <strong>só a rota</strong> hoje, sem perder o cartaz?</p>
       <h3>A ideia</h3>
-      <p>Duas ideias pedem duas branches. As edições da mesa vão com você quando você cria ou troca de branch, desde que os arquivos editados sejam iguais nos dois lados; por isso dá para guardar uma ideia aqui e a outra ali. E enquanto o seu PR espera, a <strong><code>main</code> anda</strong>. Atualizar a branch traz os commits novos dela para a sua, e os checks passam a testar a <strong>combinação</strong>, que é o que vai para o ar.</p>
+      <p>Duas ideias pedem duas branches. (No site do GitHub não há mesa: cada <strong>Commit changes</strong> já guarda, e você escolhe a branch ali mesmo. A mesa existe quando se trabalha no computador.) As edições da mesa vão com você quando você cria ou troca de branch, desde que os arquivos editados sejam iguais nos dois lados; por isso dá para guardar uma ideia aqui e a outra ali. E enquanto o seu PR espera, a <strong><code>main</code> anda</strong>. Atualizar a branch traz os commits novos dela para a sua, e os checks passam a testar a <strong>combinação</strong>, que é o que vai para o ar.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>Atualizar a branch</dt><dd>Trazer para ela os commits novos da main.</dd></div>

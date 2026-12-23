@@ -5,7 +5,7 @@ const VERSAO = 1;
 const novo = () => ({
   v: VERSAO,
   ajustes: { textoMaior: false, contraste: false, animacoes: null, sons: true, metricas: true },
-  missoes: {}, licoes: {}, projeto: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, diagnostico: false, xp: 0,
+  missoes: {}, licoes: {}, projeto: {}, pratica: {}, dias: [], meta: { porSemana: 0 }, revisao: {}, revisoes: [], antesVisto: false, diagnostico: false, xp: 0,
 });
 
 let E = novo(), disponivel = true, aoSalvar = () => {};

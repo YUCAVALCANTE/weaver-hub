@@ -11,5 +11,5 @@ export function resolver(r, a0) {
   if (a.tipo === 'comentar' && a.alvo) { const m = R.diffPR(r, r.prs.find(p => p.n === a.pr)).find(k => k.arq === a.arq); const i = m?.linhas.findIndex(k => k.s !== ' ' && k.t.includes(a.alvo)); if (!(i >= 0)) throw new Error(`linha não achada: ${a.alvo}`); a.linha = i; a.alvo = m.linhas[i].t; }
   return a;
 }
-export const vale = (c, v, l) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(q => new RegExp(typeof q === 'object' ? q[l] : q, 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
+export const vale = (c, v, l) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(q => new RegExp(typeof q === 'object' ? q[l] : q, c.caixa ? 'm' : 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
 

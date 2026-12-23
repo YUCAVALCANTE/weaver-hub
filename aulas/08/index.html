@@ -40,6 +40,8 @@
    "404",
    "EXIF",
    "Verificar o domínio",
+   "DNS",
+   "HTTPS",
    "Publicação"
   ],
   "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
@@ -133,7 +135,7 @@
       <h2 id="c1">404: o ninho sumiu</h2>
       <p class="caso">Publicamos! E o endereço mostra “404, página não encontrada”. O Chico já queria apagar tudo e recomeçar. Calma: um 404 quase sempre é uma destas quatro coisas.</p>
       <h3>A ideia</h3>
-      <p>Em <strong>Settings › Pages</strong> você escolhe a <strong>fonte</strong>: uma branch com a raiz ou a pasta <code>/docs</code>, ou um workflow do Actions. Depois disso, um 404 costuma vir de: (1) falta de <code>index.html</code> na pasta escolhida; (2) branch ou pasta errada na fonte; (3) maiúsculas diferentes no nome; (4) publicação ainda em andamento, que pode levar até 10 minutos. E dentro do site, o vilão é o link que começa com <code>/</code>: ele vai para a raiz do domínio e pula o nome do repositório.</p>
+      <p>Em <strong>Settings › Pages</strong> você escolhe a <strong>fonte</strong>: uma branch com a raiz ou a pasta <code>/docs</code>, ou um workflow do Actions. Depois disso, um 404 costuma vir de: (1) falta da página de entrada (<code>index.html</code>, <code>index.md</code> ou <code>README.md</code>) na pasta escolhida; (2) branch ou pasta errada na fonte; (3) maiúsculas diferentes no nome; (4) publicação ainda em andamento, que pode levar até 10 minutos. Se o site abre e mostra o seu README, falta o <code>index.html</code>. E dentro do site, o vilão é o link que começa com <code>/</code>: numa página do repositório ele parte da raiz do projeto, mas no Pages vai para a raiz do domínio e pula o nome do repositório.</p>
       <h3>Palavras novas</h3>
         <dl class="aula-termos">
           <div><dt>index.html</dt><dd>O arquivo que abre quando alguém visita a pasta.</dd></div>
@@ -160,6 +162,8 @@
         <dl class="aula-termos">
           <div><dt>EXIF</dt><dd>Dados que a câmera grava na foto: data, aparelho e, às vezes, a localização.</dd></div>
           <div><dt>Verificar o domínio</dt><dd>Provar ao GitHub que o domínio é seu, para outra conta não usá-lo.</dd></div>
+          <div><dt>DNS</dt><dd>A lista de endereços da internet: diz a que servidor cada domínio leva. Um registro <strong>TXT</strong> é uma linha de texto nessa lista, usada como prova.</dd></div>
+          <div><dt>HTTPS</dt><dd>Conexão cifrada entre o visitante e o site.</dd></div>
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
@@ -184,7 +188,7 @@
         </dl>
       <h3>O que você pratica</h3>
       <ol class="pratica">
-        <li><strong>Deixe o site no ar com todos os links abrindo e sem nenhum dado privado.</strong> No ar, e limpo. Uma ressalva honesta: os telefones saíram do <strong>site</strong>, mas continuam no <strong>histórico</strong> do repositório. Aqui é tudo de mentira; num caso real, seria preciso avisar a Bia e o Caio e limpar o histórico. A melhor hora de cuidar disso é antes do primeiro commit.</li>
+        <li><strong>Deixe o site no ar com todos os links abrindo e sem nenhum dado privado.</strong> No ar, e limpo. Uma ressalva honesta: os telefones saíram do <strong>site</strong>, mas continuam no <strong>histórico</strong> do repositório. Aqui é tudo de mentira; num caso real, seria preciso avisar a Bia e o Caio e limpar o histórico: reescrever os commits e avisar quem tem cópia (o passo a passo é do Raven.sh). A melhor hora de cuidar disso é antes do primeiro commit.</li>
         <li><strong>Você corrigiu <code>feira.html</code> e fez o commit na <code>main</code>. O site do Pages, que publica da <code>main</code>, ainda mostra o horário velho. Qual é a explicação mais provável?</strong> No Pages, a publicação é automática a cada commit na branch da fonte, e pode levar até 10 minutos. A aba Actions mostra em que pé está.</li>
         <li><strong>Monte a lista de conferência da colônia para toda publicação.</strong> O olhar de privacidade vem <strong>antes</strong>, porque publicar não tem volta garantida: buscadores e visitantes podem ter copiado.</li>
       </ol>

@@ -1,5 +1,5 @@
 // Weaver.hub: abertura do jogo, rotas e telas da acácia (início, ninho, caderno, selos).
-// Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/conquistas  #/certificado
+// Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/pratica[/N]  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
@@ -113,6 +113,7 @@ function telaInicio() {
   const atalho = (href, em, rot, sub) => h('li', {}, h('a', { class: 'atalho', href }, emblema(em), h('span', {}, h('b', {}, rot), h('small', {}, sub))));
   const atalhos = h('nav', { class: 'atalhos', 'aria-label': t('atalhos') }, h('ul', {},
     atalho('#/diario', 'diario', t('diario'), t('diarioTx', { n: totalFeitas(C) })),
+    atalho('#/pratica', 'galho', L('No GitHub de verdade', 'On the real GitHub'), L(`${praticaFeita()} de ${praticaTotal()} passos`, `${praticaFeita()} of ${praticaTotal()} steps`)),
     atalho('#/conquistas', 'medalha', t('conquistas'), t('conquistasTx', { a: conq.filter(c => c.ganha).length, b: conq.length })),
     atalho('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
     atalho('#/certificado', 'certificado', t('certificado'), t('certificadoTx', { a: totalFeitas(C) + (projetoFeito ? 1 : 0), b: C.ordem.length + 1 }))));
@@ -197,6 +198,32 @@ function telaDiario() {
   raiz.querySelector('h1').focus();
 }
 
+// ---------- prática: passos para fazer na própria conta do GitHub, marcados à mão e guardados só no aparelho ----------
+const praticaTotal = () => C.pratica.reduce((s, a) => s + a.passos.length, 0);
+const praticaFeita = () => C.pratica.reduce((s, a, i) => s + a.passos.filter((_, k) => E.estado().pratica?.[`${i + 1}.${k + 1}`]).length, 0);
+function telaPratica(ato) {
+  const conta = h('p', { class: 'pr-conta', role: 'status' });
+  const dizerConta = () => { conta.textContent = L(`${praticaFeita()} de ${praticaTotal()} passos feitos`, `${praticaFeita()} of ${praticaTotal()} steps done`); };
+  dizerConta();
+  limpar(raiz).append(h('div', { class: 'pagina-solta' },
+    h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
+    h('article', { class: 'folha pratica' }, h('h1', { tabindex: '-1' }, L('No GitHub de verdade', 'On the real GitHub')),
+      h('p', { class: 'sub' }, L('Aqui dentro nada quebra. Lá fora também dá para começar pequeno: um passo por galho, na sua conta. É opcional, não conta para o certificado e as marcas ficam só neste aparelho.', 'Nothing breaks in here. Out there you can start small too: a few steps per branch, on your own account. It\'s optional, doesn\'t count towards the certificate, and the ticks stay on this device.')),
+      conta,
+      C.pratica.map((a, i) => h('section', { id: `pratica-${i + 1}` },
+        h('h2', { tabindex: '-1' }, h('small', {}, `${t('ato', { n: i + 1 })} · ${tx(C.atos[i])}`), tx(a.titulo)),
+        h('ul', { class: 'pr-passos' }, a.passos.map(([txt, url], k) => {
+          const chave = `${i + 1}.${k + 1}`, idc = `pr-${i + 1}-${k + 1}`;
+          const cx = h('input', { type: 'checkbox', id: idc, onchange: () => { const p = E.estado().pratica = E.estado().pratica || {}; if (cx.checked) p[chave] = true; else delete p[chave]; E.salvar(); dizerConta(); } });
+          cx.checked = !!E.estado().pratica?.[chave];
+          return h('li', {}, cx, h('div', {}, h('label', { for: idc }, rico(txt, 'span')),
+            url ? h('a', { href: getLang() === 'en' ? url.replace('/pt/', '/en/') : url, target: '_blank', rel: 'noopener' }, L('Como fazer, na documentação', 'How to, in the docs'), h('span', { class: 'visualmente-oculto' }, L(` do passo ${k + 1} (abre em outra aba)`, ` for step ${k + 1} (opens in a new tab)`))) : null));
+        })))))), rodape());
+  const alvo = ato && raiz.querySelector(`#pratica-${ato} h2`);
+  (alvo || raiz.querySelector('h1')).focus();
+  alvo?.scrollIntoView({ block: 'start' });
+}
+
 function telaConquistas() {
   const lista = calcularConquistas(C, E.estado());
   limpar(raiz).append(h('div', { class: 'pagina-solta' },
@@ -223,6 +250,7 @@ function rota() {
   else if (tela === 'diagnostico') telaDiagnostico(C, raiz, arg ? +arg : null);
   else if (tela === 'projeto') telaProjeto(C, raiz);
   else if (tela === 'diario') telaDiario();
+  else if (tela === 'pratica') telaPratica(arg);
   else if (tela === 'conquistas') telaConquistas();
   else if (tela === 'certificado') { limpar(raiz); telaCertificado(C, raiz); raiz.querySelector('h1')?.focus(); }
   else { telaInicio(); if (rota.vezes++) raiz.querySelector('h1')?.focus(); else scrollTo(0, 0); }

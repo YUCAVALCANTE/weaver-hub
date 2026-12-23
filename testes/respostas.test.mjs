@@ -1,0 +1,55 @@
+// Respostas escritas de outro jeito que o modelo: as boas têm de passar, as fracas têm de ser recusadas.
+// Nasceu da revisão de conteúdo; quando alguém contar que uma resposta boa foi recusada, ela entra aqui.
+// Uso: node testes/respostas.test.mjs
+import fs from 'fs';
+import { vale } from './apoio.mjs';
+const C = JSON.parse(fs.readFileSync(new URL('../conteudo/jogo.json', import.meta.url), 'utf8'));
+const ex = onde => { const [a, b] = onde.split('.'); return a === 'projeto' ? C.projeto.entregas.find(e => e.id === b).exercicio : C.missoes[a].etapas[b - 1] || C.missoes[a].transf; };
+const CX = '\n\nPara os visitantes da festa.\n\n- [ ] Cada show tem nome e hora\n- [ ] Todos os links abrem\n- [ ] Diz o local de cada um\n\nFora do escopo: mapa';
+const CXE = '\n\nFor the visitors to the party.\n\n- [ ] Each show has a name and a time\n- [ ] Every link opens\n- [ ] Says the place of each one\n\nOut of scope: the map';
+const BIA = 'Co-authored-by: Bia Prado <bia-prado@users.noreply.github.com>';
+const LINKS = '- [Guia do bairro](https://github.com/colonia/guia-do-bairro): fiz o mapa\n- [Trilhas da serra](https://github.com/serra/trilhas): corrigi uma distância';
+
+const CASOS = {
+  'm01b.3': { pt: { sim: ['Remove o horário de domingo da biblioteca\n\nFechada aos domingos até março: telhado em obras.', 'Remove o horário de domingo da biblioteca\n\nO telhado está em conserto até março.'],
+      nao: ['Ajustes diversos no texto\n\nfala de domingo porque sim', 'Domingo domingo domingo\n\nreforma', 'Remove o horário de domingo da biblioteca\n\nO horário volta depois.'] },
+    en: { sim: ['Remove the Sunday hours from the library\n\nThe roof is being repaired until March.', 'Remove the Sunday hours from the library\n\nClosed on Sundays until March: roof under renovation.'], nao: ['Various tweaks\n\nSunday, because'] } },
+  'm01d.3': { pt: { sim: ['prova/*\n*.tmp\n.env', 'prova\n*.tmp\n.env', 'prova/**\n**/*.tmp\n.env'], nao: ['prova/\n*.tmp\n.env\n*.md', 'prova/\n.env'] } },
+  'm02a.2': { pt: { nao: ['# FEIRA DO BAIRRO\n\n1. Faça a inscrição\n2. Escolha a barraca\n\n- toalha\n- troco\n\n[mapa da praça](mapa.md)'] } },
+  'm02b.2': { pt: { sim: ['# Guia do bairro\n\nTelefones, feiras e caminhos para quem mora aqui.\n\n## Primeiros passos\n\nVeja o [mapa do bairro](docs/mapa.md).\n\n![Praça com barracas de feira](img/praca.jpg)\n\n## Colabore\n\nAbra uma issue contando o que falta.'],
+      nao: ['# Guia do bairro\n\nUm guia qualquer com coisas escritas aqui.\n\n## Como usar\n\n[mapa](docs/mapa.md)\n\n![xxxxxxxxxxxxxx](img/praca.jpg)\n\n## Como ajudar\n\n'] } },
+  'm03a.2': { pt: { sim: ['Mapa manda atravessar a ponte interditada\n\nEm mapa.md, o caminho até a escola manda pela ponte.\nEsperado: rota aberta. Umas 40 famílias usam.', 'Rota da escola passa pela ponte interditada\n\nOnde: mapa.md\nEsperado: rota aberta\nHoje: atravessa a ponte\nImpacto: 40 famílias por dia'], nao: ['Mapa errado!!!\n\nArrumem isso.'] },
+    en: { sim: ['Map sends people over the closed bridge\n\nIn mapa.md the way to the school goes over the bridge.\nExpected: an open route. About 40 families use it.'], nao: ['Broken map\n\nPlease fix.'] } },
+  'm03d.3': { pt: { sim: ['Escrever programação do evento' + CX, 'Publicar a programação da festa' + CX], nao: ['Título ruim' + CX.replace('Para os', 'Para a programação da festa e os')] }, en: { sim: ['Publish the party schedule' + CXE], nao: ['Bad title' + CXE.replace('For the', 'For the schedule and the')] } },
+  'm04d.3': { pt: { sim: ['Em 3 dias entregamos a programação e o mapa. O transporte fica para depois: temos menos gente esta semana.', 'Em 3 dias entregamos a programação e o mapa. Com a equipe reduzida, o transporte fica para depois da festa.', 'Em 72 horas entregamos programação e mapa. Transporte adiado porque temos menos gente.'], nao: ['Em 3 dias estarão prontos a programação e o mapa. O transporte fica para depois.', 'Em 3 dias sai a programação e o mapa. O transporte fica para depois porque a Bia está doente.'] },
+    en: { sim: ['In 3 days we will deliver the schedule and the map. Transport comes later: we have fewer people this week.'], nao: ['In 3 days the schedule and the map will be ready. Transport comes later because Bia is ill.'] } },
+  'm05c.3': { pt: { sim: ['Muda o horário da feira para 7h. A placa da praça mostra esse horário. Para conferir, compare com a foto da placa.\n\nCloses #58', 'Muda o horário da feira para 7h, de acordo com a placa da praça. Para conferir, compare com a placa.\n\nCloses #58'], nao: ['Muda o horário da feira. Compare depois.\n\nCloses #58'] },
+    en: { sim: ['Changes the market opening time to 7 am. The sign in the square shows it. Check it against the photo.\n\nCloses #58'], nao: ['Changes the market hours. Compare it later.\n\nCloses #58'] } },
+  'm06b.4': { pt: { sim: ['O número da ambulância é 192, não 129.\n\n```suggestion\n- Emergência: 192\n```'], nao: ['```suggestion\n- Emergência: 129\n```'] } },
+  'm06d.3': { pt: { sim: ['Obrigado aos dois! Ficou o horário do Chico e o aviso da rua do lago da Bia, como a associação disse na #80.', 'Obrigado aos dois! O horário era 7h e a rua do lago vale no último sábado (#80). Ninguém estava errado.'], nao: ['Obrigado. O horário de 7h fica e a rua do lago também (#80). A Bia estava errada.', 'Ficou 7h. O Chico perdeu essa (#80).'] } },
+  'm07a.3': { pt: { sim: ['[Mapa das águas](https://mapas.example/aguas), de Nara Lins, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cortado para mostrar só o bairro.'], nao: ['Mapa das águas, da internet.'] } },
+  'm07c.1': { pt: { nao: [`Inclui trilha no site\n\n${BIA}`.replace('trilha', 'coisas'), `Traduz o texto\n\nfala da trilha da mata aqui\n\n${BIA}`] } },
+  'm10a.2': { pt: { sim: ['## O que quebra\n\n`mapa.md` agora é `docs/mapa.md`. Aponte seus links para o novo endereço.\n\n## Novidade\n\nPágina de transporte.', '## O que quebra\n\n`mapa.md` agora é `docs/mapa.md`. Corrija os links do seu site.\n\n## Novidade\n\nPágina de transporte.'], nao: ['## Versão 2\n\nVárias melhorias e a página de transporte.'] },
+    en: { sim: ['## Breaking\n\n`mapa.md` is now `docs/mapa.md`. Fix any links to it.\n\n## New\n\nTransport page.'], nao: ['## Version 2\n\nMany improvements and the transport page.'] } },
+  'm10b.2': { pt: { sim: ['# Oi, eu sou o Chico\n\nEstou em busca do meu primeiro trabalho com web.\n\n' + LINKS], nao: ['# Oi, eu sou o Chico, especialista em web\n\nProcuro trabalho.\n\n' + LINKS] },
+    en: { sim: ["# Hi, I'm Chico\n\nI started this year and I'm after my first web job.\n\n- [Guide](https://github.com/a/b): I drew the map\n- [Trails](https://github.com/c/d): I fixed a distance"], nao: ["# Chico, web expert\n\nLooking for a job.\n\n- [Guide](https://github.com/a/b): I drew the map\n- [Trails](https://github.com/c/d): I fixed it"] } },
+  'm10c.3': { pt: { sim: ['## Contexto\nOs links da feira quebravam no celular porque o site só publica docs.\n## Decisão\nA página passa a ser docs/feira.md.\n## Alternativa\nCopiar o arquivo: teríamos duas versões.\n## Consequência\nPágina nova nasce em docs.', 'Os links quebravam no celular. Movemos para docs/feira.md porque o site só publica docs. Copiar o arquivo criaria duas versões, por isso não copiamos. Página nova, só em docs.'], nao: ['A página da feira mudou para docs/feira.md.'] },
+    en: { sim: ['Links broke on phones. We moved the page to docs/feira.md because the site only publishes docs. Copying the file would create two versions. From now on, new pages start in docs.'], nao: ['The market page moved to docs/feira.md.'] } },
+  'projeto.readme': { pt: { sim: ['# Ninho aberto\n\nFeira de trocas aberta para toda a vila.\n\n## Quando\n\nPrimeiro domingo, 9h, galpão.\n\n## Ajudar\n\n[Como contribuir](CONTRIBUTING.md)\n\nLicença [CC BY 4.0](LICENSE)'], nao: ['# Ninho aberto\n\nLugar de troca.\n\n## a\ndomingo galpão\n## b\n[x](CONTRIBUTING.md) [CC BY 4.0](LICENSE)'] },
+    en: { sim: ['# Ninho aberto\n\nA swap market for the whole village.\n\n## When\n\nFirst Sunday, 9 am, in the shed.\n\n## Helping\n\n[How to contribute](CONTRIBUTING.md)\n\nLicence: [CC BY 4.0](LICENSE)'], nao: ['# Ninho aberto\n\nSwap place.\n\n## a\nsunday shed\n## b\n[x](CONTRIBUTING.md) [CC BY 4.0](LICENSE)'] } },
+  'projeto.issue': { pt: { sim: ['O site não informa quando a feira acontece. Duas famílias perderam a viagem no sábado.\n\n- [ ] A página inicial informa o primeiro domingo, 9h, galpão\n- [ ] A página avisa da rampa', 'No site, faltam o dia e a hora. Dois moradores foram à toa no sábado.\n\n- [ ] Diz domingo às 9h no galpão\n- [ ] Avisa que tem rampa'], nao: ['Que vergonha, o site não diz nada!\n\n- [ ] arrumar o site todo\n- [ ] pedir desculpa a todos'] },
+    en: { sim: ['The site is missing the market day. Two families came on Saturday for nothing.\n\n- [ ] Home page says first Sunday, 9 am, shed\n- [ ] It mentions the ramp'], nao: ['What a shame of a site.\n\n- [ ] fix the whole site'] } },
+  'projeto.decisao': { pt: { sim: ['Edu, compreendo sua frustração, e a feira existe graças a você. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Na próxima feira medimos a fila e revemos.'], nao: ['Entendo. Duas peças. Foi votado. Na próxima vez reclama antes.', 'Entendo, mas duas peças. Teve votação. Próximo assunto.'] },
+    en: { sim: ['Edu, thank you for starting this market. We are keeping two items per token: 31 votes to 9. We will measure the queue at the next market and review it.'], nao: ['I understand. Two items. There was a vote. Next topic.'] } },
+};
+
+let n = 0; const erros = [];
+for (const [onde, linguas] of Object.entries(CASOS)) for (const [l, { sim = [], nao = [] }] of Object.entries(linguas)) {
+  const cs = ex(onde).criterios; if (!cs) throw new Error(`${onde} não é um texto`);
+  const falha = v => cs.filter(c => !vale(c, v, l)).map(c => c.rot[l] || c.rot);
+  for (const v of sim) { n++; const f = falha(v); if (f.length) erros.push(`${onde} ${l}: boa resposta recusada em "${f.join('" e "')}": ${JSON.stringify(v.slice(0, 90))}`); }
+  for (const v of nao) { n++; if (!falha(v).length) erros.push(`${onde} ${l}: resposta fraca aceita: ${JSON.stringify(v.slice(0, 90))}`); }
+}
+erros.forEach(e => console.error('✕', e));
+console.log(`respostas: ${n} respostas conferidas, ${erros.length} erros`);
+if (erros.length) process.exitCode = 1;

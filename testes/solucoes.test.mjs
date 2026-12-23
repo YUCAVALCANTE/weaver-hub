@@ -8,7 +8,7 @@ import { noIdioma, resolver, vale } from './apoio.mjs';
 const ler = a => JSON.parse(fs.readFileSync(new URL(a, import.meta.url), 'utf8'));
 const C = ler('../conteudo/jogo.json'), S = ler('./solucoes.json');
 const erros = []; let mesas = 0, textos = 0;
-const PEDE = { editar: 'editar', commit: 'commit', ramo: 'ramo', trocar: 'ramo', reverter: 'reverter', issue: 'issue', fecharIssue: 'fecharIssue', abrirPR: 'abrirPR', editarPR: 'editarPR', comentar: 'comentar', revisar: 'revisar', integrar: 'integrar', atualizarRamo: 'atualizar', resolverConflito: 'atualizar', regras: 'regras', revogar: 'revogar', guardarNoCofre: 'cofre', publicar: 'publicar', release: 'release' };
+const PEDE = { editar: 'editar', commit: 'commit', ramo: 'ramo', trocar: 'ramo', reverter: 'reverter', issue: 'issue', fecharIssue: 'fecharIssue', abrirPR: 'abrirPR', reabrirIssue: 'reabrirIssue', comentarIssue: 'comentarIssue', pedirRevisao: 'conversar', editarPR: 'editarPR', comentar: 'comentar', revisar: 'revisar', integrar: 'integrar', atualizarRamo: 'atualizar', resolverConflito: 'atualizar', regras: 'regras', revogar: 'revogar', guardarNoCofre: 'cofre', publicar: 'publicar', release: 'release' };
 
 const lista = [];
 for (const m of Object.values(C.missoes)) { m.etapas.forEach((e, i) => lista.push([`${m.id}.${i + 1}`, e])); lista.push([`${m.id}.T`, m.transf]); m.revisao.forEach((e, i) => lista.push([`${m.id}.r${i + 1}`, e])); }
@@ -25,6 +25,7 @@ function jogarMesa(onde, ex, l) {
     const a = resolver(r, a0);
     if (a.tipo === 'editar' && a.texto == null) { if (!pode.has('apagar')) erros.push(`${onde}: falta 'apagar'`); }
     else if (a.tipo === 'editar' && !(a.arq in R.naMesa(r))) { if (!pode.has('novoArquivo')) erros.push(`${onde}: falta 'novoArquivo'`); }
+    else if (a.tipo === 'comentar' && !a.arq) { if (!pode.has('conversar')) erros.push(`${onde}: falta liberar 'conversar'`); }
     else if (PEDE[a.tipo] && !pode.has(PEDE[a.tipo])) erros.push(`${onde}: falta liberar '${PEDE[a.tipo]}'`);
     const q = R.agir(r, a);
     if (!q.ok) { erros.push(`${onde} ${l}: ${a.tipo} recusado (${q.motivo})`); return; }

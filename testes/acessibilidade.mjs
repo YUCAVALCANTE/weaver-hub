@@ -61,6 +61,7 @@ for (const [rot, disp] of telas) {
     await p.locator('.topo-acoes .botao-icone').nth(1).click(); await p.locator('dialog.ajustes').waitFor(); await auditar(p, n('ajustes')); await p.keyboard.press('Escape');
     await ir('#/mundo/7'); await auditar(p, n('ninho aberto'));
     await ir('#/diario'); await auditar(p, n('caderno'));
+    await ir('#/pratica'); await auditar(p, n('prática'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
     await ir('#/certificado'); await auditar(p, n('certificado'));
     await ir('#/revisao'); await auditar(p, n('revisão'));

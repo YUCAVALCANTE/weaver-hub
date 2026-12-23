@@ -188,7 +188,7 @@ const TIPOS = {
   texto(ex) {
     const id = novoId('tx'), conf = ex.modo === 'conflito';
     const crit = ex.criterios.map(c => ({ ...c, li: h('li', {}, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }), rico(c.rot, 'span')) }));
-    const vale = (c, v) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(r => new RegExp(tx(r), 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
+    const vale = (c, v) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(r => new RegExp(tx(r), c.caixa ? 'm' : 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
     let area, visor = null, corpo;
     const mudou = () => {
       crit.forEach(c => { const k = area.value.trim() !== '' && vale(c, area.value); c.li.className = k ? 'feito' : ''; c.li.children[1].textContent = k ? L('Feito: ', 'Done: ') : L('Falta: ', 'To do: '); });

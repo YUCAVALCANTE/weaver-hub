@@ -43,6 +43,7 @@ const tipos = new Set();
 for (const id of C.ordem) {
   await jogarMissao(p, BASE, id, { aoExercicio: ex => tipos.add(ex.tipo) });
   ok(await p.locator('.fim h1').textContent() === 'Missão concluída', `${id} concluída`);
+  if (C.missoes[id].desafio) ok(await p.locator('.fim-pratica').count() === (C.ordem.indexOf(id) === C.ordem.findLastIndex(x => C.mundos.find(m => m.missoes.includes(x)).ato === C.mundos.find(m => m.missoes.includes(id)).ato) ? 1 : 0), `${id}: convite para a prática só no fim do galho`);
 }
 ok(['escolha', 'multipla', 'classificar', 'ordenar', 'numero', 'lacunas', 'texto', 'revisar', 'quadro', 'mesa'].every(t => tipos.has(t)), `todos os tipos jogados (${[...tipos].join(', ')})`);
 const st = await p.evaluate(() => JSON.parse(localStorage.getItem('weaver-hub:v1')));
@@ -57,13 +58,18 @@ await p.goto(`${BASE}#/mundo/5`);
 ok(await p.locator('.cap.concluida').count() === 4, 'ninho 5 com as 4 missões concluídas');
 await p.goto(`${BASE}#/diario`);
 ok(await p.locator('.caderno li').count() === 40, 'caderno com 40 regras');
+await p.goto(`${BASE}#/pratica/3`);
+ok(await p.locator('#pratica-3 h2').evaluate(e => e === document.activeElement), 'a prática abre no galho pedido');
+await p.locator('#pr-3-1').check();
+await p.reload();
+ok(await p.locator('#pr-3-1').isChecked(), 'o passo marcado na prática fica guardado');
 
 // projeto final e certificado
 await fazerProjeto(p, BASE);
 ok((await p.locator('.foco-corpo h1').textContent()).includes('aberto'), 'projeto final aprovado com as soluções');
 const [baixado] = await Promise.all([p.waitForEvent('download'), p.locator('.foco-corpo .btn', { hasText: '.zip' }).click()]);
 const zip = execFileSync('unzip', ['-l', await baixado.path()]).toString();
-ok(['README.md', 'CONTRIBUTING.md', 'links.yml', 'agenda.html', 'ROTEIRO.md', 'parecer.md'].every(n => zip.includes(n)), 'pacote .zip abre e traz os arquivos');
+ok(['README.md', 'CONTRIBUTING.md', 'links.yml', 'agenda.html', 'LICENSE', 'ROTEIRO.md', 'parecer.md'].every(n => zip.includes(n)), 'pacote .zip abre e traz os arquivos');
 await p.goto(`${BASE}#/conquistas`);
 ok(await p.locator('.selos li.ganho').count() >= 6, 'selos ganhos');
 await p.goto(`${BASE}#/certificado`);

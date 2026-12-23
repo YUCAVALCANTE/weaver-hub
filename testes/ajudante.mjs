@@ -35,7 +35,13 @@ export async function jogarMesa(p, ex, solucao, l = 'pt') {
       await f('msg').fill(a.msg); await f(rot('Fazer commit', 'Commit')).click();
     } else if (a.tipo === 'reverter') { await aba('historico'); await f(`c-${a.commit}`).click(); await f(`rev-${a.commit}`).click(); }
     else if (a.tipo === 'issue') { await aba('issues'); await f('issT').fill(a.titulo); await f('issC').fill(a.corpo); await f(rot('Abrir issue', 'Open issue')).click(); }
-    else if (a.tipo === 'fecharIssue') { await aba('issues'); await p.locator('.mesa .issues li').filter({ hasText: `#${a.n}` }).first().locator('summary').click(); await f(`fi-${a.n}-${a.razao}`).click(); }
+    else if (a.tipo === 'fecharIssue') { await aba('issues'); await p.locator('.mesa .issues li').filter({ has: p.locator('.iss-n', { hasText: new RegExp(`^#${a.n}$`) }) }).first().locator('summary').click(); if (a.original) await f(`dup-${a.n}`).selectOption(String(a.original)); await f(`fi-${a.n}-${a.razao}`).click(); }
+    else if (a.tipo === 'comentarIssue' || a.tipo === 'reabrirIssue') {
+      await aba('issues'); const li = p.locator('.mesa .issues li').filter({ has: p.locator('.iss-n', { hasText: new RegExp(`^#${a.n}$`) }) }).first();
+      if (!(await li.locator('details').first().getAttribute('open').then(v => v !== null))) await li.locator('summary').first().click();
+      if (a.tipo === 'comentarIssue') { await f(`ci-${a.n}`).fill(a.texto); await f(`eci-${a.n}`).click(); } else await f(`ri-${a.n}`).click();
+    } else if (a.tipo === 'pedirRevisao') { await pr(a.pr); await f('pedir-rev').click(); }
+    else if (a.tipo === 'comentar' && !a.arq) { await pr(a.pr); await f(`conv-${a.pr}`).fill(a.texto); await f('env-conv').click(); }
     else if (a.tipo === 'abrirPR') { await aba('prs'); if (await f('voltar-prs').count()) await f('voltar-prs').click(); await f('prT').fill(a.titulo); await f('prC').fill(a.corpo); await f('abrir-pr').click(); }
     else if (a.tipo === 'atualizarRamo') { await pr(a.pr); await f('atualizar').click(); }
     else if (a.tipo === 'integrar') { await pr(a.pr); if (a.modo) await f('modo').selectOption(a.modo); await f('merge').click(); }
