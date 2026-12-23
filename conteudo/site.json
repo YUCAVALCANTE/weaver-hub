@@ -6,7 +6,7 @@
  "slogan": "Build together.",
  "num": 34,
  "linha": "Code Fauna Core",
- "versao_css": 2,
+ "versao_css": 3,
  "esquema": "light",
  "cores": {
   "fundo": "#f6ead2"
@@ -107,12 +107,16 @@
  },
  "jornada": {
   "titulo": {
-   "pt": "Quatro atos, do primeiro fio ao ninho aberto",
-   "en": "Four acts, from the first strand to the open nest"
+   "pt": "Uma acácia, quatro galhos: cada ninho sai mais tecido que o anterior",
+   "en": "One acacia, four branches: each nest is more woven than the last"
   },
   "texto": {
-   "pt": "Cada mundo começa guiado e termina com um desafio em que você decide sozinho. Dá para rever qualquer missão, e a primeira tentativa não define a nota.",
-   "en": "Each world starts guided and ends with a challenge you decide on your own. You can revisit any mission, and the first try never sets the grade."
+   "pt": "No primeiro ninho há só um pedaço de trama. No décimo, a colônia inteira. Cada mundo começa guiado e termina com um desafio em que você decide sozinho.",
+   "en": "The first nest is only a bit of weave. The tenth is the whole colony. Each world starts guided and ends with a challenge you decide on your own."
+  },
+  "toque": {
+   "pt": "Toque num ninho",
+   "en": "Tap a nest"
   }
  },
  "atos": [
@@ -174,7 +178,8 @@
    "sabe": {
     "pt": "Separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança.",
     "en": "Tell the current state from the history and write a commit message that explains the change."
-   }
+   },
+   "nome_pt": "Ninho"
   },
   {
    "n": 2,
@@ -192,7 +197,8 @@
    "sabe": {
     "pt": "Escrever documentação com objetivo, uso e instruções que dá para conferir.",
     "en": "Write documentation with a goal, usage and instructions anyone can check."
-   }
+   },
+   "nome_pt": "Leia-me"
   },
   {
    "n": 3,
@@ -210,7 +216,8 @@
    "sabe": {
     "pt": "Escrever contexto, passos, resultado esperado e escopo de uma tarefa.",
     "en": "Write context, steps, expected result and scope for a task."
-   }
+   },
+   "nome_pt": "Issues"
   },
   {
    "n": 4,
@@ -228,7 +235,8 @@
    "sabe": {
     "pt": "Manter um quadro sem tarefa crítica perdida e com estados coerentes.",
     "en": "Keep a board with no critical task lost and consistent states."
-   }
+   },
+   "nome_pt": "Quadro"
   },
   {
    "n": 5,
@@ -246,7 +254,8 @@
    "sabe": {
     "pt": "Abrir um pull request numa branch própria, com mudança específica e bem explicada.",
     "en": "Open a pull request on its own branch, with a focused, well-explained change."
-   }
+   },
+   "nome_pt": "Proposta"
   },
   {
    "n": 6,
@@ -264,7 +273,8 @@
    "sabe": {
     "pt": "Dar feedback útil, resolver um conflito sem perder a intenção e justificar a aprovação.",
     "en": "Give useful feedback, resolve a conflict without losing intent and justify the approval."
-   }
+   },
+   "nome_pt": "Revisão"
   },
   {
    "n": 7,
@@ -282,7 +292,8 @@
    "sabe": {
     "pt": "Respeitar licença, regras de contribuição, escopo e código de conduta.",
     "en": "Respect the licence, contribution rules, scope and code of conduct."
-   }
+   },
+   "nome_pt": "Revoada"
   },
   {
    "n": 8,
@@ -300,7 +311,8 @@
    "sabe": {
     "pt": "Pôr uma página no ar sem informação privada e diferenciar publicação de repositório.",
     "en": "Put a page online with no private information and tell publishing apart from the repository."
-   }
+   },
+   "nome_pt": "Página"
   },
   {
    "n": 9,
@@ -318,7 +330,8 @@
    "sabe": {
     "pt": "Ler um check, não integrar mudança insegura e guardar segredos no lugar certo.",
     "en": "Read a check, refuse an unsafe change and keep secrets in the right place."
-   }
+   },
+   "nome_pt": "Guarda"
   },
   {
    "n": 10,
@@ -336,7 +349,8 @@
    "sabe": {
     "pt": "Entregar com histórico, issue, PR, revisão, documentação, checks e release coerentes.",
     "en": "Deliver with a coherent history, issue, PR, review, docs, checks and release."
-   }
+   },
+   "nome_pt": "Colônia"
   }
  ],
  "ciclo": [
@@ -586,5 +600,157 @@
    "en": "Raven.sh is already live and free: the terminal, Linux and Git."
   }
  },
- "nivel": "Iniciante"
+ "nivel": "Iniciante",
+ "slogan_par": {
+  "pt": "Construir junto.",
+  "en": "Build together."
+ },
+ "pergunta": {
+  "amigo": "p-aprendiz",
+  "marca_sinal": {
+   "pt": "Problema",
+   "en": "Problem"
+  },
+  "marca_normal": {
+   "pt": "Está certo",
+   "en": "This is fine"
+  },
+  "nome_sinais": {
+   "pt": "problemas",
+   "en": "problems"
+  },
+  "convite": {
+   "pt": "O Chico enviou um pull request, que é um pedido para mudar o guia da colônia. Leia linha por linha e toque no que não pode entrar.",
+   "en": "Chico sent a pull request, a request to change the colony's guide. Read it line by line and tap what must not go in."
+  },
+  "aviso": {
+   "pt": "Proposta do Chico, simulada",
+   "en": "Chico's proposal, simulated"
+  },
+  "rotulo": {
+   "pt": "Linhas da proposta",
+   "en": "Lines of the proposal"
+  },
+  "comeco": {
+   "pt": "O título é só a embalagem. Quem revisa lê o que mudou.",
+   "en": "The title is only the wrapping. A reviewer reads what changed."
+  },
+  "partes": [
+   {
+    "texto": {
+     "pt": "Título: arruma o guia de instalação",
+     "en": "Title: fix the setup guide"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "O título diz o que muda. Agora leia as linhas.",
+     "en": "The title says what changes. Now read the lines."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Resolve a issue 12",
+     "en": "Closes issue 12"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "Bom costume: a proposta aponta para o pedido que ela atende.",
+     "en": "Good habit: the proposal points to the request it answers."
+    }
+   },
+   {
+    "texto": {
+     "pt": "+ Passo 1: baixe a pasta do guia",
+     "en": "+ Step 1: download the guide folder"
+    },
+    "sinal": false,
+    "porque": {
+     "pt": "Linha nova, clara e correta.",
+     "en": "A new line, clear and correct."
+    }
+   },
+   {
+    "texto": {
+     "pt": "+ Passo 2: use a chave palha-1234",
+     "en": "+ Step 2: use the key straw-1234"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Achou! É uma chave secreta. Quem abrir o guia consegue entrar no sistema.",
+     "en": "Found it! It is a secret key. Anyone who opens the guide can get into the system."
+    }
+   },
+   {
+    "texto": {
+     "pt": "+ Passo 3: leia mais em guia/instalcao",
+     "en": "+ Step 3: read more at guide/instal"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Boa! O endereço está escrito errado, e o link não abre.",
+     "en": "Good! The address is misspelled, and the link does not open."
+    }
+   },
+   {
+    "texto": {
+     "pt": "Verificação automática: falhou",
+     "en": "Automatic check: failed"
+    },
+    "sinal": true,
+    "porque": {
+     "pt": "Isso. Com a verificação vermelha, nada entra na versão principal.",
+     "en": "Yes. While the check is red, nothing goes into the main version."
+    }
+   }
+  ],
+  "decisao": {
+   "pt": "Você achou os três problemas. O que escrever para o Chico?",
+   "en": "You found all three problems. What do you write to Chico?"
+  },
+  "opcoes": [
+   {
+    "texto": {
+     "pt": "“O texto está bom, pode entrar.”",
+     "en": "“The text is good, go ahead.”"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "O texto é bom, mas a chave ficaria à vista de todos. Tente outra resposta.",
+     "en": "The text is good, but the key would be in plain sight. Try another reply."
+    }
+   },
+   {
+    "texto": {
+     "pt": "“Está errado. Recusado.”",
+     "en": "“This is wrong. Rejected.”"
+    },
+    "certa": false,
+    "porque": {
+     "pt": "O Chico não fica sabendo o que consertar. Tente outra resposta.",
+     "en": "Chico does not learn what to fix. Try another reply."
+    }
+   },
+   {
+    "texto": {
+     "pt": "“Boa ideia! Tire a chave, corrija o link e rode a verificação.”",
+     "en": "“Nice idea! Remove the key, fix the link and rerun the check.”"
+    },
+    "certa": true,
+    "porque": {
+     "pt": "Isso! A revisão diz o que mudar, e o trabalho do Chico continua valendo.",
+     "en": "That's it! The review says what to change, and Chico's work still counts."
+    }
+   }
+  ],
+  "fim": {
+   "titulo": {
+    "pt": "Mais um fio no ninho",
+    "en": "One more strand in the nest"
+   },
+   "texto": {
+    "pt": "O Chico corrigiu, a verificação passou e a proposta entrou. Mas a chave já ficou no histórico. Num projeto de verdade, é preciso cancelar essa chave e criar outra.",
+    "en": "Chico fixed it, the check passed and the proposal went in. But the key is already in the history. In a real project, you must cancel that key and create a new one."
+   }
+  }
+ }
 }
