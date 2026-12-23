@@ -6,7 +6,7 @@
  "slogan": "Build together.",
  "num": 34,
  "linha": "Code Fauna Core",
- "versao_css": 1,
+ "versao_css": 2,
  "esquema": "light",
  "cores": {
   "fundo": "#f6ead2"
@@ -67,7 +67,10 @@
    },
    {
     "t": "09:11",
-    "rotulo": "ALERTA",
+    "rotulo": {
+     "pt": "ALERTA",
+     "en": "ALERT"
+    },
     "nivel": "alerta",
     "pt": "credencial de exemplo no diff",
     "en": "sample credential in the diff"
@@ -98,8 +101,8 @@
    "en": "Beginners, students, professionals from any field and creators. No coding, no GitHub account and no Git install needed."
   },
   "lugar": {
-   "pt": "Code Fauna Core, fundamentos de colaboração. Combina com Raven.sh, Silk.web, Gecko.test, Mantis.sec e Falcon.cloud.",
-   "en": "Code Fauna Core, collaboration fundamentals. Pairs with Raven.sh, Silk.web, Gecko.test, Mantis.sec and Falcon.cloud."
+   "pt": "Abre a trilha de Engenharia de software, antes do Gecko.test. Combina com Raven.sh, Silk.web, Mantis.sec e Falcon.cloud.",
+   "en": "Opens the Software engineering track, before Gecko.test. Pairs with Raven.sh, Silk.web, Mantis.sec and Falcon.cloud."
   }
  },
  "jornada": {
@@ -472,9 +475,10 @@
     "en": "Organisation"
    },
    "ev": {
-    "pt": "README, issues e quadro claros (25%).",
-    "en": "Clear README, issues and board (25%)."
-   }
+    "pt": "README, issues e quadro claros.",
+    "en": "Clear README, issues and board."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -482,9 +486,10 @@
     "en": "Traceability"
    },
    "ev": {
-    "pt": "Histórico, branch e PR que contam a história da mudança (25%).",
-    "en": "History, branch and PR that tell the story of the change (25%)."
-   }
+    "pt": "Histórico, branch e PR que contam a história da mudança.",
+    "en": "History, branch and PR that tell the story of the change."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -492,9 +497,10 @@
     "en": "Collaboration"
    },
    "ev": {
-    "pt": "Revisão útil, respeito e conflitos resolvidos (25%).",
-    "en": "Useful review, respect and resolved conflicts (25%)."
-   }
+    "pt": "Revisão útil, respeito e conflitos resolvidos.",
+    "en": "Useful review, respect and resolved conflicts."
+   },
+   "peso": 25
   },
   {
    "nome": {
@@ -502,9 +508,10 @@
     "en": "Safety"
    },
    "ev": {
-    "pt": "Segredos protegidos, licença certa e publicação conferida (25%).",
-    "en": "Protected secrets, the right licence and a checked publication (25%)."
-   }
+    "pt": "Segredos protegidos, licença certa e publicação conferida.",
+    "en": "Protected secrets, the right licence and a checked publication."
+   },
+   "peso": 25
   }
  ],
  "rubrica_nota": {
@@ -570,5 +577,14 @@
     "en": "Additions and removals marked with text and symbols, not just colour; linear reading of history and full keyboard use."
    }
   }
- ]
+ ],
+ "enquanto": {
+  "slug": "raven-sh",
+  "nome": "Raven.sh",
+  "texto": {
+   "pt": "O Raven.sh já está no ar e é gratuito: terminal, Linux e Git.",
+   "en": "Raven.sh is already live and free: the terminal, Linux and Git."
+  }
+ },
+ "nivel": "Iniciante"
 }
