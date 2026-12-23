@@ -38,7 +38,7 @@ export function telaRevisao(C, raiz) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar a revisão', 'Close the review') });
   const vivo = tecelaoVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
+  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el, h('img', { class: 'lado-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 })));
   const dizer = txt => limpar(balao).append(h('p', {}, txt));
   if (!fila.length) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('revisao')), h('h1', { tabindex: '-1' }, L('Ainda não há o que revisar', 'Nothing to review yet')),

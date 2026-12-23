@@ -134,7 +134,7 @@ export function editorConflito(texto, id, aoMudar) {
 export function montarMesa(ex) {
   const inicio = noIdioma(ex.inicio);
   const eventos = noIdioma(ex.eventos || []);
-  const objetivos = ex.objetivos.map(o => ({ texto: o.texto, dica: o.dica, teste: noIdioma(o.teste) }));
+  const objetivos = ex.objetivos.map(o => ({ texto: o.texto, dica: o.dica, teste: noIdioma(o.teste), critico: !!o.critico }));
   const pode = new Set(ex.pode || []);
   const abas = ex.abas || ['arquivos', 'historico'];
   let R = R_.criar(inicio);
@@ -323,6 +323,10 @@ export function montarMesa(ex) {
       if (!faltam.length) return { ok: true };
       const d = faltam[0];
       return { ok: false, quase: faltam.length === 1, porque: d.dica, msg: L(`Falta: ${tx(d.texto)}`, `Still to do: ${tx(d.texto)}`), detalhe: `faltam ${faltam.length}` };
+    },
+    parcial() {
+      const itens = objetivos.map(o => ({ ok: feito(o), rot: o.texto, dica: o.dica, critico: o.critico }));
+      return { f: itens.filter(i => i.ok).length / itens.length, itens, critico: itens.some(i => i.critico && !i.ok), arquivos: { ...R_.arquivosDe(R, 'main') }, prs: R.prs.filter(p => p.autor === 'voce').map(p => ({ titulo: p.titulo, corpo: p.corpo })), revisoes: R.prs.flatMap(p => p.revisoes.filter(r => r.quem === 'voce').map(r => ({ pr: p.n, tipo: r.tipo, texto: r.texto }))) };
     },
     travar() { travado = true; pintar(); },
   };

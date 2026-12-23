@@ -52,7 +52,8 @@ EMBLEMAS = {
 'semente': '<path d="M0 22 C-20 10 -18 -16 0 -24 C18 -16 20 10 0 22Z" fill="#7f9a44"/>' + l('M0 26 V-12 M0 6 L9 -3 M0 -1 L-8 -9', CR, 3),
 }
 def disco(k, nome, cor='#fff3e2'):
-    return peca(k, 'M-38 0 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0', cor) + EMBLEMAS[nome]
+    # o círculo é desenhado longe da origem para a ondulação do barro sair sem ponta embaixo
+    return '<g transform="translate(-300 -210)">' + peca(k, 'M262 210 a38 38 0 1 0 76 0 a38 38 0 1 0 -76 0', cor) + '</g>' + EMBLEMAS[nome]
 
 # ---------- acácia ----------
 def folhas(k, x, y, w, sd):
@@ -109,7 +110,7 @@ def tranca(comp, larg=18, sd=1, cores=PALHA):
 def moldura(k='mo', n=240, e=24):
     """moldura de corda para border-image: cantos e x e; meio com repetição a cada 24"""
     m = n - 2*e; s = defs(k)
-    lado = f'<svg x="{e}" y="0" width="{m}" height="{e}" overflow="hidden"><g transform="translate(0 3)">{tranca(m, 18)}</g></svg>'
+    lado = f'<svg x="{e/2}" y="0" width="{m+e}" height="{e}" overflow="hidden"><g transform="translate(0 3)">{tranca(m+e, 18)}</g></svg>'
     for a in (0, 90, 180, 270): s += f'<g transform="rotate({a} {n/2} {n/2})">{lado}</g>'
     for x, y in ((e/2, e/2), (n-e/2, e/2), (e/2, n-e/2), (n-e/2, n-e/2)):
         s += f'<g transform="translate({x} {y})">' + peca(k, 'M-11 0 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0', '#a4501f') + '</g>'
@@ -124,7 +125,5 @@ def conta(k, cor):
 def galho_palco(k):
     """o galho em que o Weaver pousa ao lado da pergunta: entra pela direita da tela e afina para a esquerda"""
     s = defs(k) + peca(k, 'M8 40 C6 32 14 28 26 29 C120 34 210 26 300 24 C360 22 400 18 460 12 V78 C400 66 350 62 300 60 C210 56 120 52 24 50 C14 50 9 46 8 40Z', MA)
-    s += peca(k, 'M120 34 C112 18 98 8 84 4 C80 8 82 13 88 16 C98 22 104 32 106 44Z', MA)
-    s += '<g transform="translate(80 6) rotate(-14) scale(.34)">' + folhas(k, 0, 0, 150, 5) + '</g>'
     s += palha(lambda i, r: f'M{r.uniform(20, 300):.0f} {r.uniform(33, 50):.0f} q{r.uniform(20, 50):.0f} {r.uniform(-3, 3):.0f} {r.uniform(60, 120):.0f} {r.uniform(-3, 2):.0f}', 12, ['#a4743c', '#5a3514', '#c08c4e'], (1.4, 2.4), 9, .75)
     return s

@@ -212,6 +212,8 @@ const TIPOS = {
         if (!fal.length) return { ok: true };
         return { ok: false, quase: fal.length === 1, porque: fal[0].porque, msg: L(`Falta: ${tx(fal[0].rot)}`, `Still to do: ${tx(fal[0].rot)}`), detalhe: `criterios ${fal.length}` };
       },
+      // para o projeto final: quanto já está pronto, mesmo incompleto
+      parcial: () => ({ f: crit.filter(c => area.value.trim() && vale(c, area.value)).length / crit.length, itens: crit.map(c => ({ ok: !!area.value.trim() && vale(c, area.value), rot: c.rot, dica: c.porque })), texto: area.value }),
       travar() { area.disabled = true; corpo.querySelectorAll('button').forEach(b => { b.disabled = true; }); },
     };
   },
@@ -274,6 +276,7 @@ const TIPOS = {
         if (!er.length) return { ok: true };
         return { ok: false, quase: er.length === 1, porque: er[0].porque, msg: L(`${er.length} cartão${er.length > 1 ? 's' : ''} fora do lugar. Comece pelo #${er[0].id}, que está em “${nomeC(onde[er[0].id])}”.`, `${er.length} card${er.length > 1 ? 's' : ''} out of place. Start with #${er[0].id}, which is in “${nomeC(onde[er[0].id])}”.`).replace('cartãos', 'cartões'), detalhe: `fora ${er.length}` };
       },
+      parcial() { const its = ex.cartoes.map(c => ({ ok: c.certo.includes(onde[c.id]), rot: c.texto, dica: c.porque })); return { f: its.filter(i => i.ok).length / its.length, itens: its, quadro: ex.colunas.map(k => ({ nome: k.nome, cartoes: ex.cartoes.filter(c => onde[c.id] === k.id).map(c => c.texto) })) }; },
       travar() { travado = true; pintar(); },
     };
   },

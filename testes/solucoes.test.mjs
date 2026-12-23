@@ -4,9 +4,9 @@
 import fs from 'fs';
 import * as R from '../js/jogo/repo.js';
 import { diff } from '../js/jogo/repo.js';
+import { noIdioma, resolver, vale } from './apoio.mjs';
 const ler = a => JSON.parse(fs.readFileSync(new URL(a, import.meta.url), 'utf8'));
 const C = ler('../conteudo/jogo.json'), S = ler('./solucoes.json');
-export const noIdioma = (o, l) => Array.isArray(o) ? o.map(x => noIdioma(x, l)) : o && typeof o === 'object' ? ('pt' in o && 'en' in o ? o[l] : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, noIdioma(v, l)]))) : o;
 const erros = []; let mesas = 0, textos = 0;
 const PEDE = { editar: 'editar', commit: 'commit', ramo: 'ramo', trocar: 'ramo', reverter: 'reverter', issue: 'issue', fecharIssue: 'fecharIssue', abrirPR: 'abrirPR', editarPR: 'editarPR', comentar: 'comentar', revisar: 'revisar', integrar: 'integrar', atualizarRamo: 'atualizar', resolverConflito: 'atualizar', regras: 'regras', revogar: 'revogar', guardarNoCofre: 'cofre', publicar: 'publicar', release: 'release' };
 
@@ -33,16 +33,6 @@ function jogarMesa(onde, ex, l) {
   falta().forEach(t => erros.push(`${onde} ${l}: a solução não cumpre: ${t}`));
   mesas++;
 }
-// apelidos das soluções: pr "meu", commit "@tag" e a linha do comentário pelo texto
-export function resolver(r, a0) {
-  const a = { ...a0 };
-  if (a.pr === 'meu') a.pr = r.prs.filter(p => p.autor === 'voce').slice(-1)[0]?.n;
-  if (typeof a.commit === 'string' && a.commit[0] === '@') a.commit = Object.values(r.commits).find(c => c.tag === a.commit.slice(1))?.id;
-  if (a.tipo === 'comentar' && a.alvo) { const m = R.diffPR(r, r.prs.find(p => p.n === a.pr)).find(k => k.arq === a.arq); const i = m?.linhas.findIndex(k => k.s !== ' ' && k.t.includes(a.alvo)); if (!(i >= 0)) throw new Error(`linha não achada: ${a.alvo}`); a.linha = i; a.alvo = m.linhas[i].t; }
-  return a;
-}
-export const vale = (c, v, l) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(q => new RegExp(typeof q === 'object' ? q[l] : q, 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
-
 for (const [onde, ex] of lista) for (const l of ['pt', 'en']) {
   try {
     if (ex.tipo === 'mesa') jogarMesa(onde, ex, l);

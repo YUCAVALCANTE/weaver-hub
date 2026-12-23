@@ -7,6 +7,7 @@ export function h(tag, attrs = {}, ...filhos) {
     if (v == null || v === false) continue;
     if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
     else if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v; // pelo CSSOM: a CSP não deixa atributo style
     else el.setAttribute(k, v === true ? '' : v);
   }
   for (const f of filhos.flat(Infinity)) if (f != null && f !== false) el.append(f instanceof Node ? f : document.createTextNode(String(f)));

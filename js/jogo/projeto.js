@@ -1,6 +1,7 @@
-// Weaver.hub: projeto final. Um plano de governança de dados e de IA para uma organização fictícia,
-// decisão por decisão; no fim, o comitê dá a nota (de 0 a 100) com o comentário de cada escolha.
-// Aprovado com a nota mínima, entra em missoes['projeto-final'] = { concluida, nota } (o banco confere no certificado).
+// Weaver.hub: projeto final "Ninho aberto". Sete entregas em quatro critérios de 25 pontos, sem dicas.
+// Cada entrega dá nota pelo que já está pronto (exercicio.parcial()); a pessoa pode refazer e vale a melhor.
+// O parecer aprova com o mínimo do conteúdo (75) e nenhuma falha crítica de segurança; aí a nota entra em
+// missoes['projeto-final'] = { concluida, nota }, que o banco confere no certificado. As entregas ficam só no aparelho.
 import { t, tx, L } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';
@@ -11,67 +12,112 @@ import { som } from './sons.js';
 import { ev } from './metricas.js';
 import { totalFeitas } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
+import { baixarPacote } from './pacote.js';
+
+const pontos = (en, r) => r ? Math.round(en.pontos * r.f * 10) / 10 : 0;
+export function avaliar(P, entregas) {
+  const criterios = P.criterios.map(c => ({ ...c, feitos: Math.round(P.entregas.filter(e => e.criterio === c.id).reduce((s, e) => s + pontos(e, entregas[e.id]), 0) * 10) / 10 }));
+  const nota = Math.floor(criterios.reduce((s, c) => s + c.feitos, 0));
+  const critico = P.entregas.some(e => entregas[e.id]?.critico);
+  const entregues = P.entregas.filter(e => entregas[e.id]).length;
+  return { criterios, nota, critico, entregues, completo: entregues === P.entregas.length, aprovado: entregues === P.entregas.length && nota >= P.minimo && !critico };
+}
+const num = n => String(n).replace('.', L(',', '.'));
 
 export function telaProjeto(C, raiz) {
   const P = C.projeto;
   if (totalFeitas(C) < C.ordem.length) { location.hash = '#/'; return; }
+  const guardadas = E.estado().projeto = E.estado().projeto || {};
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
   const vivo = tecelaoVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
+  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el, h('img', { class: 'lado-galho', src: 'img/galho.webp', alt: '', width: 460, height: 106 })));
   const dizer = txt => limpar(balao).append(rico(txt));
-  const escolhas = [];
   const antes = idsGanhas(C, E.estado());
-  let i = -1;
-  function abertura() {
-    F.progresso(0);
+  const largo = sim => F.corpo.parentElement.classList.toggle('larga', sim);
+  const botao = (rot, cls, fn) => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn }, rot);
+  const focar = () => { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
+
+  // ---------- a lista das entregas ----------
+  function painel() {
+    largo(false);
+    const a = avaliar(P, guardadas);
+    F.progresso(a.entregues / P.entregas.length);
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')), h('h1', { tabindex: '-1' }, tx(P.titulo)),
-      fala('celeste', rico(P.cenario)), h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como)));
-    dizer(L('Sete decisões. Nenhuma dica: aqui você é quem decide.', 'Seven decisions. No hints: here you are the one deciding.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => { i = 0; decisao(); } }, L('Começar o plano', 'Start the plan')));
-    F.corpo.querySelector('h1').focus();
+      fala(P.quem, rico(P.cenario)), h('section', { class: 'ideia' }, h('h2', {}, L('Como funciona', 'How it works')), rico(P.como)),
+      P.criterios.map(c => h('section', { class: 'criterio' },
+        h('h2', {}, tx(c.nome), ' ', h('small', {}, L(`${num(a.criterios.find(x => x.id === c.id).feitos)} de ${c.pontos}`, `${a.criterios.find(x => x.id === c.id).feitos} of ${c.pontos}`))),
+        h('ul', { class: 'entregas' }, P.entregas.map((e, i) => ({ e, i })).filter(({ e }) => e.criterio === c.id).map(({ e, i }) => { const r = guardadas[e.id];
+          return h('li', { class: r ? (r.critico ? 'critica' : r.f === 1 ? 'cheia' : 'parte') : '' }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)),
+            h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(e.nome)), h('p', { class: 'cap-sit' }, r ? L(`Entregue: ${num(pontos(e, r))} de ${e.pontos} pontos`, `Handed in: ${pontos(e, r)} of ${e.pontos} points`) : L(`Vale ${e.pontos} pontos`, `Worth ${e.pontos} points`), r?.critico ? L(' · falha crítica', ' · critical failure') : '')),
+            h('button', { type: 'button', class: `btn mini ${r ? 'palha' : 'barro'}`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
+    dizer(a.completo ? L('Tudo entregue. Quer ver o parecer?', 'Everything is in. Want to see the report?') : a.entregues ? L(`Faltam ${P.entregas.length - a.entregues}. Pode fazer na ordem que quiser.`, `${P.entregas.length - a.entregues} to go. Do them in any order you like.`) : L('Eles pediram alguém para cuidar do projeto. É você.', 'They asked for someone to look after the project. That\'s you.'));
+    const prox = P.entregas.findIndex(e => !guardadas[e.id]);
+    limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L('Próxima entrega', 'Next deliverable') : L('Começar o projeto', 'Start the project'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', parecer));
+    focar();
   }
-  function decisao() {
-    F.progresso((i + 1) / (P.decisoes.length + 1));
-    const d = P.decisoes[i];
-    const x = montarExercicio({ tipo: 'escolha', enunciado: d.enunciado, opcoes: d.opcoes });
-    const aviso = h('p', { class: 'retorno aviso', hidden: true, role: 'status' });
-    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${L('decisão', 'decision')} ${i + 1}/${P.decisoes.length} · ${tx(d.tema)}`),
-      h('h1', { tabindex: '-1' }, tx(d.enunciado)), (d.contexto || []).map(contexto), x.el, aviso);
-    dizer(d.fala || L('Pense no que o comitê vai perguntar.', 'Think about what the council will ask.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn ouro', onclick: () => {
-      const marcada = [...F.corpo.querySelectorAll('input[type=radio]')].findIndex(r => r.checked);
-      if (marcada < 0) { aviso.hidden = false; aviso.textContent = t('escolhaUma'); return; }
-      escolhas[i] = marcada;
-      i++; i < P.decisoes.length ? decisao() : parecer();
-    } }, L('Registrar a decisão', 'Record the decision')));
-    F.corpo.querySelector('h1').focus();
-  }
-  function parecer() {
-    F.progresso(1);
-    const nota = P.decisoes.reduce((s, d, k) => s + d.opcoes[escolhas[k]].pontos, 0);
-    const aprovado = nota >= P.minimo;
-    ev('resposta', { licao: 'projeto-final', acertou: aprovado, detalhe: `nota ${nota}` });
-    if (aprovado) {
-      const m = E.missao('projeto-final');
-      m.nota = Math.max(m.nota || 0, nota);
-      E.concluirMissao('projeto-final');
+
+  // ---------- uma entrega ----------
+  function entrega(i) {
+    const e = P.entregas[i], ex = e.exercicio;
+    largo(['mesa', 'quadro'].includes(ex.tipo));
+    const x = montarExercicio(ex);
+    const aviso = h('div', { class: 'retorno aviso', hidden: true, role: 'status' });
+    let confirmou = false;
+    limpar(F.corpo).append(h('p', { class: 'kicker' }, `${t('projeto')} · ${L('entrega', 'deliverable')} ${i + 1}/${P.entregas.length} · ${tx(e.nome)}`),
+      rico(ex.enunciado, 'h1', { tabindex: '-1' }), (ex.contexto || []).map(contexto), x.el, aviso);
+    dizer(L('Sem dicas agora. Faça como faria num projeto de verdade.', 'No hints now. Do it the way you would in a real project.'));
+    limpar(F.botoes).append(botao(L('Voltar à lista', 'Back to the list'), 'palha', painel), botao(L('Entregar', 'Hand in'), 'barro', () => {
+      const r = x.parcial(), faltam = r.itens.filter(o => !o.ok).length;
+      if (faltam && !confirmou) {
+        confirmou = true; aviso.hidden = false;
+        limpar(aviso).append(h('p', { class: 'retorno-tit' }, L(`Ainda há ${faltam} ${faltam > 1 ? 'pontos em aberto' : 'ponto em aberto'}.`, `${faltam} item${faltam > 1 ? 's are' : ' is'} still open.`)), h('p', {}, L('Dá para entregar assim e refazer depois. Para entregar agora, aperte Entregar de novo.', 'You can hand it in like this and redo it later. To hand it in now, press Hand in again.')));
+        aviso.scrollIntoView({ block: 'nearest' }); return;
+      }
+      const velha = guardadas[e.id];
+      // vale a melhor: primeiro sem falha crítica, depois a que tem mais pontos
+      if (!velha || (velha.critico && !r.critico) || (!!velha.critico === !!r.critico && r.f >= velha.f)) guardadas[e.id] = { ...r, critico: !!r.critico, itens: r.itens.map(o => !!o.ok) };
+      ev('resposta', { licao: 'projeto-final', exercicio: `projeto.${e.id}`, acertou: r.f === 1, detalhe: `${Math.round(r.f * 100)}%` });
       E.registrarAtividade(); E.salvar();
+      r.f === 1 ? (som.certo(), vivo.reagir('feliz')) : som.palha();
+      avaliar(P, guardadas).completo ? parecer() : painel();
+    }));
+    focar();
+  }
+
+  // ---------- o parecer ----------
+  function parecer() {
+    largo(false); F.progresso(1);
+    const a = avaliar(P, guardadas);
+    if (a.aprovado) {
+      const m = E.missao('projeto-final');
+      m.nota = Math.max(m.nota || 0, a.nota);
+      E.concluirMissao('projeto-final'); E.salvar();
       som.fim(); vivo.reagir('feliz');
     } else vivo.reagir('pensa');
-    const novas = novasDesde(C, E.estado(), antes);
+    ev('resposta', { licao: 'projeto-final', acertou: a.aprovado, detalhe: `nota ${a.nota}` });
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')),
-      h('h1', { tabindex: '-1' }, aprovado ? L('O comitê aprovou o plano', 'The council approved the plan') : L('O comitê pediu ajustes', 'The council asked for changes')),
-      h('p', { class: 'fim-xp' }, L(`Nota: ${nota} de 100 (mínimo ${P.minimo})`, `Score: ${nota} out of 100 (minimum ${P.minimo})`)),
-      avisoNovas(novas),
-      h('ol', { class: 'parecer' }, P.decisoes.map((d, k) => { const o = d.opcoes[escolhas[k]]; return h('li', { class: o.pontos === Math.max(...d.opcoes.map(x => x.pontos)) ? 'cheio' : 'parcial' },
-        h('p', { class: 'par-tit' }, `${tx(d.tema)} · ${o.pontos}/${Math.max(...d.opcoes.map(x => x.pontos))}`), rico(o.porque)); })));
-    dizer(aprovado ? L('Plano com dono, regra, base legal, controle e evidência. É isso que o comitê queria ver.', 'A plan with owners, rules, legal basis, controls and evidence. That\'s what the council wanted to see.')
-      : L('Leia o parecer de cada decisão e tente de novo. A nota que vale é a melhor.', 'Read the feedback on each decision and try again. Your best score is the one that counts.'));
-    limpar(F.botoes).append(h('button', { type: 'button', class: 'btn couro', onclick: () => { escolhas.length = 0; abertura(); } }, L('Refazer o plano', 'Redo the plan')),
-      aprovado ? h('a', { class: 'btn ouro', href: '#/certificado' }, t('certificado')) : null);
-    F.corpo.querySelector('h1').focus();
+      h('h1', { tabindex: '-1' }, a.aprovado ? L('O ninho está aberto', 'The nest is open') : L('Quase: ainda não dá para abrir', 'Almost: it can\'t open yet')),
+      h('p', { class: 'fim-xp' }, L(`${a.nota} de 100 pontos (mínimo ${P.minimo})`, `${a.nota} out of 100 points (minimum ${P.minimo})`)),
+      a.critico ? h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Falha crítica de segurança', 'Critical security failure')), h('p', {}, L('Uma chave que ainda funciona ou um dado pessoal no ar reprova qualquer projeto, com qualquer nota. Refaça a última entrega.', 'A key that still works or personal data online fails any project, whatever the score. Redo the last deliverable.'))) : null,
+      avisoNovas(novasDesde(C, E.estado(), antes)),
+      a.criterios.map(c => h('section', { class: 'criterio' }, h('h2', {}, tx(c.nome), ' ', h('small', {}, L(`${num(c.feitos)} de ${c.pontos}`, `${c.feitos} of ${c.pontos}`))),
+        P.entregas.filter(e => e.criterio === c.id).map(e => { const r = guardadas[e.id], its = itensDe(e, r); return h('div', { class: 'par-ent' }, h('h3', {}, `${tx(e.nome)} · ${num(pontos(e, r))}/${e.pontos}`),
+          h('ul', { class: 'parecer' }, its.map(o => h('li', { class: o.ok ? 'ok' : 'nao' }, h('span', { class: 'ck-m', 'aria-hidden': 'true' }, o.ok ? '✓' : '✕'), h('span', { class: 'visualmente-oculto' }, o.ok ? L('Feito: ', 'Done: ') : L('Faltou: ', 'Missing: ')), h('span', {}, rico(o.rot, 'span'), o.ok ? null : [' ', rico(o.dica, 'em')]))))); }))),
+      h('section', { class: 'ideia' }, h('h2', {}, L('Leve o projeto com você', 'Take the project with you')), h('p', {}, L('O pacote traz o que você escreveu, modelos prontos de issue, pull request e check de links, e um roteiro para refazer o Ninho aberto na sua conta do GitHub.', 'The package has what you wrote, ready-made issue, pull request and link-check templates, and a walkthrough to rebuild Ninho aberto in your own GitHub account.')),
+        h('div', { class: 'acoes' }, botao(L('Baixar o pacote (.zip)', 'Download the package (.zip)'), 'palha mini', () => baixarPacote(P, guardadas, a, itensDe)))));
+    dizer(a.aprovado ? L('Tem README, histórico, revisão e chave no cofre. A vila pode chegar.', 'It has a README, a history, reviews and the key in the vault. The village can come in.')
+      : L('Leia o que faltou em cada entrega e refaça só ela. Vale sempre a sua melhor.', 'Read what was missing in each deliverable and redo just that one. Your best always counts.'));
+    limpar(F.botoes).append(botao(L('Rever as entregas', 'Review the deliverables'), a.aprovado ? 'palha' : 'barro', painel), a.aprovado ? h('a', { class: 'btn barro', href: '#/certificado' }, t('certificado')) : null);
+    focar();
     anunciar(F.corpo.querySelector('h1').textContent);
   }
-  abertura();
+  avaliar(P, guardadas).completo ? parecer() : painel();
+}
+
+// Os itens guardados são só certo ou errado; o texto vem sempre do conteúdo (e muda com o idioma)
+export function itensDe(e, r) {
+  const ex = e.exercicio;
+  const base = ex.tipo === 'texto' ? ex.criterios.map(c => [c.rot, c.porque]) : ex.tipo === 'quadro' ? ex.cartoes.map(c => [c.texto, c.porque]) : ex.objetivos.map(o => [o.texto, o.dica]);
+  return base.map(([rot, dica], i) => ({ rot, dica, ok: !!r?.itens[i] }));
 }
