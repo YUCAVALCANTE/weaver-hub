@@ -522,3 +522,5 @@ body.perdido { background: #f3d2a0 url(../img/savana.webp) center bottom / cover
 }
 @media print { .pagina-solta::before, .aula-in::before, .pagina-solta::after, .aula-in::after { display: none; } }
 .arq-pronto .acoes { margin: 6px 0 12px; } @media (max-width: 760px) { .arq-pronto .cod { font-size: .78rem; } }
+.arq-pronto summary::before { top: 16px; }
+@media (max-width: 760px) { .arq-pronto .cod { white-space: pre; overflow-x: auto; overflow-wrap: normal; padding-right: 34px; background: linear-gradient(90deg, #2d2117 60%, transparent) left / 34px 100% no-repeat local, linear-gradient(270deg, #2d2117 60%, transparent) right / 34px 100% no-repeat local, linear-gradient(270deg, #8a6a3c, transparent) right / 18px 100% no-repeat scroll; } }

@@ -85,7 +85,7 @@ foto("seta", (0, 0, 40, 28), 20, defs("s") + peca("s", "M4 6 C12 4 28 4 36 6 C38
 FW, FH = 1600, 1000
 SAVANA = defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790)
 ACACIAS = "".join(C.acacia_longe("s", x, y, e) for x, y, e in ((262, 756, .72), (376, 768, .46), (500, 764, .4)))
-foto("savana", (0, 0, FW, FH), FW, SAVANA + ACACIAS + C.tufos(FW, 812, 860, 12, 5) + C.tufos(FW, 870, 990, 16, 8), 1, False, q=74)
+foto("savana", (0, 0, FW, FH), FW, SAVANA + ACACIAS + C.tufos(FW, 812, 860, 12, 5, ((930, 1050, 700, 990),)) + C.tufos(FW, 870, 990, 16, 8, ((930, 1050, 700, 990),)), 1, False, q=74)
 # nas lições o painel cobriria as árvores, e no celular o Weaver fica no meio da imagem: nada nasce ali
 foto("savana-licao", (0, 0, FW, FH), FW, SAVANA + C.tufos(FW, 812, 860, 12, 5, ((760, 1600, 700, 990),)) + C.tufos(FW, 870, 990, 16, 8, ((760, 1060, 700, 990),)), 1, False, q=74)
 foto("piso", (0, 40, 1440, 110), 1440, defs("h") + '<path d="M-30 49 C200 37 420 55 720 47 C1020 39 1240 55 1470 49 V190 H-30Z" fill="#6f3d1a"/>' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás

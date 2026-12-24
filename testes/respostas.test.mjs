@@ -176,6 +176,16 @@ const QUINTA = [
   ["m06d.3", "en", true, "Thanks both! Chico's 7 am opening stays and so does Bia's lake road note, as #80 confirms. Neither of you was wrong."],
   ["m06c.1", "pt", true, "# Feira\n\nSábado, 07h às 13h, com música.\nEntrada gratuita.\n"],
   ["projeto.issue", "pt", true, "Quem abre o site não descobre o dia da feira. Duas famílias perderam a viagem no sábado.\n\n- [ ] A página inicial informa o primeiro domingo, 9h, galpão\n- [ ] A página avisa da rampa"],
+  ["m10b.2", "pt", true, "# Oi, eu sou o Chico\n\nComecei este ano e procuro um time experiente para aprender.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["m10b.2", "pt", false, "# Oi, eu sou o Chico\n\nSou experiente e procuro trabalho com web.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["m10a.2", "pt", true, "## O que quebra\n\n`mapa.md` agora é `docs/mapa.md`. Links antigos precisam ser atualizados.\n\n- Página de transporte."],
+  ["m07a.3", "pt", false, "[Mapa das águas](https://mapas.example/aguas), Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Não houve mudanças."],
+  ["m07a.3", "en", false, "[Mapa das águas](https://mapas.example/aguas), Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nothing was changed."],
+  ["m04d.3", "pt", false, "Em 3 dias entregamos a programação e o mapa. O transporte fica para depois porque uma pessoa está com licença médica."],
+  ["m03d.3", "pt", true, "Publique a programação da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["m03d.3", "en", true, "Adding the festival schedule\n\nPara visitantes.\n\n- [ ] Cada show tem time and place\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nOut of scope: ingressos"],
+  ["m05c.3", "pt", false, "Muda a feira para 7h porque a placa confirma isso.\n\nCloses #58"],
+  ["projeto.decisao", "pt", true, "Edu, compreendo sua frustração, e a feira existe graças a você. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Reveremos a regra se der problema."],
 ];
 for (const [onde, l, passa, v] of [...SEGUNDA, ...QUARTA, ...QUINTA]) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
 

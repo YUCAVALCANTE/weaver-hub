@@ -16,6 +16,7 @@ A regra: tudo o que apontam se corrige, inclusive o que chamam de leve ou opcion
 | 3ª | Reprovado por pouco, 22 pontos | Pronto com correções, 40 pontos |
 | 4ª | Aprovado com retoques, 13 pontos | Pronto com correções, 27 pontos, nenhum grave |
 | 5ª | Aprovado com retoques, 12 pontos | Pronto com correções, 17 pontos; gabaritos, links e pacote sem erro |
+| Conferência das correções | **Aprovado**; três miudezas, também feitas | Oito critérios de resposta reajustados com o texto que o especialista propôs e testou |
 
 ## O que mudou por causa deles
 
@@ -29,7 +30,7 @@ A regra: tudo o que apontam se corrige, inclusive o que chamam de leve ou opcion
 
 **Conteúdo**
 - Exercícios novos: criar o repositório, organizar issues com etiqueta, responsável e marco, e completar o `CODEOWNERS`.
-- Critérios das respostas livres aceitam muitos jeitos certos de escrever e recusam os fracos. São 200 respostas de exemplo em `testes/respostas.test.mjs`; quando alguém contar que uma boa foi recusada, ela entra lá.
+- Critérios das respostas livres aceitam muitos jeitos certos de escrever e recusam os fracos. São 210 respostas de exemplo em `testes/respostas.test.mjs`; quando alguém contar que uma boa foi recusada, ela entra lá.
 - O pacote do projeto final é montado e testado nas duas línguas (`testes/pacote.test.mjs`), e a primeira issue fica por resolver, para a pessoa praticar.
 - "Já sei um pouco" pergunta os assuntos centrais de cada galho e diz o que rever.
 - Caminhos no GitHub de verdade revisados na documentação: editar pelo lápis, criar arquivo e pasta, **Propose changes**, **Submit review**.
