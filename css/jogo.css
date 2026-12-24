@@ -504,3 +504,21 @@ body.perdido { background: #f3d2a0 url(../img/savana.webp) center bottom / cover
   .atalhos li:last-child { grid-column: 1 / -1; justify-self: center; }
 }
 @media (prefers-reduced-motion: reduce) { .mesa summary::before, .arq-pronto summary::before { transition: none; } }
+
+/* ---------- quinta revisão ---------- */
+.foco-pende { position: relative; flex: none; margin: 0 0 -10px -12px; } .foco-pende .foco-ninho { display: block; margin: 0; } .foco-toco { position: absolute; left: 0; top: -20px; width: 64px; height: 30px; max-width: none; }
+.arq-pronto .cod { max-height: none; white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 16px; } .arq-pronto summary { flex-wrap: wrap; } .arq-pronto summary code { overflow-wrap: normal; }
+.entrada .slogan { text-wrap: balance; }
+.quem-ve li, .criar .entra li { align-items: start; } .quem-ve li > input, .criar .entra li > input { margin-top: 0; }
+/* páginas de leitura: um galho com ninhos entra pela esquerda e uma acácia nasce no chão, à direita */
+.pagina-solta, .aula-in { position: relative; }
+@media (min-width: 1340px) {
+  .pagina-solta::before, .aula-in::before { content: ""; position: absolute; left: calc(50% - 50vw); top: 96px; width: 268px; height: 260px; background: url(../img/beira.webp) right top / 268px auto no-repeat; pointer-events: none; }
+  .pagina-solta::after, .aula-in::after { content: ""; position: absolute; right: calc(50% - 50vw + 28px); bottom: -114px; width: 210px; height: 180px; background: url(../img/acacia.webp) center bottom / contain no-repeat; pointer-events: none; }
+}
+@media (max-width: 760px) {
+  .foco-pende .foco-ninho { width: 42px; height: 56px; } .foco-toco { width: 50px; height: 23px; top: -16px; }
+  .commit, .forma, .integra { border: 0; border-image: none; border-radius: 12px; padding: 12px; } .mesa-tampo { padding: 10px 8px 12px; }
+}
+@media print { .pagina-solta::before, .aula-in::before, .pagina-solta::after, .aula-in::after { display: none; } }
+.arq-pronto .acoes { margin: 6px 0 12px; } @media (max-width: 760px) { .arq-pronto .cod { font-size: .78rem; } }

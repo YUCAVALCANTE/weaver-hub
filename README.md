@@ -53,6 +53,7 @@ npm install --no-save playwright@1.66.0 axe-core@4
 node testes/repo.test.mjs                                    # regras do simulador
 node testes/solucoes.test.mjs                                # toda mesa e todo texto têm solução, nas duas línguas
 node testes/respostas.test.mjs                               # respostas boas passam e fracas não, nas duas línguas
+node testes/pacote.test.mjs                                  # monta o pacote do projeto e roda o conferidor de links
 node testes/jogo.mjs http://localhost:8765/                  # joga as 40 missões, o projeto e o certificado
 node testes/conta.mjs http://localhost:8765/                 # conta, com o Supabase simulado
 node testes/acessibilidade.mjs http://localhost:8765/        # axe em todas as telas

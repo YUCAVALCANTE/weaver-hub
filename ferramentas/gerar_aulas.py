@@ -111,7 +111,7 @@ def pagina_mundo(C, m):
         blocos.append(f'''    <section class="folha capitulo" aria-labelledby="c{k}">
       <p class="kicker">Missão {n}.{k + 1}</p>
       <h2 id="c{k}">{rico(PT(mi["titulo"]))}</h2>
-      <p class="caso">{rico(PT(mi["abertura"]))}</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-{mi["quem"]}.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">{QUEM[mi["quem"]]}</p><p>{rico(PT(mi["abertura"]))}</p></div></div>
       <h3>A ideia</h3>
       <p>{rico(PT(mi["ideia"]))}</p>
       {f'<h3>Palavras novas</h3>{chr(10)}        <dl class="aula-termos">{chr(10)}{ts}{chr(10)}        </dl>' if ts else ""}
@@ -138,6 +138,9 @@ def pagina_mundo(C, m):
   <nav class="vizinhos" aria-label="Outros mundos">{ant} {prox}</nav>
 </main>
 ''' + RODAPE
+
+
+QUEM = {"weaver": "Weaver, tecelão", "chico": "Chico, tico-tico", "jao": "Mestre Jão, joão-de-barro"}   # como em js/jogo/ui.js
 
 
 def pagina_indice(C):

@@ -1,97 +1,49 @@
-# Auditoria de UI e UX do Weaver.hub
+# Auditoria de UI, UX e conteúdo do Weaver.hub
 
-23/12/2026. Antes de publicar, o jogo montado passou por um crítico de arte e UX que viu **só as capturas** (computador 1440 × 900 e iPhone 13: início, volume aberto, abertura de missão, pergunta e acerto) e a linha de arte do GDD ("Arquivo vivo, mapas de conhecimento; verde profundo e ocre"), sem a explicação de quem fez. A regra: reprovou, refaz e passa de novo.
+23 e 24/12/2026. Antes de publicar, o jogo montado passou por dois revisores que não participaram da construção:
+
+- **Crítico de arte e tela**: vê só as capturas (computador 1440 × 900, tela larga e celular de 390 px), a régua de arte aprovada e a técnica do GDD (stop motion de palha, fibras e barro).
+- **Especialista em GitHub e ensino**: lê só o conteúdo (missões, gabaritos, critérios das respostas livres, projeto final e o pacote que a pessoa baixa) e confere com a documentação oficial do GitHub.
+
+A regra: tudo o que apontam se corrige, inclusive o que chamam de leve ou opcional, e a versão corrigida é conferida de novo.
 
 ## Rodadas
 
-**1ª rodada: reprovado.**
-- Missões no PC pareciam formulário: cartões soltos sobre o feltro e a elefanta flutuando, sem chão.
-- No celular, a barra de botões escondia conteúdo, a marca saía cortada ("Elephant.go") e uma lombada quebrava como "Ownershi/p".
-- A orelha da elefanta era pequena demais para um elefante-da-savana, e ela tinha uma pose só.
+| Rodada | Arte e tela | Conteúdo |
+|---|---|---|
+| 1ª | Reprovado, 38 pontos | Pronto com correções |
+| 2ª | Reprovado por pouco, 27 pontos | Pronto com correções, 28 pontos |
+| 3ª | Reprovado por pouco, 22 pontos | Pronto com correções, 40 pontos |
+| 4ª | Aprovado com retoques, 13 pontos | Pronto com correções, 27 pontos, nenhum grave |
+| 5ª | Aprovado com retoques, 12 pontos | Pronto com correções, 17 pontos; gabaritos, links e pacote sem erro |
 
-O que foi refeito:
-- Orelha em leque, cobrindo o ombro.
-- Nova pose alegre: a tromba se ergue no acerto.
-- Pergunta numa pasta de couro com filete dourado.
-- Barra de botões encostada no fim real da tela.
-- Rolagem até o retorno e a Elephant no celular.
-- Lombadas sem quebrar palavra.
-- Foco programático sem contorno amarelo.
-- Barra de progresso com trilho.
-- Volumes travados legíveis.
+## O que mudou por causa deles
 
-**2ª rodada: reprovado.** O início no PC já passou.
+**Arte e tela**
+- Tudo o que pende tem cordão que abraça o galho: ninhos do mapa, da capa, do 404, do certificado e do topo da missão.
+- Mesa, avisos, abas, listas e formulários viraram placas de barro e palha, em vez de cartões brancos.
+- Selos por ganhar são de barro cru, não uma versão apagada por filtro.
+- Mapa próprio para o celular, com o Weaver pousado no ninho da vez.
+- Fundo das lições sem árvore cortada pelo painel e sem capim atrás do Weaver.
+- Páginas de leitura (caderno, prática, selos, aulas) com galho, ninhos e acácia nas laterais.
 
-O que faltava:
-- A moldura dourada fixa riscava o conteúdo ao rolar.
-- Os retratos da hipopótamo não se reconheciam.
-- O livro aberto não tinha a cor do volume.
-- Os botões de certeza pareciam de formulário.
+**Conteúdo**
+- Exercícios novos: criar o repositório, organizar issues com etiqueta, responsável e marco, e completar o `CODEOWNERS`.
+- Critérios das respostas livres aceitam muitos jeitos certos de escrever e recusam os fracos. São 200 respostas de exemplo em `testes/respostas.test.mjs`; quando alguém contar que uma boa foi recusada, ela entra lá.
+- O pacote do projeto final é montado e testado nas duas línguas (`testes/pacote.test.mjs`), e a primeira issue fica por resolver, para a pessoa praticar.
+- "Já sei um pouco" pergunta os assuntos centrais de cada galho e diz o que rever.
+- Caminhos no GitHub de verdade revisados na documentação: editar pelo lápis, criar arquivo e pasta, **Propose changes**, **Submit review**.
 
-O que foi refeito:
-- Moldura acompanha a página inteira.
-- O livro aberto ganha a cor do volume.
-- "Ex libris" no lugar do ícone solto.
-- Certeza vira etiquetas de couro com ilhós.
-- Estante em armário 2 × 2 no PC.
-- Gavetas de alturas iguais no celular.
+## O que não deu para confirmar na documentação
 
-**3ª rodada: reprovado por pouco.**
-
-O que faltava:
-- Cabeçalhos da RACI quebrando no celular.
-- Retrato da hipopótamo.
-- Vazio na coluna da Elephant.
-
-O que foi refeito:
-- RACI em cartões no celular, com legenda em texto corrido.
-- A Dra. Celeste ganhou óculos de auditora dourados.
-- Retratos em 400 px.
-- Estante do Arquivo atrás da Elephant, que fica de pé sobre o piso de couro.
-- Cena do início com enquadramento fechado no celular.
-- Volume centrado na tela.
-
-**4ª rodada: reprovado.**
-
-O que faltava:
-- Uma etiqueta de livro aparecia entre as pernas da Elephant.
-- O alfinete do mapa cobria o "i" de "Financeiro".
-- Faltava contraste nos subtítulos dos volumes travados.
-
-O que foi refeito:
-- A estante atrás dela tem base de armário fechado.
-- O rótulo do mapa saiu de baixo do alfinete.
-- Os volumes travados perderam o filtro que escurecia o texto.
-- Vinheta dourada no sumário.
-- Degradê acima da barra de botões no celular.
-
-**5ª rodada: APROVADO**, com ressalvas.
-
-Atendidas antes do PR:
-- Selects da RACI no estilo do papel, com seta dourada.
-- A certeza fica marcada depois do acerto (ou sai, se a pessoa não escolheu).
-- A estante cobre a Elephant inteira, do rabo à tromba.
-
-Melhorias que tinham ficado para depois, FEITAS em 23/12 (o crítico reprovou duas rodadas e aprovou na terceira):
-- Retratos das falas: Elephant e Dra. Celeste de frente (ferramentas/arte/retratos.py); Rafa continua de perfil, mais de perto, porque ave de frente esconde o bico, que é o que identifica o calau.
-- Duas poses novas da Elephant: pensando (tromba enrolada no queixo, quando a pessoa erra) e segurando a ficha do caso (ao abrir cada missão).
-- Voltar no celular: "‹ Code Fauna" num botão com borda de ouro do tamanho do ✕; na estante, a 440 px ou menos, vira um círculo só com a seta.
-- O que o crítico pegou no caminho: anéis da tromba fora do contorno, cauda fora da estante (a imagem da estante encolhia pelo max-width), um risco solto sob o queixo (virou o lábio inferior), bilhete do caso atrás da estante em telas baixas (agora fica preso por cima) e o degradê do rodapé no celular, que sujava os cartões (trocado por sombra).
+Rótulos que dependem de entrar numa conta e podem mudar: "Password and authentication", "Details" ao lado do check, o selo "First-time contributor", "pages build and deployment" e "Keep my email addresses private". Nada na documentação os contradiz.
 
 ## Conferências de UX
 
-- Modelo Coral/Silk:
-  - a raiz abre o jogo;
-  - cena viva com o cartão "Começar a jornada" e o placar de XP, nível, dias seguidos e meta da semana;
-  - mapa com todos os mundos, os futuros travados;
-  - missão em tela focada, um passo por vez, barra de progresso e botão fixo embaixo;
-  - "Já sei um pouco" por ato;
-  - sons desligáveis.
-- "‹ Code Fauna" no topo de todas as telas, inclusive na missão, nas aulas e na ementa.
-- Erro nunca trava:
-  - cada alternativa explica por que está certa ou errada;
-  - duas dicas e depois "Ver o raciocínio";
-  - o retorno diz o que rever.
-- Sistema mostra onde a pessoa está: "Mundo 5 · Quality · 3/3 · passo 1 de 2", barra de progresso e sumário do volume com a situação de cada missão.
-- Textos fixos todos em PT e EN; privacidade e termos no rodapé.
-- Teste de ponta a ponta (`testes/jogo.mjs`) joga as 36 missões, o projeto final, a revisão, o "Já sei um pouco" e o certificado, em português, inglês e no celular: 59 verificações, 0 falhas.
+- A raiz abre o jogo: cena viva, continuar de onde parou, XP, nível, dias seguidos e meta da semana.
+- Missão em tela focada, um passo por vez, com barra de progresso, o ninho que vai sendo tecido e botões fixos embaixo.
+- "Verificar" fica apagado até haver resposta; quem apertar assim mesmo lê o que falta.
+- Erro nunca trava: o retorno diz o porquê, há dicas e, depois, um jeito de responder.
+- "‹ Code Fauna" no topo de todas as telas, inclusive nas aulas e na ementa.
+- Português e inglês em todo o jogo; sons desligáveis; "reduzir movimento" respeitado.
+- Testes no navegador: 40 missões, projeto final e certificado (`testes/jogo.mjs`), conta (`testes/conta.mjs`) e axe WCAG 2.2 AA em todas as telas, em três larguras e nas duas línguas (`testes/acessibilidade.mjs`), sem falhas.

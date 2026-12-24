@@ -73,6 +73,9 @@ for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"
 foto("galho", (-185, -60, 2100, 140), 2100, C.galho_palco("g"), 1.1)
 foto("galho-esq", (0, 0, 620, 90), 620, C.galho_esquerda("g"), 1.5)   # de onde pende o ninho grande, na página do mundo
 foto("laco", (-20, -22, 40, 46), 40, C.laco(0, 0, 14), 3)   # as voltas do cordão no galho, por cima do que pende dele
+foto("toco", (0, 0, 128, 60), 64, defs("o") + peca("o", "M100 -20 C98 8 84 20 58 24 C40 26 26 26 12 27 C2 28 2 44 12 44 C32 46 58 44 76 40 C106 34 124 14 126 -20Z", C.MA) + C.laco(54, 34, 11, .9), 3)   # o galho de onde pende o ninho do topo da missão
+foto("beira", (0, 0, 300, 290), 300, defs("e") + peca("e", "M-20 14 C60 26 150 34 262 34 C276 34 278 50 264 51 C160 56 60 62 -20 66Z", C.MA) + "".join(f'{defs(f"e{n}")}<g transform="translate({x} {y})  scale({q})">{C.ninho(f"e{n}", 4, n + 1)}</g>' + C.laco(x, a, t) for n, (x, a, t, y, q) in enumerate(((92, 42, 17, 92, .95), (206, 43, 11, 84, 1.1)))), 1.5)   # galho com ninhos ao lado das páginas de leitura
+foto("acacia", (-96, -160, 210, 180), 210, defs("a") + C.acacia_longe("a", 0, 0, 1), 1.5)
 foto("laco-alto", (-20, -35, 40, 74), 40, C.laco(0, 0, 27), 3)   # o mesmo, para o galho grosso do Weaver
 foto("estaca", (0, 0, 40, 90), 40, defs("t") + '<ellipse cx="20" cy="80" rx="17" ry="5" fill="#3a1c0a" opacity=".45" filter="url(#t-sombra)"/>' + peca("t", "M13 -10 H27 C28 30 27 60 28 78 C24 84 16 84 12 78 C13 60 12 30 13 -10Z", C.MA) + C.moita((9, 31), 84, 5, .55), 2)
 foto("trama", (24, 24, 144, 144), 144, C.trama(), 2, False)
@@ -84,7 +87,7 @@ SAVANA = defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW
 ACACIAS = "".join(C.acacia_longe("s", x, y, e) for x, y, e in ((262, 756, .72), (376, 768, .46), (500, 764, .4)))
 foto("savana", (0, 0, FW, FH), FW, SAVANA + ACACIAS + C.tufos(FW, 812, 860, 12, 5) + C.tufos(FW, 870, 990, 16, 8), 1, False, q=74)
 # nas lições o painel cobriria as árvores, e no celular o Weaver fica no meio da imagem: nada nasce ali
-foto("savana-licao", (0, 0, FW, FH), FW, SAVANA + C.tufos(FW, 812, 860, 12, 5, ((760, 1060, 700, 990),)) + C.tufos(FW, 870, 990, 16, 8, ((760, 1060, 700, 990),)), 1, False, q=74)
+foto("savana-licao", (0, 0, FW, FH), FW, SAVANA + C.tufos(FW, 812, 860, 12, 5, ((760, 1600, 700, 990),)) + C.tufos(FW, 870, 990, 16, 8, ((760, 1060, 700, 990),)), 1, False, q=74)
 foto("piso", (0, 40, 1440, 110), 1440, defs("h") + '<path d="M-30 49 C200 37 420 55 720 47 C1020 39 1240 55 1470 49 V190 H-30Z" fill="#6f3d1a"/>' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
 foto("chao", (0, 0, 1440, 220), 1440, defs("h") + '<linearGradient id="h-m" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="h-some" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220"><rect width="1440" height="220" fill="url(#h-m)"/></mask><g mask="url(#h-some)">' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V290 H-30Z", "#8f5328") + "</g>" + C.tufos(1440, 58, 78, 34, 3), 1.5)
 cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")

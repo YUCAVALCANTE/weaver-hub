@@ -17,7 +17,7 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar, ninho = false } =
     h('header', { class: 'foco-topo' },
       h('a', { class: 'voltar-cf', href: '/code-fauna/', 'aria-label': L('Voltar para a Code Fauna', 'Back to Code Fauna') }, h('span', { 'aria-hidden': 'true' }, '‹'), h('span', { class: 'vt', 'aria-hidden': 'true' }, ' Code Fauna')),
       h('span', { class: 'marca' }, 'Weaver', h('b', {}, '.hub')),
-      caixa, rotulo, ninhoEl,
+      caixa, rotulo, ninhoEl && h('span', { class: 'foco-pende' }, h('img', { class: 'foco-toco', src: 'img/toco.webp', alt: '', width: 64, height: 30 }), ninhoEl),
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à acácia', 'Close and go back to the acacia') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     h('div', { class: 'palco' }, corpo, lado),
     h('div', { class: 'piso' }, h('div', { class: 'piso-dentro' }, botoes))));

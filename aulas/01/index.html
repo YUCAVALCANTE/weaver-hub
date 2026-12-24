@@ -110,7 +110,7 @@
     <section class="folha capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 1.1</p>
       <h2 id="c0">guia_final_v3_AGORA_VAI</h2>
-      <p class="caso">Oi! Eu sou o Weaver, tecelão desta acácia. A colônia tem um guia do bairro, e ele mora em sete arquivos: <code class="curto">guia_final</code>, <code class="curto">guia_final2</code>, <code class="curto">guia_final_v3_AGORA_VAI</code>… Ontem o Chico imprimiu o errado.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>Oi! Eu sou o Weaver, tecelão desta acácia. A colônia tem um guia do bairro, e ele mora em sete arquivos: <code class="curto">guia_final</code>, <code class="curto">guia_final2</code>, <code class="curto">guia_final_v3_AGORA_VAI</code>… Ontem o Chico imprimiu o errado.</p></div></div>
       <h3>A ideia</h3>
       <p>Um <strong>repositório</strong> é uma pasta que se lembra de tudo. Em vez de copiar o arquivo a cada mudança, você guarda <strong>commits</strong>: fotos do projeto inteiro, com autor, data e uma mensagem dizendo o que mudou. O <strong>Git</strong> é a ferramenta que faz isso no computador; o <strong>GitHub</strong> é o lugar na internet onde o repositório fica para a equipe trabalhar junto.</p>
       <h3>Palavras novas</h3>
@@ -133,7 +133,7 @@
     <section class="folha capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 1.2</p>
       <h2 id="c1">O que cabe num commit</h2>
-      <p class="caso">Fui rápido, hein? Arrumei a horta, troquei o ramal do posto e mudei a cor do cartaz. Tudo num commit só, com a mensagem “ajustes”. O Mestre Jão olhou, suspirou e disse: “Chico, e se o ramal estiver errado?”.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-chico.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Chico, tico-tico</p><p>Fui rápido, hein? Arrumei a horta, troquei o ramal do posto e mudei a cor do cartaz. Tudo num commit só, com a mensagem “ajustes”. O Mestre Jão olhou, suspirou e disse: “Chico, e se o ramal estiver errado?”.</p></div></div>
       <h3>A ideia</h3>
       <p>Um bom commit guarda <strong>uma ideia só</strong>. Assim dá para ler, revisar e desfazer aquela ideia sem mexer nas outras. A <strong>mensagem</strong> completa a frase “se este commit entrar, ele vai…”: <em>corrigir o ramal do posto</em>. Se precisar de um “e também”, provavelmente são dois commits. O motivo, quando não é óbvio, vai no corpo da mensagem, depois de uma linha em branco.</p>
       <h3>Palavras novas</h3>
@@ -155,7 +155,7 @@
     <section class="folha capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 1.3</p>
       <h2 id="c2">O histórico como detetive</h2>
-      <p class="caso">Sou o Jão. Construo ninho de barro há muito tempo, e aprendi que parede torta tem história. O mapa do guia manda as pessoas pela ponte interditada. Antes de consertar, quero saber <strong>quando</strong> isso entrou e <strong>por quê</strong>. Nada de caça às bruxas: caça à causa.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-jao.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Mestre Jão, joão-de-barro</p><p>Sou o Jão. Construo ninho de barro há muito tempo, e aprendi que parede torta tem história. O mapa do guia manda as pessoas pela ponte interditada. Antes de consertar, quero saber <strong>quando</strong> isso entrou e <strong>por quê</strong>. Nada de caça às bruxas: caça à causa.</p></div></div>
       <h3>A ideia</h3>
       <p>Todo commit tem um identificador, o <strong>SHA</strong> (algo como <code class="curto">9f2c1ab</code>), e aponta para o commit anterior, o <strong>pai</strong> dele. Seguindo os pais, você volta no tempo. Duas perguntas resolvem quase tudo: “o que mudou neste arquivo?” (histórico do arquivo) e “de que commit veio <strong>esta linha</strong>?” (<strong>blame</strong>, que apesar do nome serve para achar contexto, não culpado).</p>
       <h3>Palavras novas</h3>
@@ -177,7 +177,7 @@
     <section class="folha capitulo" aria-labelledby="c3">
       <p class="kicker">Missão 1.4</p>
       <h2 id="c3">Voltar sem apagar</h2>
-      <p class="caso">A prefeitura confirmou: a ponte fica fechada o ano todo. O Chico quer apagar o commit do atalho, “para ninguém ver”. Só que duas pessoas já baixaram o repositório, e depois do atalho entrou uma melhoria boa, a do portão verde.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>A prefeitura confirmou: a ponte fica fechada o ano todo. O Chico quer apagar o commit do atalho, “para ninguém ver”. Só que duas pessoas já baixaram o repositório, e depois do atalho entrou uma melhoria boa, a do portão verde.</p></div></div>
       <h3>A ideia</h3>
       <p>Num histórico compartilhado, desfaz-se <strong>somando</strong>: o <strong>revert</strong> cria um commit novo que faz o contrário do antigo. O erro continua visível, o conserto também, e quem já tem uma cópia segue sem susto. Apagar ou reescrever commits que outras pessoas já têm deixa cada um com uma história diferente.</p>
       <h3>Palavras novas</h3>

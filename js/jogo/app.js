@@ -141,7 +141,7 @@ function arvore(projetoFeito) {
           h('h3', { id: `ato-${i + 1}`, class: 'galho-nome', style: lugar(GALHO[i], GALHO_C[i]) }, `${t('ato', { n: i + 1 })} · ${tx(a)}`),
           h('ul', {}, C.mundos.filter(m => m.ato === i + 1).map(ninho)))),
         prox ? h('img', { class: `nh-weaver${POUSO_C[prox - 1] ? '' : ' so-largo'}`, src: 'img/weaver.webp', alt: '', width: 292, height: 250, style: lugar(POUSO[prox - 1], POUSO_C[prox - 1] || [0, 0]) }) : null,
-        bicho('do-chico', dev ? '#/revisao' : null, t('revisao'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
+        bicho('do-chico', dev ? '#/revisao' : null, L('Revisão do dia', 'Daily review'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
         bicho('do-jao', projetoAberto ? '#/projeto' : null, t('projeto'), projetoFeito ? L('Aprovado', 'Passed') : projetoAberto ? t('projetoTx') : t('projetoTrava')))));
 }
 
@@ -215,7 +215,7 @@ function arquivoPronto([nome, texto]) {
     try { await navigator.clipboard.writeText(texto); anunciar(copiar.textContent = L('Copiado', 'Copied')); } catch { getSelection().selectAllChildren(pre); }
   } }, L('Copiar', 'Copy'));
   const pre = h('pre', { class: 'cod', tabindex: '0', 'aria-label': nome }, texto);
-  return h('details', { class: 'arq-pronto' }, h('summary', {}, L('Arquivo ', 'File '), h('code', {}, nome)), h('div', { class: 'acoes' }, copiar), h('div', { class: 'bloco-cod' }, pre));
+  return h('details', { class: 'arq-pronto' }, h('summary', {}, L('Arquivo ', 'File '), h('code', {}, nome.split('/').flatMap((p, i, a) => i < a.length - 1 ? [`${p}/`, h('wbr')] : [p]))), h('div', { class: 'acoes' }, copiar), h('div', { class: 'bloco-cod' }, pre));
 }
 function telaPratica(ato) {
   const conta = h('p', { class: 'pr-conta', role: 'status' });

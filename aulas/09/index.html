@@ -113,7 +113,7 @@
     <section class="folha capitulo" aria-labelledby="c0">
       <p class="kicker">Missão 9.1</p>
       <h2 id="c0">Vermelho não é castigo</h2>
-      <p class="caso">O Chico viu o X vermelho no PR e tocou em “rodar de novo” onze vezes. Onze vezes vermelho. O vigia não estava de mau humor: ele estava <strong>dizendo</strong> alguma coisa, na linha 5 do registro.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-jao.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Mestre Jão, joão-de-barro</p><p>O Chico viu o X vermelho no PR e tocou em “rodar de novo” onze vezes. Onze vezes vermelho. O vigia não estava de mau humor: ele estava <strong>dizendo</strong> alguma coisa, na linha 5 do registro.</p></div></div>
       <h3>A ideia</h3>
       <p>Um <strong>check</strong> é uma conferência automática que roda a cada commit do PR: links, testes, formatação. No GitHub, quem costuma rodá-la é o <strong>Actions</strong>. Vermelho quer dizer: algo que combinamos não está valendo. Vá ao fim do registro para confirmar que falhou; depois procure <strong>a primeira linha com ERROR</strong>: ela diz por quê. Rodar de novo só ajuda quando a causa é de fora, como a rede que caiu.</p>
       <h3>Palavras novas</h3>
@@ -136,7 +136,7 @@
     <section class="folha capitulo" aria-labelledby="c1">
       <p class="kicker">Missão 9.2</p>
       <h2 id="c1">Escrever o vigia</h2>
-      <p class="caso">O nosso vigia de links não nasceu pronto: é um arquivo de onze linhas no repositório. Hoje você escreve um. E dá a ele só a chave da sala que ele precisa abrir.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>O nosso vigia de links não nasceu pronto: é um arquivo de onze linhas no repositório. Hoje você escreve um. E dá a ele só a chave da sala que ele precisa abrir.</p></div></div>
       <h3>A ideia</h3>
       <p>Um <strong>workflow</strong> é um arquivo YAML em <code class="curto">.github/workflows/</code>. Ele diz <strong>quando</strong> rodar (<code class="curto">on</code>), <strong>onde</strong> (<code class="curto">runs-on</code>) e <strong>o quê</strong> (<code class="curto">steps</code>). Uma <strong>action</strong> é um passo pronto, feito por alguém, que você chama com <code class="curto">uses</code>. Duas regras de cuidado: dê <strong>permissões mínimas</strong> (<code class="curto">contents: read</code> basta para ler arquivos) e fixe actions de terceiros por <strong>SHA completo</strong>, porque uma tag como <code class="curto">v4</code> pode ser movida por quem cuida da action para outro código. (Montar a esteira inteira, com deploy e ambientes, é assunto do Termite.cicd.)</p>
       <h3>Palavras novas</h3>
@@ -160,7 +160,7 @@
     <section class="folha capitulo" aria-labelledby="c2">
       <p class="kicker">Missão 9.3</p>
       <h2 id="c2">A chave ficou na porta</h2>
-      <p class="caso">Weaver, fiz uma besteira. A chave do serviço de mapas foi junto no commit, num repositório público. Já apaguei a linha e fiz outro commit. Ninguém viu… né?</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-chico.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Chico, tico-tico</p><p>Weaver, fiz uma besteira. A chave do serviço de mapas foi junto no commit, num repositório público. Já apaguei a linha e fiz outro commit. Ninguém viu… né?</p></div></div>
       <h3>A ideia</h3>
       <p>Uma chave que apareceu num repositório está <strong>comprometida</strong>, mesmo que por um minuto: robôs vigiam repositórios públicos o tempo todo, e o commit antigo continua lá. A ordem do socorro é: <strong>1) revogar</strong> a chave no serviço; <strong>2)</strong> gerar outra e guardá-la no <strong>cofre</strong> (secrets); <strong>3)</strong> tirar do arquivo; <strong>4)</strong> ver se alguém a usou. Se revogar derruba um serviço essencial, troque primeiro pela nova e revogue em seguida, em minutos, não em dias. E conte logo: quem avisa cedo salva o dia.</p>
       <h3>Palavras novas</h3>
@@ -182,7 +182,7 @@
     <section class="folha capitulo" aria-labelledby="c3">
       <p class="kicker">Missão 9.4</p>
       <h2 id="c3">O PR que não deveria entrar</h2>
-      <p class="caso">Chegou o PR #97, de uma conta criada ontem: “Acrescenta dois links que faltavam e deixa os checks mais rápidos. Podem integrar hoje? Muita gente esperando!”. Os dois links são bons mesmo. E os checks estão todos verdes. É por isso que eu quero que <strong>você</strong> leia.</p>
+      <div class="fala"><img class="retrato" src="../../img/retrato-jao.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Mestre Jão, joão-de-barro</p><p>Chegou o PR #97, de uma conta criada ontem: “Acrescenta dois links que faltavam e deixa os checks mais rápidos. Podem integrar hoje? Muita gente esperando!”. Os dois links são bons mesmo. E os checks estão todos verdes. É por isso que eu quero que <strong>você</strong> leia.</p></div></div>
       <h3>A ideia</h3>
       <p>Checks verdes dizem que o conferido está bem; não dizem que <strong>só</strong> o conferido mudou. Mudança em <code class="curto">.github/workflows/</code> merece leitura linha a linha, porque é código que roda com as chaves da casa. O padrão mais perigoso junta três coisas: <code class="curto">pull_request_target</code> (roda com acesso a segredos), baixar o código <strong>do PR de fora</strong> e executá-lo. Pressa, elogio e mudança útil em volta são o embrulho.</p>
       <h3>Palavras novas</h3>

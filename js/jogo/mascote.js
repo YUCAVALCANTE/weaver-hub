@@ -4,6 +4,8 @@
 // Com "reduzir movimento" fica parado (as reações viram só uma troca de pose).
 import { h } from './ui.js';
 
+// as camadas são pedidas assim que o jogo abre, para o Weaver já estar no galho quando a missão aparecer
+['cauda', 'corpo', 'cabeca', 'cabeca-fio', 'cabeca-feliz', 'cabeca-pensa', 'palpebra', 'asa'].forEach(n => { new Image().src = `img/weaver-${n}.webp`; });
 const POSES = ['feliz', 'pensa', 'com-fio'];
 export function tecelaoVivo({ classe = '' } = {}) {
   const camada = n => h('img', { class: `tv-${n}`, src: `img/weaver-${n}.webp`, alt: '', width: 292, height: 250, decoding: 'async' });

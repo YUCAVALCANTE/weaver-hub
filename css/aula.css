@@ -4,7 +4,6 @@
 .aula-topo { margin-bottom: 26px; } .aula-topo h1 { font-size: clamp(2rem, 5vw, 3rem); } .aula-topo .sub { font-size: 1.1rem; }
 .aula-topo .btn { margin: 4px 14px 4px 0; }
 .capitulo { margin: 0 0 24px; } .capitulo { min-width: 0; } .capitulo h2 { font-size: 1.6rem; overflow-wrap: anywhere; } .capitulo h3 { font-size: 1.12rem; margin: 20px 0 6px; } .capitulo p { max-width: 68ch; margin: 0 0 10px; }
-.caso { background: #f8e8c4; border-radius: 16px; padding: 14px 18px; }
 .aula-termos { margin: 0; display: grid; gap: 10px; } .aula-termos dt { font-weight: 800; } .aula-termos dd { margin: 0; }
 .pratica { margin: 0; padding-left: 1.4em; } .pratica li { margin-bottom: 10px; max-width: 66ch; } .pratica li > strong:first-child { display: block; }
 .regra-aula { font: 600 1.15rem/1.5 var(--titulo); border-top: 2px dashed var(--fio); padding-top: 14px; margin-top: 18px !important; } .regra-aula span { color: var(--barro-e); }

@@ -146,7 +146,38 @@ const QUARTA = [
   ["projeto.decisao", "pt", true, "Edu, compreendo sua frustração, e a feira existe graças a você. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Vamos acompanhar a fila por um mês e voltar ao assunto."],
   ["projeto.decisao", "pt", false, "Edu, compreendo sua frustração, mas ela não faz sentido. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Na próxima feira medimos a fila."],
 ];
-for (const [onde, l, passa, v] of [...SEGUNDA, ...QUARTA]) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
+// Quinta leitura do especialista
+const QUINTA = [
+  ["m04d.3", "pt", true, "Tivemos de adiar o transporte, porque temos menos gente. Em 3 dias entregamos a programação e o mapa."],
+  ["m04d.3", "en", true, "In 3 days the schedule and the map will be ready. Transport is on hold because the team is smaller."],
+  ["m04d.3", "pt", false, "Em 3 dias entregamos a programação e o mapa. O transporte fica para depois porque a pessoa responsável está de licença."],
+  ["m04d.3", "pt", false, "Em 3 dias a programação, o mapa e o transporte estarão prontos, porque a equipe é boa."],
+  ["m05c.3", "pt", true, "Muda o horário da feira para 7h, como mostra a placa. Confira em feira.md.\n\nCloses #58"],
+  ["m10b.2", "pt", true, "# Oi, eu sou o Chico\n\nComecei este ano e gostaria de um primeiro trabalho com web.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["m10b.2", "en", true, "# Hi, I'm Chico\n\nI started this year. Open to a first web job.\n\n- [Guide](https://github.com/a/b): I drew the map\n- [Trails](https://github.com/c/d): I fixed a distance"],
+  ["m10b.2", "pt", false, "# Oi, eu sou o Chico\n\nTrabalho com web há 5 anos e procuro trabalho.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["m10b.2", "en", false, "# Hi, I'm Chico\n\nI have five years of experience and I'm looking for a web job.\n\n- [Guide](https://github.com/a/b): I drew the map\n- [Trails](https://github.com/c/d): I fixed a distance"],
+  ["m10a.2", "pt", true, "## O que quebra\n\n`mapa.md` agora é `docs/mapa.md`. Você precisa trocar os links do seu site.\n\n- Página de transporte."],
+  ["m10a.2", "pt", false, "## Atualizações\n\n`mapa.md` agora é `docs/mapa.md`.\n\n- Página de transporte."],
+  ["m09b.1", "pt", true, "on:\n  pull_request: # em toda proposta\npermissions:\n  contents: read\njobs:\n\n  links:\n    runs-on: ubuntu-latest # maquina\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n      - run: |\n          node scripts/links.mjs\n"],
+  ["m09b.1", "pt", true, "\"on\": pull_request\npermissions: { contents: read }\njobs:\n\n  links:\n    runs-on: ubuntu-latest # maquina\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n      - run: \"node ./scripts/links.mjs\"\n"],
+  ["m09b.1", "pt", false, "on: push\npermissions:\n  contents: read\njobs:\n\n  links:\n    runs-on: ubuntu-latest # maquina\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: write\njobs:\n\n  links:\n    runs-on: ubuntu-latest # maquina\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: read\njobs:\n\n  links:\n    runs-on: ubuntu-latest # maquina\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0\n      - run: echo node scripts/links.mjs\n"],
+  ["m07a.3", "en", true, "[Water map](https://mapas.example/aguas) by Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: only our streets are shown."],
+  ["m07a.3", "pt", false, "[Mapa das águas](https://mapas.example/aguas), Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sem alterações."],
+  ["m03d.3", "pt", true, "Montar cronograma da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["m03d.3", "pt", true, "Disponibilizar a programação da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["m03d.3", "pt", true, "Adiciona a programação da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
+  ["projeto.decisao", "pt", true, "Edu, compreendo sua frustração, e a feira existe graças a você. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Na próxima feira medimos a fila e a gente revê."],
+  ["m02b.2", "pt", true, "# Guia do bairro\n\n## O que é\n\nTelefones, feiras e caminhos para quem mora aqui.\n\n## Usando\n\nVeja o [mapa do bairro](docs/mapa.md).\n\n![Praça com barracas de feira](img/praca.jpg)\n\n## Como ajudar\n\nAbra uma issue contando o que falta."],
+  ["m10c.3", "pt", true, "Os links quebravam no celular. O site só publica docs, por isso a página mudou para docs/feira.md. Copiar o arquivo criaria duas versões. Página nova, só em docs."],
+  ["m10c.3", "pt", false, "A página da feira mudou para docs/feira.md, então confira."],
+  ["m06d.3", "en", true, "Thanks both! Chico's 7 am opening stays and so does Bia's lake road note, as #80 confirms. Neither of you was wrong."],
+  ["m06c.1", "pt", true, "# Feira\n\nSábado, 07h às 13h, com música.\nEntrada gratuita.\n"],
+  ["projeto.issue", "pt", true, "Quem abre o site não descobre o dia da feira. Duas famílias perderam a viagem no sábado.\n\n- [ ] A página inicial informa o primeiro domingo, 9h, galpão\n- [ ] A página avisa da rampa"],
+];
+for (const [onde, l, passa, v] of [...SEGUNDA, ...QUARTA, ...QUINTA]) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
 
 let n = 0; const erros = [];
 for (const [onde, linguas] of Object.entries(CASOS)) for (const [l, { sim = [], nao = [] }] of Object.entries(linguas)) {
