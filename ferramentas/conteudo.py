@@ -84,9 +84,9 @@ def classificar(enunciado, categorias, itens, explica, *pistas, ctx=None, apoio=
     return _base("classificar", enunciado, explica, pistas, ctx, apoio=apoio,
                  categorias=[{"id": i, "nome": n} for i, n in categorias.items()], itens=[{"texto": t, "cat": c} for t, c in itens])
 
-def ordenar(enunciado, itens, explica, *pistas, ctx=None, apoio=None):
-    """itens já na ordem certa; o jogo embaralha"""
-    return _base("ordenar", enunciado, explica, pistas, ctx, apoio=apoio, itens=itens)
+def ordenar(enunciado, itens, explica, *pistas, ctx=None, apoio=None, livres=None):
+    """itens já na ordem certa; o jogo embaralha. livres = posições vizinhas que valem em qualquer ordem entre si, ex.: [3, 4]"""
+    return _base("ordenar", enunciado, explica, pistas, ctx, apoio=apoio, itens=itens, livres=livres)
 
 def numero(enunciado, resposta, explica, *pistas, ctx=None, unidade=None, rotulo=None, erro=None, apoio=None):
     return _base("numero", enunciado, explica, pistas, ctx, apoio=apoio, resposta=resposta, unidade=unidade, tolerancia=0.01, rotulo=rotulo, dicaErro=erro)
@@ -101,12 +101,31 @@ def lacunas(enunciado, codigo, buracos, explica, *pistas, arq=None, ctx=None, ap
         saida[k] = {"rot": rot, "ops": o, "certa": alvo, "porque": porque}
     return _base("lacunas", enunciado, explica, pistas, ctx, apoio=apoio, codigo=codigo.strip("\n"), buracos=saida, arq=arq)
 
+# exemplo curto que aparece apagado no campo vazio: sempre de outro assunto, para mostrar a forma sem dar a resposta
+EXEMPLOS = {
+    "Mensagem do commit": "Exemplo: Troca a foto da capa ‖ Example: Replace the cover photo",
+    "Arquivo .gitignore": "Um arquivo, pasta ou padrão por linha ‖ One file, folder or pattern per line",
+    "Título na primeira linha": "Exemplo: Letra pequena demais no cartaz ‖ Example: Poster text is too small",
+    "Recado": "Exemplo: Bom dia! O cartaz fica pronto na quinta. ‖ Example: Good morning! The poster will be ready on Thursday.",
+    "Descrição da issue": "Exemplo: A letra do cartaz some à noite… ‖ Example: The poster text disappears at night…",
+    "Descrição": "Exemplo: Aumenta a letra do cartaz, porque… ‖ Example: Makes the poster text bigger, because…",
+    "Seu comentário": "Exemplo: Essa cor some no sol, porque… ‖ Example: This colour fades in the sun, because…",
+    "Comentário": "Exemplo: Ficou a letra maior, porque… ‖ Example: We kept the bigger text, because…",
+    "Crédito": "Exemplo: “Flor do campo”, foto de… ‖ Example: “Field flower”, photo by…",
+    "Notas da versão": "Exemplo: ## Cartaz 1.1 ‖ Example: ## Poster 1.1",
+    "README.md do perfil": "Exemplo: # Oi, eu sou a Lia ‖ Example: # Hi, I'm Lia",
+    "Registro de decisão": "Exemplo: # Um cartaz por rua ‖ Example: # One poster per street",
+    "Sua resposta": "Exemplo: Oi, Edu! Obrigado por escrever. ‖ Example: Hi, Edu! Thanks for writing.",
+    "README.md": "Exemplo: # Cartazes da rua ‖ Example: # Street posters",
+}
 def texto(enunciado, criterios, solucao, explica, *pistas, inicio="", modo="puro", linhas=None, rotulo=None, ctx=None, apoio=None):
     """criterios = [(rótulo, regex | [regex] | ('nao', regex) | ('linha', n), porquê)]. modo: puro, md ou conflito.
     solucao vai para os testes e, nas missões, aparece como modelo depois da última dica."""
     cs = []
-    for rot, rx, porque in criterios:
+    for rot, rx, porque, *critico in criterios:   # um quarto valor verdadeiro marca falha crítica (projeto final)
         c = {"rot": rot, "porque": porque}
+        if critico and critico[0]:
+            c["critico"] = True
         if isinstance(rx, tuple) and rx[0] == "linha":
             c["linhas"] = rx[1]
         elif isinstance(rx, tuple) and rx[0] == "titulo":   # vale só para a primeira linha
@@ -118,7 +137,9 @@ def texto(enunciado, criterios, solucao, explica, *pistas, inicio="", modo="puro
         else:
             c["rx"] = rx if isinstance(rx, list) else [rx]
         cs.append(c)
-    return _base("texto", enunciado, explica, pistas, ctx, apoio=apoio, criterios=cs, inicio=inicio, modo=modo, linhas=linhas, rotulo=rotulo, modelo=solucao, _solucao=solucao)
+    exemplo = None if inicio else next((v for k, v in EXEMPLOS.items() if (rotulo or "").startswith(k)), None)
+    assert inicio or exemplo, "campo de texto sem começo e sem exemplo: " + str(rotulo)
+    return _base("texto", enunciado, explica, pistas, ctx, apoio=apoio, exemplo=exemplo, criterios=cs, inicio=inicio, modo=modo, linhas=linhas, rotulo=rotulo, modelo=solucao, _solucao=solucao)
 
 def revisar(enunciado, arquivos, problemas, explica, *pistas, ctx=None, apoio=None):
     """arquivos = [(nome, antes, depois)]; problemas = [(arquivo, trecho da linha, porquê, pista)]"""

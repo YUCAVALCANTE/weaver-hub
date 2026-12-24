@@ -61,40 +61,59 @@ def folhas(k, x, y, w, sd):
     for dx, dy, e, c in ((0, 0, 1, '#5f7a32'), (-w*.12, -20, .8, '#6f8a3a'), (w*.16, -34, .62, '#7f9a44')):
         a = w*e/2; s += f'<g transform="translate({x+dx:.0f} {y+dy:.0f})">' + peca(k, f'M{-a:.0f} 14 C{-a*.9:.0f} -28 {-a*.4:.0f} -46 0 -44 C{a*.4:.0f} -42 {a*.9:.0f} -26 {a:.0f} 10 C{a:.0f} 24 {a*.9:.0f} 32 {a*.8:.0f} 33 C{a*.3:.0f} 38 {-a*.4:.0f} 38 {-a*.85:.0f} 34 C{-a*.98:.0f} 32 {-a:.0f} 26 {-a:.0f} 14Z', c) + '</g>'
     return s + palha(lambda i, r: f'M{r.uniform(x-w*.42, x+w*.42):.0f} {r.uniform(y-30, y+22):.0f} l{r.uniform(-12, 12):.0f} {r.uniform(-7, 7):.0f}', int(w/16), ['#9ab858', '#4e6828', '#b6cf6a'], (2.4, 3.6), sd, .85)
-def tufos(W, y0, y1, n, sd=6):
-    R = random.Random(sd)
-    return ''.join(palha(lambda j, r, x=x, y=y: f'M{x:.0f} {y:.0f} q{r.uniform(-8, 8):.0f} -{r.uniform(14, 26):.0f} {r.uniform(-14, 14):.0f} -{r.uniform(22, 40):.0f}', 5, PALHA, (2, 3), int(x+y)) for x, y in ((R.uniform(16, W-16), R.uniform(y0, y1)) for _ in range(n)))
+def tufos(W, y0, y1, n, sd=6, fora=()):
+    """fora: caixas (x0, x1, y0, y1) onde fica uma placa e não pode nascer capim"""
+    R = random.Random(sd); pts = [(R.uniform(16, W-16), R.uniform(y0, y1)) for _ in range(n)]
+    pts = [(x, y) for x, y in pts if not any(a - 20 < x < b + 20 and c < y < d + 60 for a, b, c, d in fora)]
+    return ''.join(palha(lambda j, r, x=x, y=y: f'M{x:.0f} {y:.0f} q{r.uniform(-8, 8):.0f} -{r.uniform(14, 26):.0f} {r.uniform(-14, 14):.0f} -{r.uniform(22, 40):.0f}', 5, PALHA, (2, 3), int(x+y)) for x, y in pts)
+def moita(xs, y, sd=80, e=1.0):
+    return ''.join(palha(lambda j, r, x=x: f'M{x + r.uniform(-7, 7):.0f} {y + r.uniform(-3, 4):.0f} q{r.uniform(-7, 7):.0f} -{r.uniform(9, 16)*e:.0f} {r.uniform(-13, 13):.0f} -{r.uniform(16, 32)*e:.0f}', 7, PALHA, (2, 3), sd + n) for n, x in enumerate(xs))
 def ceu(k, W, H, a='#f8e0b0', b='#efc08a'):
     return f'<linearGradient id="{k}-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><rect width="{W}" height="{H}" fill="url(#{k}-g)"/>'
 def morros(k, W, H, chao):
     return peca(k, f'M-20 {chao-50} C{W*.2:.0f} {chao-96} {W*.4:.0f} {chao-54} {W*.62:.0f} {chao-76} C{W*.8:.0f} {chao-94} {W*.9:.0f} {chao-70} {W+20} {chao-60} V{H+20} H-20Z', '#d89a62') + peca(k, f'M-20 {chao+6} C{W*.25:.0f} {chao-24} {W*.5:.0f} {chao+10} {W*.7:.0f} {chao-6} C{W*.85:.0f} {chao-16} {W*.95:.0f} {chao} {W+20} {chao} V{H+20} H-20Z', '#b9743f')
-def liga(x, y0, y1):
-    return l(f'M{x} {y0} C{x+3} {(y0+y1)/2} {x-3} {(y0+y1)/2} {x} {y1}', '#8a5a20', 6) + l(f'M{x} {y0} C{x-3} {(y0+y1)/2} {x+3} {(y0+y1)/2} {x} {y1}', '#e8c46a', 2.4)
+def laco(x, y, t=13, e=1.0):
+    """o cordão dá três voltas no galho (centro em x, y; meia espessura t) e fecha num nó embaixo, com a sombra de contato"""
+    s = f'<path d="M{x-13*e:.1f} {y-t+3:.1f} C{x-16*e:.1f} {y} {x-14*e:.1f} {y+t-2:.1f} {x-9*e:.1f} {y+t+1:.1f} H{x+15*e:.1f} C{x+18*e:.1f} {y+4} {x+17*e:.1f} {y-5} {x+13*e:.1f} {y-t+3:.1f}Z" fill="#2a1305" opacity=".42"/>'
+    for dx in (-8, 0, 8):
+        d = f'M{x+(dx-2)*e:.1f} {y-t-2:.1f} C{x+(dx-5)*e:.1f} {y-t*.3:.1f} {x+(dx+1)*e:.1f} {y+t*.5:.1f} {x+dx*.55*e:.1f} {y+t+3:.1f}'
+        s += l(d, '#7a4c18', 7.4*e) + l(d, '#d9ab4a', 4.8*e) + l(d, '#f6dc96', 1.3*e)
+    return s + ci(x, y+t+5*e, 6.6*e, '#7a4c18') + ci(x, y+t+4.4*e, 5*e, '#d9ab4a') + l(f'M{x-3*e:.1f} {y+t+3*e:.1f} q{3*e:.1f} {-2.6*e:.1f} {6*e:.1f} {.6*e:.1f}', '#f6dc96', 1.4*e)
+def acacia_longe(k, x, y, e):
+    """acácia pequena, na linha do horizonte"""
+    t = '<ellipse cx="4" cy="2" rx="62" ry="6" fill="#7a4420" opacity=".3"/>' + peca(k, 'M-22 4 C-8 0 -5 -14 -6 -44 C-14 -62 -34 -78 -56 -92 L-48 -98 C-28 -88 -10 -76 0 -62 C8 -80 24 -92 44 -100 L52 -94 C30 -82 12 -64 8 -40 C8 -14 12 0 26 4 C12 9 -8 9 -22 4Z', '#85552c')
+    for dx, dy, w, c in ((-30, -100, 128, '#7d8c44'), (40, -108, 120, '#8a9a4e'), (4, -124, 124, '#97a65a')):
+        t += peca(k, f'M{dx-w/2:.0f} {dy+8} C{dx-w*.42:.0f} {dy-16} {dx+w*.38:.0f} {dy-20} {dx+w/2:.0f} {dy+4} C{dx+w/2:.0f} {dy+18} {dx-w*.4:.0f} {dy+20} {dx-w/2:.0f} {dy+8}Z', c)
+    return f'<g transform="translate({x} {y}) scale({e})">{t}</g>'
+def liga(x, y0, y1, t=13):
+    return l(f'M{x} {y0} C{x+3} {(y0+y1)/2} {x-3} {(y0+y1)/2} {x} {y1}', '#8a5a20', 6) + l(f'M{x} {y0} C{x-3} {(y0+y1)/2} {x+3} {(y0+y1)/2} {x} {y1}', '#e8c46a', 2.4) + laco(x, y0, t)
 
 def mapa(k='wm'):
     W, H, chao = 1112, 1104, 914
-    f = defs(k) + ceu(k, W, H) + morros(k, W, H, chao) + tufos(W, chao+20, H-8, 30)
+    f = defs(k) + ceu(k, W, H) + morros(k, W, H, chao) + tufos(W, chao+20, H-8, 30, 6, ((295, 484, 985, 1070), (623, 812, 985, 1070)))
     f += peca(k, 'M140 266 C134 256 140 250 152 252 C270 264 410 266 500 330 C520 344 528 356 534 372 C530 330 530 200 540 104 H574 C584 200 584 330 580 372 C586 356 594 344 614 330 C704 266 842 264 960 252 C972 250 978 256 972 266 C852 292 730 300 640 372 C600 408 594 494 594 584 C594 604 600 614 616 612 C720 580 880 584 1044 570 C1058 568 1064 576 1056 586 C900 608 740 614 640 664 C600 688 596 784 600 844 C604 914 630 954 700 974 C668 988 632 982 606 976 C594 998 564 1004 554 980 C538 1002 512 998 500 976 C474 984 444 988 412 974 C482 954 508 914 512 844 C516 784 512 688 472 664 C372 614 212 608 56 586 C48 576 54 568 68 570 C232 584 392 580 496 612 C512 614 520 604 520 584 C520 494 514 408 474 372 C384 300 260 292 140 266Z', MA)
+    # as hastes sobem dos galhos e somem dentro da copa, que é desenhada por cima
+    f += ''.join(peca(k, d, MA) for d in ('M282 100 C290 180 316 240 344 284 L324 284 C296 240 272 190 264 100Z', 'M830 100 C822 180 796 240 768 284 L788 284 C816 240 840 190 848 100Z'))
     f += folhas(k, 290, 128, 560, 2) + folhas(k, 824, 124, 560, 3) + folhas(k, 556, 92, 620, 4)
-    f += ''.join(peca(k, d, MA) for d in ('M300 160 C310 200 330 240 350 276 L330 276 C308 240 292 200 284 162Z', 'M812 160 C802 200 782 240 762 280 L784 276 C806 240 820 200 828 162Z'))
+    f += moita((440, 484, 520, 606, 646, 680), 990, 31)
     P = [(190, 372), (360, 372), (752, 372), (922, 372), (92, 684), (248, 684), (404, 684), (710, 684), (866, 684), (1022, 684)]
     f += ''.join(liga(x, y0, y-78) for (x, y), y0 in zip(P, (266, 282, 282, 266, 584, 590, 600, 600, 590, 584)))
     return W, H, f, P
 def mapa_celular(k='wc'):
-    cw = 390; hs = [356, 356, 590, 590]; y0 = 190; ch = y0 + sum(hs) + 330; base = ch - 270
+    cw = 390; hs = [356, 356, 700, 700]; y0 = 190; ch = y0 + sum(hs) + 380; base = ch - 320
     g = defs(k) + ceu(k, cw, ch) + morros(k, cw, ch, base); Q, CA = [], []; y = y0; galhos = atras = cor = ''
     galhos += peca(k, f'M176 120 H214 C210 {ch*.4:.0f} 216 {ch*.7:.0f} 214 {base-60} C216 {base-20} 230 {base+4} 268 {base+20} C250 {base+32} 230 {base+28} 216 {base+24} C206 {base+42} 184 {base+42} 176 {base+26} C160 {base+32} 140 {base+32} 122 {base+20} C160 {base+4} 174 {base-20} 176 {base-60} C174 {ch*.7:.0f} 180 {ch*.4:.0f} 176 120Z', MA)
     for i, n in enumerate((2, 2, 3, 3)):
         b = y + 62; CA.append((195, y + 14))
         galhos += peca(k, f'M28 {b-4} C20 {b+2} 24 {b+10} 34 {b+10} C90 {b+16} 150 {b+16} 178 {b+42} H212 C240 {b+16} 300 {b+16} 356 {b+10} C366 {b+10} 370 {b+2} 362 {b-4} C300 {b+2} 240 {b} 208 {b+12} H182 C150 {b} 90 {b+2} 28 {b-4}Z', MA)
-        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+350)] if n == 3 else []); Q += pts
+        pts = [(100, b+110), (290, b+110)] + ([(290 if i == 2 else 100, b+460)] if n == 3 else []); Q += pts
         if n == 3:
-            d = f'M202 {b+290} C230 {b+258} 290 {b+250} 352 {b+246} C364 {b+246} 366 {b+256} 356 {b+259} C300 {b+266} 250 {b+280} 198 {b+334}Z'
+            d = f'M202 {b+396} C230 {b+366} 290 {b+358} 352 {b+354} C366 {b+354} 368 {b+370} 356 {b+373} C300 {b+378} 250 {b+394} 198 {b+446}Z'
             if i == 3: d = re.sub(r'(\d+) (\d+(?:\.\d+)?)', lambda m: f'{390-int(m[1])} {m[2]}', d)
             atras += peca(k, d, MA)
-        cor += ''.join(liga(q[0], b + 8 if q[1] < b+200 else b+256, q[1]-72) for q in pts)
+        cor += ''.join(liga(q[0], b + 6 if q[1] < b+200 else b+368, q[1]-72, 10) for q in pts)
         y += hs[i]
-    return cw, ch, g + atras + galhos + folhas(k, 195, 112, 380, 8) + cor + tufos(cw, base+40, ch-10, 14), Q, CA, base
+    return cw, ch, g + atras + galhos + folhas(k, 195, 112, 380, 8) + cor + moita((130, 160, 236, 262), base+36, 21) + tufos(cw, base+40, ch-10, 14, 6, ((12, 190, ch-75, ch), (200, 378, ch-75, ch))), Q, CA, base
 
 # ---------- palha e barro para a interface ----------
 def tranca(comp, larg=18, sd=1, cores=PALHA):
@@ -156,8 +175,14 @@ def arruma_cena(t):
     troca('M0 640 C200', 'M-40 640 C200'); troca('1400 556 1440 566 L1440 900 L0 900Z', '1400 556 1490 566 L1490 900 L-40 900Z')
     troca('M0 720 C260', 'M-40 720 C260'); troca('1220 700 1440 680 L1440 900 L0 900Z', '1220 700 1490 680 L1490 900 L-40 900Z')
     troca('M1150 900 C1146 800 1150 700 1140 620 C1120 560 1080 520 1010 500 L1018 482 C1090 500 1130 530 1150 570 C1150 510 1138 460 1110 420 L1128 410 C1160 456 1172 510 1168 570 C1190 520 1240 486 1310 470 L1314 488 C1250 504 1200 546 1186 610 C1180 700 1188 800 1196 900Z',
-          'M1150 900 C1146 800 1150 700 1140 630 C1112 572 1066 540 990 524 C974 521 976 504 992 506 C1062 514 1112 536 1142 568 C1144 520 1132 460 1110 420 L1140 410 C1166 456 1174 510 1172 562 C1206 526 1300 498 1398 492 C1414 491 1416 508 1400 511 C1310 524 1206 556 1188 630 C1180 700 1188 800 1196 900Z')
+          'M1108 778 C1128 764 1142 744 1145 714 C1147 690 1146 660 1140 630 C1112 572 1066 540 990 524 C974 521 976 504 992 506 C1062 514 1112 536 1142 568 C1144 520 1132 460 1110 420 L1140 410 C1166 456 1174 510 1172 562 C1206 526 1300 498 1398 492 C1414 491 1416 508 1400 511 C1310 524 1206 556 1188 630 C1181 668 1180 696 1184 718 C1188 744 1206 762 1244 772 C1224 780 1206 778 1193 774 C1187 794 1160 796 1150 786 C1138 794 1116 792 1108 778Z')
     troca('M1146 728 C1060 720 920 722 760 736 L758 752 C920 740 1060 738 1150 744Z', 'M1146 726 C1060 718 920 720 768 733 C750 735 751 753 769 752 C920 741 1060 739 1150 746Z')
     for a, x, y, e in (('translate(1050 468) scale(0.9)', 1052, -400, .74), ('translate(1240 466) scale(0.85)', 1284, 527, .84), ('translate(1350 456) scale(0.75)', 1350, 513, .7), ('translate(1150 486) scale(1.0)', 1220, 550, .66)):
         troca(a, f'translate({x} {y}) scale({e})')
-    return t
+    # a árvore distante da ementa dá lugar às mesmas acácias do resto do jogo, pousadas no morro
+    a = t.index('<g transform="translate(560 600) scale(0.5)" opacity=".55">'); b = t.index('<path d="M1108 778') ; b = t.rindex('<g', a, b)
+    t = t[:a] + acacia_longe('wc', 560, 618, .78) + acacia_longe('wc', 452, 626, .46) + t[b:]
+    # raízes que entram na terra: sombra de contato atrás do tronco, capim na frente, e os cordões dão a volta no galho
+    i = t.index('M1108 778'); i = t.rindex('<g', 0, i)
+    t = t[:i] + '<ellipse cx="1172" cy="776" rx="104" ry="13" fill="#3a1c0a" opacity=".45" filter="url(#wc-chao)"/>' + t[i:]
+    return '<defs><filter id="wc-chao" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>' + t + moita((1106, 1134, 1190, 1226), 784) + laco(1284, 519, 11, .8) + laco(1350, 505, 10, .7) + laco(1220, 541, 14, .7)

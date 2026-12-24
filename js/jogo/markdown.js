@@ -38,10 +38,10 @@ export function markdown(txt) {
     const t = l.match(/^(#{1,6})\s+(.*)$/);
     if (t) { out.push(titulo(t[1].length, emLinha(t[2]))); i++; continue; }
     if (/^(-{3,}|\*{3,})\s*$/.test(l)) { out.push(h('hr')); i++; continue; }
-    if (/^\s*([-*+]|\d+\.)\s+/.test(l)) {
-      const num = /^\s*\d+\./.test(l), itens = [];
-      while (i < ls.length && /^\s*([-*+]|\d+\.)\s+/.test(ls[i])) {
-        const c = ls[i].replace(/^\s*([-*+]|\d+\.)\s+/, ''), tk = c.match(/^\[([ xX])\]\s+(.*)$/);
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+      const num = /^\s*\d+[.)]/.test(l), itens = [];
+      while (i < ls.length && /^\s*([-*+]|\d+[.)])\s+/.test(ls[i])) {
+        const c = ls[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ''), tk = c.match(/^\[([ xX])\]\s+(.*)$/);
         itens.push(h('li', { class: tk ? 'md-tarefa' : null }, tk ? [h('span', { class: `md-caixa${tk[1] === ' ' ? '' : ' feita'}` }, tk[1] === ' ' ? L('a fazer', 'to do') : L('feito', 'done')), ' ', emLinha(tk[2])] : emLinha(c))); i++;
       }
       out.push(h(num ? 'ol' : 'ul', {}, itens)); continue;
@@ -54,7 +54,7 @@ export function markdown(txt) {
       out.push(h('table', {}, h('thead', {}, h('tr', {}, cab.map(c => h('th', { scope: 'col' }, emLinha(c))))), h('tbody', {}, corpo.map(r => h('tr', {}, r.map(c => h('td', {}, emLinha(c)))))))); continue;
     }
     const p = [];
-    while (i < ls.length && ls[i].trim() && !/^(#{1,6}\s|```|>|\s*([-*+]|\d+\.)\s|\|)/.test(ls[i])) p.push(ls[i++]);
+    while (i < ls.length && ls[i].trim() && !/^(#{1,6}\s|```|>|\s*([-*+]|\d+[.)])\s|\|)/.test(ls[i])) p.push(ls[i++]);
     if (!p.length) p.push(ls[i++]);
     out.push(h('p', {}, emLinha(p.join(' '))));
   }

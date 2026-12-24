@@ -216,6 +216,8 @@ Oferecer português brasileiro e inglês, com glossário bilíngue e termos téc
 
 Proposta: concluir as missões essenciais dos dez mundos e o projeto integrador com pelo menos 75% na rubrica, sem falhas críticas de segurança, honestidade da evidência ou validade conceitual. Permitir revisão e nova tentativa. O certificado é de conclusão do produto educacional, não acreditação profissional.
 
+**Como ficou no jogo —** Falha crítica de segurança: chave exposta que ainda funciona, celular de inscrito no site publicado ou telefone pessoal no README. Honestidade da evidência: antes do parecer, a pessoa confirma que as entregas são dela. Validade conceitual: nota mínima de 15 em 25 em cada critério, para que um assunto não compense outro.
+
 **Indicadores para validar o design —** Conclusão por mundo, mudança entre diagnóstico e desafio final, erros recorrentes e recuperação, uso de dicas, acessibilidade e abandono. Coletar apenas métricas necessárias, com opção de privacidade e sem rastreamento intrusivo.
 
 # 8. Escopo de desenvolvimento e validação

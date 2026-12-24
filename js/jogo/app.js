@@ -1,7 +1,7 @@
 // Weaver.hub: abertura do jogo, rotas e telas da acácia (início, ninho, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/pratica[/N]  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
-import { h, s, rico, anunciar, limpar, retrato } from './ui.js';
+import { h, laco, s, rico, anunciar, limpar, retrato } from './ui.js';
 import * as E from './estado.js';
 import { tecelaoVivo } from './mascote.js';
 import { icone, emblema } from './icones.js';
@@ -120,11 +120,11 @@ function telaInicio() {
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'faixa' }, placar, atalhos), arvore(projetoFeito), rodape()));
 }
 
-// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1104) e no do celular (img/mapa-celular.webp, 390 × 2412), em pixels do desenho.
+// Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1104) e no do celular (img/mapa-celular.webp, 390 × 2682), em pixels do desenho.
 const LUGAR = [[190, 294], [360, 294], [752, 294], [922, 294], [92, 606], [248, 606], [404, 606], [710, 606], [866, 606], [1022, 606]];
-const LUGAR_C = [[100, 290], [290, 290], [100, 646], [290, 646], [100, 1002], [290, 1002], [290, 1242], [100, 1592], [290, 1592], [100, 1832]];
-const GALHO = [[276, 224], [814, 224], [204, 554], [908, 554]], GALHO_C = [[195, 204], [195, 560], [195, 916], [195, 1506]];
-const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 11.04).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 24.12).toFixed(2)}%`;
+const LUGAR_C = [[100, 290], [290, 290], [100, 646], [290, 646], [100, 1002], [290, 1002], [290, 1352], [100, 1702], [290, 1702], [100, 2052]];
+const GALHO = [[276, 224], [814, 224], [204, 554], [908, 554]], GALHO_C = [[195, 204], [195, 560], [195, 916], [195, 1616]];
+const lugar = ([x, y], [a, b]) => `--x:${(x / 11.12).toFixed(2)}%;--y:${(y / 11.04).toFixed(2)}%;--cx:${(a / 3.9).toFixed(2)}%;--cy:${(b / 26.82).toFixed(2)}%`;
 
 function arvore(projetoFeito) {
   const dev = itensDevidos(C).length;
@@ -135,7 +135,7 @@ function arvore(projetoFeito) {
     h('h2', { id: 'arv-t' }, t('arvore')), h('p', { class: 'sub' }, t('arvoreTx')),
     h('div', { class: 'mapa' },
       h('div', { class: 'mapa-in' },
-        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2412 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1104, loading: 'lazy' })),
+        h('picture', {}, h('source', { media: '(max-width: 760px)', srcset: 'img/mapa-celular.webp', width: 390, height: 2682 }), h('img', { class: 'mapa-fundo', src: 'img/mapa.webp', alt: '', width: 1112, height: 1104, loading: 'lazy' })),
         C.atos.map((a, i) => h('section', { class: 'galho', 'aria-labelledby': `ato-${i + 1}` },
           h('h3', { id: `ato-${i + 1}`, class: 'galho-nome', style: lugar(GALHO[i], GALHO_C[i]) }, `${t('ato', { n: i + 1 })} · ${tx(a)}`),
           h('ul', {}, C.mundos.filter(m => m.ato === i + 1).map(ninho)))),
@@ -146,7 +146,7 @@ function arvore(projetoFeito) {
 
 // Onde o Weaver pousa ao lado do próximo ninho: a borda de cima do galho, nos dois desenhos
 const POUSO = [[160, 253], [407, 286], [705, 286], [945, 253], [80, 571], [312, 585], [455, 600], [657, 600], [795, 585], [1040, 571]];
-const POUSO_C = [[50, 250], [342, 250], [50, 606], [342, 606], [50, 962], [342, 962], null, [50, 1552], [342, 1552], null];
+const POUSO_C = [[50, 250], [342, 250], [50, 606], [342, 606], [50, 962], [342, 962], [345, 1313], [50, 1662], [342, 1662], [45, 2013]];
 const TRACO = { visto: ['M3 8.5 L6.5 12 L13 4.5'], fio: ['M2 11 C5 3 8 13 14 5'], cadeado: ['M4.8 7.5 V5.2 a3.2 3.2 0 0 1 6.4 0 V7.5', 'M3 7.5 H13 V14 H3Z'] };
 const SINAL = n => s('svg', { class: `sinal ${n}`, viewBox: '0 0 16 16', width: 16, height: 16, 'aria-hidden': 'true', focusable: 'false' }, TRACO[n].map(d => s('path', { d })));
 function ninho(m) {
@@ -169,7 +169,7 @@ function telaMundo(n) {
   limpar(raiz).append(h('div', { class: 'pagina-ninho' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('div', { class: 'pn-in' },
-      h('div', { class: 'pn-ninho', 'aria-hidden': 'true' }, h('img', { class: 'pn-galho', src: 'img/galho-esq.webp', alt: '', width: 620, height: 90 }), h('img', { src: `img/ninho-${f}${n % 2 ? '' : 'b'}.webp`, alt: '', width: 264, height: 352 }), emblema(m.icone)),
+      h('div', { class: 'pn-ninho', 'aria-hidden': 'true' }, h('img', { class: 'pn-galho', src: 'img/galho-esq.webp', alt: '', width: 620, height: 90 }), h('img', { src: `img/ninho-${f}${n % 2 ? '' : 'b'}.webp`, alt: '', width: 264, height: 352 }), laco(), emblema(m.icone)),
       h('section', { class: 'folha pn-sobre' },
         h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1])} · ${t('mundo', { n: m.numero })}`),
         h('h1', { tabindex: '-1' }, tx({ pt: m.nome_pt, en: m.nome }), h('small', {}, tx(m.tema))),
@@ -237,9 +237,9 @@ function telaConquistas() {
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'folha selos-pag' }, h('h1', { tabindex: '-1' }, t('conquistas')),
       h('p', { class: 'sub' }, L('Selos de barro por coisas que o jogo consegue ver você fazer. Não liberam nada: só celebram.', 'Clay seals for things the game can see you do. They unlock nothing: they just celebrate.')),
-      h('ul', { class: 'selos' }, lista.map(c => h('li', { class: c.ganha ? 'ganho' : '' }, selo(c, c.ganha),
+      h('ul', { class: 'selos' }, lista.map(c => h('li', { class: `${c.ganha ? 'ganho' : ''}${c.id === 'projeto' ? ' maior' : ''}` }, selo(c, c.ganha),
         h('p', { class: 'selo-nome' }, L(c.nome.pt, c.nome.en)), h('p', { class: 'small' }, L(c.desc.pt, c.desc.en)),
-        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : c.prog ? L(c.prog.pt, c.prog.en).replace('{a}', c.a).replace('{b}', c.b) : `${c.a}/${c.b}`)))))), rodape());
+        h('p', { class: 'selo-prog' }, c.ganha ? L('Ganho', 'Earned') : `${c.a}/${c.b}`)))))), rodape());
   raiz.querySelector('h1').focus();
 }
 

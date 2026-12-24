@@ -11,6 +11,17 @@ let serie = 0;
 const novoId = p => `${p}-m${++serie}`;
 
 // Resolve { pt, en } em qualquer profundidade: os arquivos da missão ficam no idioma de quem joga
+// exemplo curto e de outro assunto, apagado no campo grande vazio
+const EXEMPLO = {
+  ci: () => L('Exemplo: Posso cuidar disto até sexta.', 'Example: I can take care of this by Friday.'),
+  issC: () => L('Exemplo: A letra do cartaz some à noite…', 'Example: The poster text disappears at night…'),
+  prC: () => L('Exemplo: Aumenta a letra do cartaz, porque…', 'Example: Makes the poster text bigger, because…'),
+  coment: () => L('Exemplo: Essa cor some no sol, porque…', 'Example: This colour fades in the sun, because…'),
+  conv: () => L('Exemplo: Boa ideia, mudei a cor.', 'Example: Good idea, I changed the colour.'),
+  rev: () => L('Exemplo: Li tudo e testei no celular.', 'Example: I read it all and tested it on my phone.'),
+};
+const exemplo = chave => (EXEMPLO[chave.split('-')[0]] || (() => L('Escreva aqui…', 'Write here…')))();
+
 export function noIdioma(o) {
   if (Array.isArray(o)) return o.map(noIdioma);
   if (o && typeof o === 'object') { if ('pt' in o && 'en' in o) return tx(o); return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, noIdioma(v)])); }
@@ -49,6 +60,9 @@ const MOTIVOS = {
   imp_checks: () => L('Um check obrigatório está vermelho. Abra o check e leia o motivo.', 'A required check is red. Open the check and read why.'),
   imp_mudancas: () => L('Uma revisão pediu mudanças e ainda não foi respondida com uma aprovação.', 'A review requested changes and hasn\'t been followed by an approval yet.'),
   imp_aprovacao: () => L('Falta a aprovação de outra pessoa.', 'Someone else\'s approval is missing.'),
+  repoNome: () => L('Dê um nome ao repositório: letras sem acento, números, hífen, ponto ou sublinhado.', 'Name the repository: plain letters, numbers, hyphens, dots or underscores.'),
+  repoVisivel: () => L('Escolha quem pode ver: público ou privado.', 'Choose who can see it: public or private.'),
+  repoExiste: () => L('O repositório já foi criado.', 'The repository already exists.'),
   chaveAindaVale: () => L('Esta chave vazou e ainda funciona. Revogue primeiro; no cofre entra a nova.', 'This key leaked and still works. Revoke it first; the new one goes into the vault.'),
   semIndex: () => L('Não há index.html na raiz desta branch: o endereço do site mostraria um erro 404.', 'There is no index.html at the root of this branch: the site address would show a 404 error.'),
   versao: () => L('Use três números, como v1.2.0.', 'Use three numbers, like v1.2.0.'),
@@ -167,6 +181,7 @@ export function montarMesa(ex) {
     return r;
   }
   const campo = (chave, attrs, area = false) => {
+    if (area && !attrs?.placeholder) attrs = { ...attrs, placeholder: exemplo(chave) };
     const el = h(area ? 'textarea' : 'input', { type: area ? null : 'text', autocomplete: 'off', 'data-f': chave, ...attrs, oninput: e => { guardado[chave] = e.target.value; attrs?.aoDigitar?.(e.target.value); } });
     el.removeAttribute('aodigitar'); el.value = guardado[chave] ?? attrs?.valor ?? ''; el.removeAttribute('valor');
     return el;
@@ -261,12 +276,32 @@ export function montarMesa(ex) {
 
   // --- issues ---
   function painelIssues() {
-    return h('div', { class: 'p-iss' }, h('ul', { class: 'issues' }, R.issues.map(i => h('li', { class: i.aberta === false ? 'fechada' : '' }, h('details', {}, h('summary', {}, h('span', { class: 'iss-n' }, `#${i.n}`), ' ', h('b', {}, i.titulo), ' ', h('span', { class: 'etq' }, i.aberta === false ? (i.razao === 'naoPlanejada' ? L('fechada, não planejada', 'closed, not planned') : i.razao === 'duplicada' ? L(`fechada, duplicada${i.original ? ` da #${i.original}` : ''}`, `closed, duplicate${i.original ? ` of #${i.original}` : ''}`) : L('fechada', 'closed')) : L('aberta', 'open')), (i.rotulos || []).map(r => h('span', { class: 'etq rot' }, r))),
+    return h('div', { class: 'p-iss' }, h('ul', { class: 'issues' }, R.issues.map(i => h('li', { class: i.aberta === false ? 'fechada' : '' }, h('details', {}, h('summary', { 'data-k': `issue-${i.n}` }, h('span', { class: 'iss-n' }, `#${i.n}`), ' ', h('b', {}, i.titulo), ' ', h('span', { class: 'etq' }, i.aberta === false ? (i.razao === 'naoPlanejada' ? L('fechada, não planejada', 'closed, not planned') : i.razao === 'duplicada' ? L(`fechada, duplicada${i.original ? ` da #${i.original}` : ''}`, `closed, duplicate${i.original ? ` of #${i.original}` : ''}`) : L('fechada', 'closed')) : L('aberta', 'open')), (i.rotulos || []).map(r => h('span', { class: 'etq rot' }, r)), i.responsavel ? h('span', { class: 'etq' }, L('com ', 'with '), NOMES(i.responsavel)) : null, i.marco ? h('span', { class: 'etq' }, i.marco) : null),
       markdown(i.corpo || ''), (i.conversa || []).map(c => h('div', { class: 'coment' }, h('b', {}, NOMES(c.quem)), markdown(c.texto))),
+      pode.has('organizar') ? organizar(i) : null,
       pode.has('comentarIssue') ? h('div', { class: 'forma' }, caixa(L(`Comentar na #${i.n}`, `Comment on #${i.n}`), campo(`ci-${i.n}`, { rows: '5' }, true), novoId('ci')), h('div', { class: 'acoes' }, botao(L('Comentar', 'Comment'), () => fazer({ tipo: 'comentarIssue', n: i.n, texto: guardado[`ci-${i.n}`] || '' }, { depois: () => { guardado[`ci-${i.n}`] = ''; } }), 'barro', `eci-${i.n}`),
         pode.has('reabrirIssue') && i.aberta === false ? botao(L('Reabrir issue', 'Reopen issue'), () => fazer({ tipo: 'reabrirIssue', n: i.n }), 'palha', `ri-${i.n}`) : null)) : null,
       pode.has('fecharIssue') && i.aberta !== false ? h('div', { class: 'acoes' }, h('div', { class: 'campo linha' }, h('label', { for: `dup-${i.n}` }, L('Se for duplicada, a original é', 'If duplicate, the original is')), h('select', { id: `dup-${i.n}`, 'data-f': `dup-${i.n}`, onchange: e => { guardado[`dup-${i.n}`] = e.target.value; } }, h('option', { value: '' }, '…'), R.issues.filter(x => x.n !== i.n).map(x => h('option', { value: String(x.n), selected: guardado[`dup-${i.n}`] === String(x.n) }, `#${x.n}`)))), [['feita', L('Fechar como concluída', 'Close as completed')], ['naoPlanejada', L('Fechar como não planejada', 'Close as not planned')], ['duplicada', L('Fechar como duplicada', 'Close as duplicate')]].map(([z, r]) => botao(r, () => fazer({ tipo: 'fecharIssue', n: i.n, razao: z, ...(z === 'duplicada' ? { original: +guardado[`dup-${i.n}`] || null } : {}) }), 'palha', `fi-${i.n}-${z}`))) : null)))),
     pode.has('issue') ? h('section', { class: 'forma' }, h('p', { class: 'nota-tit' }, L('Nova issue', 'New issue')), caixa(L('Título', 'Title'), campo('issT', { maxlength: '120' }), novoId('it')), caixa(L('Descrição (Markdown)', 'Description (Markdown)'), campo('issC', { rows: '6' }, true), novoId('ic')), botao(L('Abrir issue', 'Open issue'), () => fazer({ tipo: 'issue', titulo: guardado.issT || '', corpo: guardado.issC || '' }, { depois: () => { guardado.issT = guardado.issC = ''; } }), 'barro')) : null);
+  }
+
+  // --- criar o repositório ---
+  function telaCriar() {
+    const q = novoId('vis'), lm = novoId('lm');
+    const op = (v, rot, d) => { const id = novoId('vs'), c = h('input', { type: 'radio', name: q, id, 'data-f': `vis-${v}`, onchange: () => { guardado.vis = v; } }); c.checked = guardado.vis === v; return h('li', {}, c, h('label', { for: id }, h('b', {}, rot), ' ', d)); };
+    const c = h('input', { type: 'checkbox', id: lm, 'data-f': 'leiame', onchange: () => { guardado.leiame = c.checked; } }); c.checked = !!guardado.leiame;
+    return h('section', { class: 'forma criar' }, h('p', { class: 'nota-tit' }, L('Novo repositório', 'New repository')),
+      caixa(L('Nome do repositório', 'Repository name'), campo('repoN', { maxlength: '60', autocapitalize: 'off', spellcheck: 'false' }), novoId('rp')),
+      h('fieldset', { class: 'quem-ve' }, h('legend', {}, L('Quem pode ver', 'Who can see it')), h('ul', { class: 'entra' }, op('pub', L('Público', 'Public'), L('Qualquer pessoa na internet lê. Você escolhe quem escreve.', 'Anyone on the internet can read. You choose who can write.')), op('priv', L('Privado', 'Private'), L('Só lê quem você convidar.', 'Only people you invite can read.')))),
+      h('ul', { class: 'entra' }, h('li', {}, c, h('label', { for: lm }, L('Criar com um README', 'Create with a README')))),
+      h('div', { class: 'acoes' }, botao(L('Criar repositório', 'Create repository'), () => fazer({ tipo: 'criarRepo', nome: guardado.repoN || '', publico: guardado.vis ? guardado.vis === 'pub' : null, leiame: !!guardado.leiame }), 'barro', 'criar-repo')));
+  }
+
+  // --- etiquetas, responsável e marco de uma issue ---
+  function organizar(i) {
+    const lista = (rot, chave, atual, ops, nome, fn) => { const id = novoId(chave); return h('div', { class: 'campo' }, h('label', { for: id }, rot), h('select', { id, 'data-f': `${chave}-${i.n}`, onchange: e => fn(e.target.value) }, h('option', { value: '' }, L('ninguém ou nenhum', 'none')), ops.map(o => h('option', { value: o, selected: o === atual }, nome(o))))); };
+    return h('div', { class: 'organiza' }, h('fieldset', {}, h('legend', {}, L(`Etiquetas da #${i.n}`, `Labels on #${i.n}`)), h('ul', { class: 'entra' }, R.etiquetas.map(e => { const id = novoId('et'), c = h('input', { type: 'checkbox', id, 'data-f': `et-${i.n}-${e}`, onchange: () => fazer({ tipo: 'etiquetar', n: i.n, rotulo: e, tirar: !c.checked }) }); c.checked = (i.rotulos || []).includes(e); return h('li', {}, c, h('label', { for: id }, e)); }))),
+      lista(L('Responsável', 'Assignee'), 'resp', i.responsavel, R.equipe, NOMES, v => fazer({ tipo: 'atribuir', n: i.n, quem: v || null })), lista(L('Marco', 'Milestone'), 'marco', i.marco, R.marcos, o => o, v => fazer({ tipo: 'marcar', n: i.n, marco: v || null })));
   }
 
   // --- pull requests ---
@@ -331,18 +366,19 @@ export function montarMesa(ex) {
   function pintar() {
     const ativo = raiz.contains(document.activeElement) ? document.activeElement.dataset?.f : null;
     const pos = ativo && 'selectionStart' in (document.activeElement || {}) ? document.activeElement.selectionStart : null;
-    const abertos = new Set([...raiz.querySelectorAll('details[open] > summary')].map(x => x.textContent));
+    const chave = x => x.dataset.k || x.textContent;
+    const abertos = new Set([...raiz.querySelectorAll('details[open] > summary')].map(chave));
     const tabs = h('div', { class: 'abas', role: 'tablist', 'aria-label': L('Partes do repositório', 'Parts of the repository') }, abas.map(a => h('button', { type: 'button', role: 'tab', id: `${idP}-${a}`, 'aria-selected': String(a === aba), 'aria-controls': idP, tabindex: a === aba ? '0' : '-1', 'data-f': `aba-${a}`, onclick: () => { aba = a; aviso = null; pintar(); }, onkeydown: e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); aba = abas[(abas.indexOf(aba) + d + abas.length) % abas.length]; aviso = null; pintar(); foco(`aba-${aba}`); } }, ABAS[a](), a === 'prs' && R.prs.filter(p => p.estado === 'aberto').length ? h('span', { class: 'conta-aba' }, ` ${R.prs.filter(p => p.estado === 'aberto').length}`) : null)));
-    raiz.replaceChildren(...[painelObjetivos(), R.ramos.main ? galhos(R) : null, h('div', { class: 'mesa-tampo' }, h('p', { class: 'repo-nome' }, `colonia/${R.nome}`), barraRamos(), tabs, aviso ? h('p', { class: 'mesa-aviso', role: 'alert' }, aviso.texto) : null,
+    raiz.replaceChildren(...[painelObjetivos(), R.ramos.main ? galhos(R) : null, !R.criado ? h('div', { class: 'mesa-tampo' }, aviso ? h('p', { class: 'mesa-aviso', role: 'alert' }, aviso.texto) : null, telaCriar()) : h('div', { class: 'mesa-tampo' }, h('p', { class: 'repo-nome' }, `colonia/${R.nome}`, pode.has('criarRepo') ? h('span', { class: 'etq' }, R.publico ? L('público', 'public') : L('privado', 'private')) : null), barraRamos(), tabs, aviso ? h('p', { class: 'mesa-aviso', role: 'alert' }, aviso.texto) : null,
       h('div', { class: 'mesa-painel', role: 'tabpanel', id: idP, 'aria-labelledby': `${idP}-${aba}` }, PAINEL[aba]())), fala.length ? h('ul', { class: 'colegas', 'aria-label': L('O que os colegas disseram', 'What colleagues said') }, fala.map(f => h('li', {}, h('b', {}, NOMES(f.quem)), ' ', f.texto))) : null, rodapeMesa()].filter(Boolean));
     if (travado) raiz.querySelectorAll('button:not([role=tab]), input, textarea, select').forEach(b => { b.disabled = true; });
-    raiz.querySelectorAll('details > summary').forEach(x => { if (abertos.has(x.textContent)) x.parentElement.open = true; });
+    raiz.querySelectorAll('details > summary').forEach(x => { if (abertos.has(chave(x))) x.parentElement.open = true; });
     if (ativo) { foco(ativo); const el = document.activeElement; if (pos != null && el?.dataset?.f === ativo) try { el.setSelectionRange(pos, pos); } catch { /* campo sem seleção */ } }
   }
   R_.reagir(R, eventos).forEach(x => fala.push(x));
   pintar();
   return {
-    el: raiz, focar: () => raiz.querySelector('[role=tab]'),
+    el: raiz, focar: () => raiz.querySelector('[role=tab], input'),
     // usado pelos testes (testes/ajudante.mjs) para jogar a solução anotada no conteúdo
     fazer, estado: () => R,
     conferir() {

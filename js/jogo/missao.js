@@ -1,5 +1,5 @@
 // Weaver.hub: uma missão inteira em tela focada.
-// Abertura (o caso e a ideia) → 3 etapas → caso novo (transferência) → regra e onde fica no GitHub → resultado.
+// Abertura (o caso e a ideia) → 3 ou 4 etapas → caso novo (transferência) → regra e onde fica no GitHub → resultado.
 import { t, tx, L, getLang } from './i18n.js';
 import { h, rico, fala, anunciar, limpar } from './ui.js';
 import * as E from './estado.js';

@@ -145,7 +145,7 @@ const TIPOS = {
     const sorte = () => { semente = (semente * 1103515245 + 12345) % 2147483648; return semente / 2147483648; };
     const ordem = ex.itens.map((_, i) => i);
     for (let i = n - 1; i > 0; i--) { const j = Math.floor(sorte() * (i + 1)); [ordem[i], ordem[j]] = [ordem[j], ordem[i]]; }
-    if (ordem.every((x, i) => x === i)) ordem.reverse();
+    if (ordem.every((x, i) => x === i || (ex.livres?.includes(x) && ex.livres.includes(i)))) ordem.reverse();
     const lista = h('ol', { class: 'ordenar' });
     let travado = false;
     const pintar = (foco) => {
@@ -172,7 +172,8 @@ const TIPOS = {
       el: h('div', {}, h('p', { class: 'instrucao' }, L('Use Subir e Descer até a ordem fazer sentido.', 'Use Up and Down until the order makes sense.')), lista),
       focar: () => lista.querySelector('button:not([disabled])'),
       conferir() {
-        const fora = ordem.filter((x, i) => x !== i).length;
+        const livre = i => ex.livres?.includes(i);
+        const fora = ordem.filter((x, i) => x !== i && !(livre(x) && livre(i))).length;
         if (!fora) return { ok: true };
         return { ok: false, quase: fora === 2, msg: L(`${fora} etapas fora do lugar.`, `${fora} steps out of place.`), detalhe: `fora ${fora}` };
       },
@@ -182,11 +183,13 @@ const TIPOS = {
   // código com lacunas: cada buraco é uma lista de opções
   lacunas(ex) {
     const sel = {};
-    const linhas = tx(ex.codigo).split('\n').map(l => h('span', { class: 'cod-l' }, l.split(/(\[\[\w+\]\])/).map(p => {
+    // dois ou mais espaços no meio da linha separam colunas (CODEOWNERS): a segunda fica alinhada, seja qual for a lacuna
+    const colunas = l => { const m = l.match(/^(\S.*?) {2,}(\S.*)$/); return m ? [m[1], m[2]] : [l]; };
+    const linhas = tx(ex.codigo).split('\n').map(l => h('span', { class: 'cod-l' }, colunas(l).map((parte, i, todas) => { const pedaco = parte.split(/(\[\[\w+\]\])/).map(p => {
       const m = p.match(/^\[\[(\w+)\]\]$/); if (!m) return p;
       const b = ex.buracos[m[1]];
-      return (sel[m[1]] = h('select', { class: 'lacuna', 'aria-label': tx(b.rot) }, h('option', { value: '' }, '…'), b.ops.map((o, i) => h('option', { value: String(i) }, tx(o)))));
-    }), '\n'));
+      return (sel[m[1]] = h('select', { class: 'lacuna', 'aria-label': tx(b.rot) }, h('option', { value: '' }, L('escolha', 'choose')), b.ops.map((o, i) => h('option', { value: String(i) }, tx(o)))));
+    }); return todas.length > 1 ? h('span', { class: `cod-c${i + 1}` }, pedaco) : h('span', {}, pedaco); }), '\n'));
     const ids = Object.keys(sel);
     return {
       el: h('div', { class: 'lacunas' }, h('p', { class: 'instrucao' }, L('Complete cada lacuna.', 'Fill in each blank.')), h('div', { class: 'bloco-cod' }, ex.arq ? h('p', { class: 'cod-arq' }, tx(ex.arq)) : null, h('div', { class: 'cod', role: 'group', tabindex: '0', 'aria-label': tx(ex.arq) || L('Texto com lacunas', 'Text with blanks') }, linhas))),
@@ -205,7 +208,7 @@ const TIPOS = {
   texto(ex) {
     const id = novoId('tx'), conf = ex.modo === 'conflito';
     const crit = ex.criterios.map(c => ({ ...c, li: h('li', {}, h('span', { class: 'obj-m', 'aria-hidden': 'true' }), h('span', { class: 'visualmente-oculto' }), rico(c.rot, 'span')) }));
-    const vale = (c, v) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(r => new RegExp(tx(r), c.caixa ? 'm' : 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
+    const vale = (c, bruto, v = bruto.replace(/’/g, "'")) => c.linhas ? v.split('\n')[0].length <= c.linhas && v.trim().length > 0 : c.rx.every(r => new RegExp(tx(r), c.caixa ? 'm' : 'im').test(c.linha1 ? v.trimStart().split('\n')[0] : v)) !== !!c.nao;
     let area, visor = null, corpo;
     const mudou = () => {
       crit.forEach(c => { const k = area.value.trim() !== '' && vale(c, area.value); c.li.className = k ? 'feito' : ''; c.li.children[1].textContent = k ? L('Feito: ', 'Done: ') : L('Falta: ', 'To do: '); });
@@ -213,7 +216,7 @@ const TIPOS = {
     };
     if (conf) { const e = editorConflito(tx(ex.inicio), id, () => mudou()); area = e.area; corpo = e.el; }
     else {
-      area = h('textarea', { id, class: 'editor', rows: String(ex.linhas || 8), spellcheck: 'false', autocapitalize: 'off', oninput: mudou });
+      area = h('textarea', { id, class: 'editor', rows: String(ex.linhas || 8), spellcheck: 'false', autocapitalize: 'off', placeholder: ex.exemplo ? tx(ex.exemplo) : null, oninput: mudou });
       area.value = tx(ex.inicio) || '';
       if (ex.modo === 'md') visor = h('div', { class: 'previa', tabindex: '0', role: 'region', 'aria-label': L('Prévia', 'Preview') });
       corpo = visor ? h('div', { class: 'dupla' }, area, h('div', { class: 'previa-cx' }, h('p', { class: 'nota-tit' }, L('Prévia', 'Preview')), visor)) : area;
@@ -230,7 +233,7 @@ const TIPOS = {
         return { ok: false, quase: fal.length === 1, porque: fal[0].porque, msg: L(`Falta: ${tx(fal[0].rot)}`, `Still to do: ${tx(fal[0].rot)}`), detalhe: `criterios ${fal.length}` };
       },
       // para o projeto final: quanto já está pronto, mesmo incompleto
-      parcial: () => ({ f: crit.filter(c => area.value.trim() && vale(c, area.value)).length / crit.length, itens: crit.map(c => ({ ok: !!area.value.trim() && vale(c, area.value), rot: c.rot, dica: c.porque })), texto: area.value }),
+      parcial: () => ({ f: crit.filter(c => area.value.trim() && vale(c, area.value)).length / crit.length, itens: crit.map(c => ({ ok: !!area.value.trim() && vale(c, area.value), rot: c.rot, dica: c.porque })), critico: crit.some(c => c.critico && !!area.value.trim() && !vale(c, area.value)), texto: area.value }),
       travar() { area.disabled = true; corpo.querySelectorAll('button').forEach(b => { b.disabled = true; }); },
     };
   },

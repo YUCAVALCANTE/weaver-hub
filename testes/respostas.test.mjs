@@ -7,7 +7,7 @@ const C = JSON.parse(fs.readFileSync(new URL('../conteudo/jogo.json', import.met
 const ex = onde => { const [a, b] = onde.split('.'); return a === 'projeto' ? C.projeto.entregas.find(e => e.id === b).exercicio : C.missoes[a].etapas[b - 1] || C.missoes[a].transf; };
 const CX = '\n\nPara os visitantes da festa.\n\n- [ ] Cada show tem nome e hora\n- [ ] Todos os links abrem\n- [ ] Diz o local de cada um\n\nFora do escopo: mapa';
 const CXE = '\n\nFor the visitors to the party.\n\n- [ ] Each show has a name and a time\n- [ ] Every link opens\n- [ ] Says the place of each one\n\nOut of scope: the map';
-const BIA = 'Co-authored-by: Bia Prado <bia-prado@users.noreply.github.com>';
+const BIA = 'Co-authored-by: Bia Prado <12345678+bia-prado@users.noreply.github.com>';
 const LINKS = '- [Guia do bairro](https://github.com/colonia/guia-do-bairro): fiz o mapa\n- [Trilhas da serra](https://github.com/serra/trilhas): corrigi uma distância';
 
 const CASOS = {
@@ -68,7 +68,7 @@ const SEGUNDA = [
   ["m03d.3", "pt", true, "Publicar a agenda da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
   ["m03d.3", "pt", false, "Programação bonita da festa\n\nPara visitantes.\n\n- [ ] Cada show tem hora e local\n- [ ] Ordem de horário certa\n- [ ] Link no README ok\n\nFora do escopo: ingressos"],
   ["m05c.3", "pt", true, "Corrige o horário de abertura da feira para 7h, conforme a placa.\n\nPara conferir, olhe a foto.\n\nFixes #58"],
-  ["m07c.1", "pt", true, "Traduz a trilha da mata\n\nCo-authored-by: Bia Prado <12345+bia-prado@users.noreply.github.com>"],
+  ["m07c.1", "pt", true, "Traduz a trilha da mata\n\nCo-authored-by: Bia Prado <12345678+bia-prado@users.noreply.github.com>"],
   ["projeto.readme", "pt", true, "# Ninho aberto\n\nFeira de trocas da vila, aberta a quem prefere trocar em vez de comprar.\n\n## Quando\nPrimeiro domingo, galpão\n\n## Ajudar\n[guia](CONTRIBUTING.md)\n\n## Licença\n[CC BY 4.0](LICENSE)"],
   ["projeto.readme", "en", true, "# Open nest\n\nA swap market where neighbours trade instead of buying.\n\n## When\nFirst Sunday, village shed\n\n## Help\n[guide](CONTRIBUTING.md)\n\n## Licence\n[CC BY 4.0](LICENSE)"],
   ["projeto.issue", "pt", true, "O site não informa o dia da feira. Dois vizinhos perderam a viagem.\nPrimeiro domingo, às 9 horas, galpão. Tem rampa.\n- [ ] Página com o dia e hora\n- [ ] Link no início"],
@@ -80,6 +80,45 @@ const SEGUNDA = [
   ["projeto.decisao", "pt", true, "Edu, obrigado por criar a feira. Ficaram duas peças: 31 votos a 9. Obrigado por reclamar aqui, no lugar certo. Vamos medir a fila na próxima feira."],
   ["projeto.decisao", "pt", true, "Edu, a sua preocupação com a fila é justa. Ficaram duas peças: 31 votos a 9. Vamos medir a fila na próxima feira."],
   ["projeto.decisao", "en", true, "Edu, your worry about the queue is valid. Two items stay: 31 votes to 9. We will measure the queue at the next market."],
+  // terceira leitura
+  ["m04d.3", "pt", false, "Em 3 dias, a programação e o mapa. O transporte fica para depois porque uma colega está com problemas de saúde."],
+  ["m04d.3", "en", false, "In 3 days the schedule and map. Transport comes later because a colleague is on medical leave."],
+  ["m04d.3", "pt", false, "Em 3 dias, o mapa, a programação e o transporte estarão todos prontos, porque a equipe reduzida correu."],
+  ["m04d.3", "pt", false, "Em 3 dias, o mapa e a programação. O transporte fica para depois. A equipe agradece."],
+  ["m04d.3", "en", false, "In 3 days the map and the schedule, as we promised. Transport comes later."],
+  ["m04d.3", "pt", true, "No sábado entregamos a programação e o mapa. O transporte fica para depois: menos gente esta semana."],
+  ["m06c.1", "pt", false, "# Feira\n\nSábado às 7h, com música.\n"],
+  ["m06c.1", "en", true, "# Market\n\nSaturday, 7 a.m. to 1 p.m., with music.\nFree entry.\n"],
+  ["m06c.T", "en", true, "# Camp list\n\n- Tent for 4\n- Water\n- Flashlight\n- Repellent\n"],
+  ["m06c.T", "pt", false, "- Barraca para 4\n- Lanterna\n- Repelente\n"],
+  ["m05c.3", "en", false, "Changes the market opening time to 7 am, as the sign says.\n\nCloses #58"],
+  ["m07c.1", "pt", false, "Traduz a trilha da mata\n\nCo-authored-by: Bia Prado <chico@users.noreply.github.com>"],
+  ["m01b.3", "pt", false, "Tira o horário de domingo da biblioteca\n\nAgora ela fica fechada nesse dia."],
+  ["m01b.3", "pt", true, "Cancela o horário de domingo da biblioteca\n\nO teto está sendo trocado até março."],
+  ["m01d.3", "pt", false, "prova/\n*.tmp\n.env\nREADME.md"],
+  ["m01d.3", "pt", false, "/*\nprova/\n*.tmp\n.env"],
+  ["m01d.3", "pt", true, "prova/\n*.tmp\n.env*"],
+  ["projeto.readme", "pt", false, "# Ninho aberto\n\nFeira de trocas aberta para toda a vila.\n\n## Quando\n\nPrimeiro domingo, galpão. Edu: 98888 0175\n\n## Ajudar\n\n[Como contribuir](CONTRIBUTING.md)\n\nLicença [CC BY 4.0](LICENSE)"],
+  ["projeto.issue", "en", true, "The site does not say when the market is. Two families came for nothing.\n\n- [ ] Home page says first Sunday, 9 am, shed\n- [ ] It mentions the ramp"],
+  ["projeto.issue", "en", true, "The site doesn’t show the market day. Two families came for nothing.\n\n- [ ] Home page says first Sunday, 9 am, shed\n- [ ] It mentions the ramp"],
+  ["projeto.issue", "pt", true, "O dia da feira não está no site. Duas famílias foram à toa.\n\n- [ ] Diz domingo às 9h no galpão\n- [ ] Avisa que tem rampa"],
+  ["projeto.decisao", "pt", true, "Edu, entendo. Ficaram duas peças: 31 votos a 9. Em janeiro a gente mede a fila e conversa de novo."],
+  ["projeto.decisao", "pt", true, "Edu, entendo. Ficaram duas peças: 31 votos a 9. Se a fila passar de 20 minutos, voltamos a uma peça."],
+  ["projeto.decisao", "en", true, "Edu, I see your point. Two items stay: 31 votes to 9. If the queue passes 20 minutes, we go back to one."],
+  ["m06d.3", "pt", true, "Agradeço aos dois! Ficaram as 7h e a rua do lago (#80). Nada se perdeu."],
+  ["m06d.3", "en", true, "I appreciate both PRs. We kept 7 am and the lake road (#80). Nothing was lost, and the page is better than before."],
+  ["m10c.3", "pt", true, "## Contexto\nOs links quebravam no celular.\n## Decisão\nA página passa a ser docs/feira.md.\n## Porquê\nO site só publica docs.\n## Alternativa\nCopiar o arquivo.\n## Agora\nPágina nova nasce em docs."],
+  ["m10a.2", "pt", true, "## O que quebra\n\n`mapa.md` virou `docs/mapa.md`. Use o endereço novo.\n\n- Página de transporte."],
+  ["m10a.2", "en", true, "## Breaking\n\n`mapa.md` is now `docs/mapa.md`. Replace the old link, or you get a 404 message.\n\n- Transport page."],
+  ["m02a.2", "en", true, "# Neighbourhood market\n\n1) Sign up\n2) Pick a stall\n\n+ towel\n+ change\n\n[Map](./mapa.md)"],
+  ["m10b.2", "pt", true, "# Oi, eu sou o Chico\n\nNão sou especialista: comecei este ano e procuro o primeiro trabalho com web.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["m09b.1", "pt", true, "on: [push, pull_request]\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", true, "on:\n  push:\n    branches: [main]\n  pull_request:\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", true, "on: pull_request\njobs:\n  links:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n    steps:\n      - name: Baixa\n        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - name: Confere\n        run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on:\n  pull_request:\n    types: [closed]\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on: pull_request_target\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n        run: node scripts/links.mjs\n"],
+  ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n  steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
 ];
 for (const [onde, l, passa, v] of SEGUNDA) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
 

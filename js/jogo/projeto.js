@@ -33,12 +33,28 @@ export function telaProjeto(C, raiz) {
   const F = abrirFoco(raiz, { rotuloFechar: L('Fechar o projeto', 'Close the project') });
   const vivo = tecelaoVivo({ classe: 'no-palco' });
   const balao = h('div', { class: 'balao', role: 'status' });
-  F.lado.append(h('div', { class: 'lado-base' }, balao, vivo.el));
+  F.lado.append(h('div', { class: 'caso-preso' }, h('p', { class: 'nota-tit' }, L('Para passar', 'To pass')),
+    h('dl', { class: 'nota-termos' }, P.criterios.map(c => h('div', {}, h('dt', {}, tx(c.nome)), h('dd', {}, L(`${c.pontos} pontos`, `${c.pontos} points`))))),
+    h('p', {}, L(`São ${P.minimo} de 100 no total, com pelo menos ${P.minimo_criterio} em cada parte.`, `You need ${P.minimo} out of 100 overall, with at least ${P.minimo_criterio} in each part.`))),
+    h('div', { class: 'lado-base' }, balao, vivo.el));
   const dizer = txt => limpar(balao).append(rico(txt));
   const antes = idsGanhas(C, E.estado());
   const largo = sim => F.corpo.parentElement.classList.toggle('larga', sim);
   const botao = (rot, cls, fn) => h('button', { type: 'button', class: `btn ${cls}`, onclick: fn }, rot);
   const focar = () => { F.corpo.querySelector('h1').focus({ preventScroll: true }); scrollTo({ top: 0 }); };
+
+  // ---------- honestidade da evidência: a pessoa confirma antes do parecer ----------
+  function caixaMinha() {
+    const c = h('input', { type: 'checkbox', id: 'proj-minhas' });
+    const aviso = h('p', { class: 'small', role: 'status' });
+    return h('div', { class: 'retorno aviso minhas' }, h('p', { class: 'retorno-tit' }, L('Antes do parecer', 'Before the report')), h('div', { class: 'minhas-l' }, c, h('label', { for: 'proj-minhas' }, L('As sete entregas são minhas: eu li, decidi e escrevi. O que aproveitei de outra pessoa ou de uma ferramenta, conferi e sei explicar.', 'The seven deliverables are mine: I read, decided and wrote them. Anything I took from someone else or from a tool, I checked and can explain.'))), aviso);
+  }
+  function verParecer() {
+    const c = F.corpo.querySelector('#proj-minhas');
+    if (c && !c.checked) { c.closest('.minhas').querySelector('[role=status]').textContent = L('Marque a confirmação para ver o parecer.', 'Tick the confirmation to see the report.'); c.focus(); return; }
+    if (c) { guardadas.minhas = true; E.salvar(); }
+    parecer();
+  }
 
   // ---------- a lista das entregas ----------
   function painel() {
@@ -55,7 +71,9 @@ export function telaProjeto(C, raiz) {
             h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(e.nome)), h('p', { class: 'cap-sit' }, r ? L(`Entregue: ${num(pontos(e, r))} de ${e.pontos} pontos`, `Handed in: ${pontos(e, r)} of ${e.pontos} points`) : L(`Vale ${e.pontos} pontos`, `Worth ${e.pontos} points`), r?.critico ? L(' · falha crítica', ' · critical failure') : '')),
             h('button', { type: 'button', class: `btn mini palha`, 'data-entrega': e.id, 'aria-label': `${r ? L('Refazer', 'Redo') : L('Fazer', 'Start')}: ${tx(e.nome)}`, onclick: () => entrega(i) }, r ? L('Refazer', 'Redo') : L('Fazer', 'Start'))); })))));
     dizer(a.completo ? L('Tudo entregue. Quer ver o parecer?', 'Everything is in. Want to see the report?') : a.entregues ? L(`Faltam ${P.entregas.length - a.entregues}. Pode fazer na ordem que quiser.`, `${P.entregas.length - a.entregues} to go. Do them in any order you like.`) : L('Eles pediram alguém para cuidar do projeto. É você.', 'They asked for someone to look after the project. That\'s you.'));
-    limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L(`Fazer a entrega ${prox + 1}`, `Do deliverable ${prox + 1}`) : L('Começar pela entrega 1', 'Start with deliverable 1'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', parecer));
+    const minha = prox < 0 && !guardadas.minhas ? caixaMinha() : null;
+    if (minha) F.corpo.append(minha);
+    limpar(F.botoes).append(prox >= 0 ? botao(a.entregues ? L(`Fazer a entrega ${prox + 1}`, `Do deliverable ${prox + 1}`) : L('Começar pela entrega 1', 'Start with deliverable 1'), 'barro', () => entrega(prox)) : botao(L('Ver o parecer', 'See the report'), 'barro', verParecer));
     focar();
   }
 
@@ -82,7 +100,7 @@ export function telaProjeto(C, raiz) {
       ev('resposta', { licao: 'projeto-final', exercicio: `projeto.${e.id}`, acertou: r.f === 1, detalhe: `${Math.round(r.f * 100)}%` });
       E.registrarAtividade(); E.salvar();
       r.f === 1 ? (som.certo(), vivo.reagir('feliz')) : som.palha();
-      avaliar(P, guardadas).completo ? parecer() : painel();
+      avaliar(P, guardadas).completo && guardadas.minhas ? parecer() : painel();
     }));
     focar();
   }
@@ -101,7 +119,7 @@ export function telaProjeto(C, raiz) {
     limpar(F.corpo).append(h('p', { class: 'kicker' }, t('projeto')),
       h('h1', { tabindex: '-1' }, a.aprovado ? L('O ninho está aberto', 'The nest is open') : L('Quase: ainda não dá para abrir', 'Almost: it can\'t open yet')),
       h('p', { class: 'fim-xp' }, L(`${a.nota} de 100 pontos (mínimo ${P.minimo})`, `${a.nota} out of 100 points (minimum ${P.minimo})`)),
-      a.critico ? h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Falha crítica de segurança', 'Critical security failure')), h('p', {}, L('Uma chave que ainda funciona ou um dado pessoal no ar reprova qualquer projeto, com qualquer nota. Refaça a última entrega.', 'A key that still works or personal data online fails any project, whatever the score. Redo the last deliverable.'))) : null,
+      a.critico ? h('div', { class: 'retorno nao' }, h('p', { class: 'retorno-tit' }, L('Falha crítica de segurança', 'Critical security failure')), h('p', {}, L('Uma chave que ainda funciona ou um dado pessoal à vista reprova qualquer projeto, com qualquer nota. Refaça: ', 'A key that still works or personal data in the open fails any project, whatever the score. Redo: '), P.entregas.filter(e => guardadas[e.id]?.critico).map(e => tx(e.nome)).join('; '), '.')) : null,
       a.baixo.length ? h('div', { class: 'retorno aviso' }, h('p', { class: 'retorno-tit' }, L(`Cada critério pede ao menos ${P.minimo_criterio} pontos`, `Every criterion needs at least ${P.minimo_criterio} points`)), h('p', {}, L('Abaixo disso: ', 'Below that: '), a.baixo.map(c => `${tx(c.nome)} (${num(c.feitos)})`).join('; '), '.')) : null,
       avisoNovas(novasDesde(C, E.estado(), antes)),
       a.criterios.map(c => h('section', { class: 'criterio' }, h('h2', {}, tx(c.nome), ' ', h('small', {}, L(`${num(c.feitos)} de ${c.pontos}`, `${c.feitos} of ${c.pontos}`))),
@@ -115,7 +133,7 @@ export function telaProjeto(C, raiz) {
     focar();
     anunciar(F.corpo.querySelector('h1').textContent);
   }
-  avaliar(P, guardadas).completo ? parecer() : painel();
+  avaliar(P, guardadas).completo && guardadas.minhas ? parecer() : painel();
 }
 
 // Os itens guardados são só certo ou errado; o texto vem sempre do conteúdo (e muda com o idioma)

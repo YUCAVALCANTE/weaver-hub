@@ -2,7 +2,7 @@
 // (docs/certificados.md da Code Fauna: sigla WVR, emissão só para quem entrou e concluiu, conferida no banco).
 // Sem conta, o certificado aparece sem código, com o aviso de que só o emitido pela conta é validável.
 import { t, tx, L, getLang } from './i18n.js';
-import { h, anunciar, limpar } from './ui.js';
+import { h, anunciar, laco, limpar } from './ui.js';
 import * as E from './estado.js';
 import { usuario, nomeUsuario, abrirConta, emitirCertificado, carregarAjudanteCert } from './conta.js';
 import { calcularConquistas, selo } from './conquistas.js';
@@ -38,9 +38,9 @@ export function telaCertificado(C, raiz) {
           h('ul', { class: 'espera-passos objetivos-lista' }, passo(faltaSo, L(`${feitas} de ${total} missões`, `${feitas} of ${total} missions`)), C.projeto ? passo(!projetoFalta, L('Projeto final aprovado', 'Final project passed')) : null),
           h('p', { class: 'small' }, L('Com a conta Code Fauna, ele vem com um código e um QR code que qualquer pessoa pode conferir.', 'With a Code Fauna account, it comes with a code and a QR code anyone can verify.')),
           h('div', { class: 'acoes esq' }, h('a', { class: 'btn barro', href: faltaSo ? '#/projeto' : '#/' }, faltaSo ? L('Fazer o projeto final', 'Do the final project') : L('Seguir a jornada', 'Continue the journey')))),
-        h('div', { class: 'cert-pendura', 'aria-hidden': 'true' }, h('img', { class: 'cp-galho', src: 'img/galho.webp', alt: '', width: 2100, height: 140 }), h('i', { class: 'cp-cordao' }), h('i', { class: 'cp-cordao' }), h('div', { class: 'cert-previa' }, h('p', { class: 'cert-marca' }, 'Code Fauna · Weaver.hub'), h('p', { class: 'cp-tit' }, L('Certificado de conclusão', 'Certificate of completion')), h('p', { class: 'cp-linha' }, L('Certificamos que', 'This certifies that')),
+        h('div', { class: 'cert-pendura', 'aria-hidden': 'true' }, h('img', { class: 'cp-galho', src: 'img/galho.webp', alt: '', width: 2100, height: 140 }), h('i', { class: 'cp-cordao' }, laco()), h('i', { class: 'cp-cordao' }, laco()), h('div', { class: 'cert-previa' }, h('p', { class: 'cert-marca' }, 'Code Fauna · Weaver.hub'), h('p', { class: 'cp-tit' }, L('Certificado de conclusão', 'Certificate of completion')), h('p', { class: 'cp-linha' }, L('Certificamos que', 'This certifies that')),
           h('p', { class: 'cp-nome' }), h('div', { class: 'cp-barra' }, h('i', { style: `width:${Math.max(4, Math.round(feitas / total * 100))}%` })), h('p', { class: 'cp-linha' }, L(`${feitas} de ${total} faixas tecidas`, `${feitas} of ${total} bands woven`))))),
-      h('div', { class: 'poleiro', 'aria-hidden': 'true' }, h('img', { class: 'ng-ninho n1', src: 'img/ninho-4.webp', alt: '', width: 132, height: 176 }), h('img', { class: 'ng-ninho n2', src: 'img/ninho-4b.webp', alt: '', width: 132, height: 176 }), h('img', { class: 'tv-galho', src: 'img/galho.webp', alt: '', width: 2100, height: 140 }), h('img', { class: 'ng-ave', src: 'img/weaver.webp', alt: '', width: 292, height: 250 }))));
+      h('div', { class: 'poleiro', 'aria-hidden': 'true' }, h('img', { class: 'ng-ninho n1', src: 'img/ninho-4.webp', alt: '', width: 132, height: 176 }), h('img', { class: 'ng-ninho n2', src: 'img/ninho-4b.webp', alt: '', width: 132, height: 176 }), h('img', { class: 'tv-galho', src: 'img/galho.webp', alt: '', width: 2100, height: 140 }), laco(), laco(), h('img', { class: 'ng-ave', src: 'img/weaver.webp', alt: '', width: 292, height: 250 }))));
     return;
   }
 

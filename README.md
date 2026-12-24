@@ -22,7 +22,7 @@ Faz parte da [Code Fauna](https://yucavalcante.com/code-fauna/): jogos educacion
 - **40 missões**, quatro por mundo, cada uma com um caso, a ideia explicada, prática com dicas, uma pergunta de transferência e o caminho no GitHub de verdade.
 - **A mesa**: um repositório simulado, com arquivos, commits, branches, issues, pull requests, revisão, conflitos, checks, regras de branch e releases. Nada é enviado ao GitHub e não precisa de conta.
 - **Projeto final** em sete entregas, com parecer por critério. No fim dá para baixar um pacote (README, guia de contribuição, modelos de issue e de pull request, workflow) e montar o mesmo projeto num repositório seu.
-- **Prática no GitHub de verdade**: 19 passos opcionais, separados por galho, para fazer na sua conta, com link para a documentação oficial.
+- **Prática no GitHub de verdade**: 21 passos opcionais, separados por galho, para fazer na sua conta, com link para a documentação oficial.
 - **Certificado** com código de validação, revisão espaçada, caderno, selos e "Já sei um pouco".
 
 Fronteiras: Git no terminal é do [Raven.sh](https://yucavalcante.com/raven-sh/); a esteira de CI/CD é do [Termite.cicd](https://yucavalcante.com/termite-cicd/).

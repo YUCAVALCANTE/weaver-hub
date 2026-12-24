@@ -8,7 +8,7 @@ import { noIdioma, resolver, vale } from './apoio.mjs';
 const ler = a => JSON.parse(fs.readFileSync(new URL(a, import.meta.url), 'utf8'));
 const C = ler('../conteudo/jogo.json'), S = ler('./solucoes.json');
 const erros = []; let mesas = 0, textos = 0;
-const PEDE = { editar: 'editar', commit: 'commit', ramo: 'ramo', trocar: 'ramo', reverter: 'reverter', issue: 'issue', fecharIssue: 'fecharIssue', abrirPR: 'abrirPR', reabrirIssue: 'reabrirIssue', comentarIssue: 'comentarIssue', pedirRevisao: 'conversar', editarPR: 'editarPR', comentar: 'comentar', revisar: 'revisar', integrar: 'integrar', atualizarRamo: 'atualizar', resolverConflito: 'atualizar', regras: 'regras', revogar: 'revogar', guardarNoCofre: 'cofre', publicar: 'publicar', release: 'release' };
+const PEDE = { editar: 'editar', commit: 'commit', ramo: 'ramo', trocar: 'ramo', reverter: 'reverter', issue: 'issue', fecharIssue: 'fecharIssue', abrirPR: 'abrirPR', reabrirIssue: 'reabrirIssue', comentarIssue: 'comentarIssue', pedirRevisao: 'conversar', editarPR: 'editarPR', comentar: 'comentar', revisar: 'revisar', integrar: 'integrar', atualizarRamo: 'atualizar', resolverConflito: 'atualizar', regras: 'regras', revogar: 'revogar', guardarNoCofre: 'cofre', publicar: 'publicar', release: 'release', criarRepo: 'criarRepo', etiquetar: 'organizar', atribuir: 'organizar', marcar: 'organizar' };
 
 const lista = [];
 for (const m of Object.values(C.missoes)) { m.etapas.forEach((e, i) => lista.push([`${m.id}.${i + 1}`, e])); lista.push([`${m.id}.T`, m.transf]); m.revisao.forEach((e, i) => lista.push([`${m.id}.r${i + 1}`, e])); }

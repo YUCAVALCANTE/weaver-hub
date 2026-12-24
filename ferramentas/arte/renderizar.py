@@ -32,8 +32,8 @@ def retrato(nome, bicho, cor, x, y, e):
     s += peca("r", borda, "#a8752c") + f'<clipPath id="r-b"><path d="{borda}"/></clipPath><g clip-path="url(#r-b)">' + palha(lambda i, r: f"M{r.uniform(-10, 60):.0f} {146 + i*1.5:.0f} C60 {r.uniform(160, 176) + i*1.1:.0f} 140 {r.uniform(160, 176) + i*1.1:.0f} {r.uniform(150, 210):.0f} {146 + i*1.5:.0f}", 34, PALHA, (2.4, 4), 4) + "</g>"
     s += palha(lambda i, r: f"M{14 + i*17 + r.uniform(-4, 4):.0f} {150 + 14*(1 - abs(i-5)/5):.0f} l{r.uniform(-12, 12):.0f} {-r.uniform(10, 20):.0f}", 11, PALHA, (2.4, 3.4), 12)
     foto(f"retrato-{nome}", (0, 0, 200, 200), 200, s, 1.5)
-retrato("weaver", A.d2("w") + A.tecelao("w"), "#a9c3bd", 168, 318, 1.28)
-retrato("chico", A.chico(), "#c6d18e", 152, 318, 1.42)
+retrato("weaver", A.d2("w") + A.tecelao("w"), "#a9c3bd", 134, 246, 1.06)
+retrato("chico", A.chico(), "#c6d18e", 128, 258, 1.2)
 retrato("jao", A.jao(), "#e9b98a", 146, 366, 1.3)
 
 # mapa: a acácia no computador e no celular
@@ -56,7 +56,7 @@ def chico_chao(x, y, e):
     return f'<g transform="translate({x} {y}) scale({e})">{defs("ped")}{SOMBRA_CHAO}{pedra}<g transform="translate(-4 -26)">{A.chico()}</g>{capim(60, (-90, -56, 40, 84), 12)}</g>'
 foto("mapa", (0, 0, W, H), W, corpo + jao_chao(934, 1066, .82) + chico_chao(180, 1052, .82), 1.5, False, q=80)
 cw, ch, gc, _, _, base = C.mapa_celular()
-foto("mapa-celular", (0, 0, cw, ch), cw, gc + jao_chao(290, ch - 66, .66) + chico_chao(104, ch - 70, .62), 2, False, q=74)
+foto("mapa-celular", (0, 0, cw, ch), cw, gc + jao_chao(290, ch - 108, .66) + chico_chao(104, ch - 110, .62), 2, False, q=74)
 for e in range(5):
     for v in (1, 2):
         foto(f"ninho-{e}{'b' if v == 2 else ''}", (-66, -30, 132, 176), 132, defs("n") + C.ninho("n", e, v), 2)
@@ -72,11 +72,15 @@ for n, cor in (("creme", "#fff3e2"), ("amarela", "#f2c12e"), ("barro", "#a4501f"
     foto(f"conta-{n}", (-34, -34, 68, 68), 68, C.conta("c", cor), 2)
 foto("galho", (-185, -60, 2100, 140), 2100, C.galho_palco("g"), 1.1)
 foto("galho-esq", (0, 0, 620, 90), 620, C.galho_esquerda("g"), 1.5)   # de onde pende o ninho grande, na página do mundo
+foto("laco", (-20, -22, 40, 46), 40, C.laco(0, 0, 14), 3)   # as voltas do cordão no galho, por cima do que pende dele
+foto("estaca", (0, 0, 40, 90), 40, defs("t") + '<ellipse cx="20" cy="80" rx="17" ry="5" fill="#3a1c0a" opacity=".45" filter="url(#t-sombra)"/>' + peca("t", "M13 -10 H27 C28 30 27 60 28 78 C24 84 16 84 12 78 C13 60 12 30 13 -10Z", C.MA) + C.moita((9, 31), 84, 5, .55), 2)
 foto("trama", (24, 24, 144, 144), 144, C.trama(), 2, False)
+MASSA = '<filter id="ms" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .33  0 0 0 0 .14  0 0 0 -1.5 .82"/></filter><rect width="180" height="180" filter="url(#ms)" opacity=".3"/>'
+foto("massa", (0, 0, 180, 180), 180, MASSA, 1.5)   # o grão da massinha, transparente, por cima da cor das folhas e plaquinhas
 foto("seta", (0, 0, 40, 28), 20, defs("s") + peca("s", "M4 6 C12 4 28 4 36 6 C38 8 24 24 20 24 C16 24 2 8 4 6Z", "#a4501f"), 3)
 FW, FH = 1600, 1000
-foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790), 1, False, q=74)
-foto("piso", (0, 40, 1440, 110), 1440, defs("h") + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
+foto("savana", (0, 0, FW, FH), FW, defs("s") + C.ceu("s", FW, FH, "#f9e6bf", "#f0c793") + C.morros("s", FW, FH, 790) + "".join(C.acacia_longe("s", x, y, e) for x, y, e in ((190, 754, .85), (330, 768, .52), (500, 764, .4))) + C.tufos(FW, 812, 860, 12, 5) + C.tufos(FW, 870, 990, 16, 8), 1, False, q=74)
+foto("piso", (0, 40, 1440, 110), 1440, defs("h") + '<path d="M-30 49 C200 37 420 55 720 47 C1020 39 1240 55 1470 49 V190 H-30Z" fill="#6f3d1a"/>' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V190 H-30Z", "#8f5328"), 1.5)  # rodapé fixo da missão: sem capim, para não riscar o texto que passa atrás
 foto("chao", (0, 0, 1440, 220), 1440, defs("h") + '<linearGradient id="h-m" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="h-some" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220"><rect width="1440" height="220" fill="url(#h-m)"/></mask><g mask="url(#h-some)">' + peca("h", "M-30 52 C200 40 420 58 720 50 C1020 42 1240 58 1470 52 V290 H-30Z", "#8f5328") + "</g>" + C.tufos(1440, 58, 78, 34, 3), 1.5)
 cena = (A.ARTE / "cena.svg").read_text(encoding="utf-8")
 i = cena.index('<g transform="translate(972 742)')
@@ -99,4 +103,8 @@ for k in FILA:
     if k["formato"] == "jpg": im.convert("RGB").save(alvo, quality=k["q"])
     elif k["formato"] == "png": im.convert("RGB").save(alvo)
     else: im.save(alvo, quality=k["q"], method=6)
+    if k["nome"].startswith("emblema-"):   # o selo por ganhar: a mesma peça em barro cru, sem tinta
+        t = [tuple(round(a + (b - a) * max(0, i - 40) / 215) for a, b in zip((104, 58, 28), (240, 208, 168))) for i in range(256)]
+        cru = im.convert("L"); cru = Image.merge("RGBA", [cru.point([c[n] for c in t]) for n in range(3)] + [im.convert("RGBA").getchannel("A")])
+        cru.save(IMG / f'{k["nome"]}-cru.webp', quality=k["q"], method=6)
 print(len(FILA), "imagens,", sum((IMG / f'{k["nome"]}.{k["formato"]}').stat().st_size for k in FILA) // 1024, "KB")

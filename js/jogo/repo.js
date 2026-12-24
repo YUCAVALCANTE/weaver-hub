@@ -66,6 +66,8 @@ export function criar(inicio = {}) {
   for (const c of inicio.historico || []) pai = novoCommit(R, { ...c, pais: pai ? [pai] : [], base: pai });
   R.ramos.main = pai;
   if (inicio.semMain) { R.ramos.main = null; }
+  R.criado = !inicio.semRepo; R.publico = !inicio.semRepo;
+  R.etiquetas = clone(inicio.etiquetas || []); R.equipe = clone(inicio.equipe || []); R.marcos = clone(inicio.marcos || []);
   for (const [nome, r] of Object.entries(inicio.ramos || {})) {
     let p = r.de ? achar(R, r.de) : R.ramos.main;
     for (const c of r.commits || []) p = novoCommit(R, { ...c, pais: p ? [p] : [], base: p });
@@ -205,6 +207,15 @@ export function agir(R, a) {
   const nao = (motivo, dados) => ({ ok: false, motivo, dados });
   const pr = a.pr != null ? R.prs.find(p => p.n === a.pr) : null;
   switch (a.tipo) {
+    case 'criarRepo': {
+      if (R.criado) return nao('repoExiste');
+      const nome = String(a.nome || '').trim();
+      if (!/^[A-Za-z0-9._-]+$/.test(nome)) return nao('repoNome');
+      if (a.publico == null) return nao('repoVisivel');
+      R.nome = nome; R.publico = !!a.publico; R.criado = true; R.fatos.criou = ++R.seq;
+      if (a.leiame) R.ramos.main = novoCommit(R, { msg: 'Initial commit', arq: { 'README.md': `# ${nome}\n` } });
+      return { ok: true };
+    }
     case 'editar': {
       const atual = arquivosDe(R, R.ramo)[a.arq];
       if (!a.arq || !/^[\w.\-/]+$/.test(a.arq) || /^\/|\/$|\/\//.test(a.arq)) return nao('nomeArquivo');
@@ -342,6 +353,13 @@ export function agir(R, a) {
       i.aberta = false; i.razao = a.razao; if (a.razao === 'duplicada') i.original = a.original;
       return { ok: true };
     }
+    // organizar: etiquetas (liga e desliga), responsável e marco
+    case 'etiquetar': {
+      const i = R.issues.find(x => x.n === a.n); if (!i || !R.etiquetas.includes(a.rotulo)) return nao('prFechada');
+      const s = new Set(i.rotulos || []); a.tirar ? s.delete(a.rotulo) : s.add(a.rotulo); i.rotulos = R.etiquetas.filter(e => s.has(e)); return { ok: true };
+    }
+    case 'atribuir': { const i = R.issues.find(x => x.n === a.n); if (!i || (a.quem && !R.equipe.includes(a.quem))) return nao('prFechada'); i.responsavel = a.quem || null; return { ok: true }; }
+    case 'marcar': { const i = R.issues.find(x => x.n === a.n); if (!i || (a.marco && !R.marcos.includes(a.marco))) return nao('prFechada'); i.marco = a.marco || null; return { ok: true }; }
     case 'reabrirIssue': { const i = R.issues.find(x => x.n === a.n); if (!i || i.aberta !== false) return nao('prFechada'); i.aberta = true; delete i.razao; return { ok: true }; }
     case 'comentarIssue': {
       const i = R.issues.find(x => x.n === a.n); if (!i) return nao('prFechada');
@@ -453,10 +471,16 @@ export function testar(R, q) {
     case 'emDia': { const p = alvoPR(R, x[0]); return !!p && (p.estado === 'integrado' || !atrasado(R, p)); }
     case 'revisei': { const p = alvoPR(R, x[0]); return !!p?.vereditos?.includes(x[1]); }
     case 'comentei': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && re(x[1]).test(c.alvo || '')); }
+    case 'comenteiLinha': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && re(x[1]).test(c.alvo || '') && re(x[2]).test(c.texto.replace(/’/g, "'"))); }
     case 'comenteiTexto': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && re(x[1]).test(c.texto)); }
     case 'prNovo': return R.prs.filter(p => p.autor === 'voce' && !p.antiga).length >= x[0];
     case 'prFechouMinhaIssue': return R.issues.some(i => !i.antiga && i.autor === 'voce' && i.por != null);
     case 'issueFechada': { const i = R.issues.find(k => k.n === x[0]); return !!i && !i.aberta && (!x[1] || i.razao === x[1]) && (!x[2] || i.original === x[2]); }
+    case 'repo': return re(x[0]).test(R.nome);
+    case 'publico': return !!R.criado && !!R.publico;
+    case 'rotulos': { const i = R.issues.find(k => k.n === x[0]), r = i?.rotulos || []; return r.length === x[1].length && x[1].every(k => r.includes(k)); }
+    case 'responsavel': return (R.issues.find(k => k.n === x[0])?.responsavel || null) === (x[1] || null);
+    case 'marco': return (R.issues.find(k => k.n === x[0])?.marco || null) === (x[1] || null);
     case 'issueAberta': return R.issues.some(k => k.n === x[0] && k.aberta !== false);
     case 'comenteiIssue': return !!R.issues.find(k => k.n === x[0])?.conversa?.some(c => c.quem === 'voce' && new RegExp(x[1], x[2] === 'caixa' ? '' : 'i').test(c.texto));
     case 'conversei': { const p = alvoPR(R, x[0]); return !!p && p.comentarios.some(c => c.quem === 'voce' && c.arq == null && re(x[1]).test(c.texto)); }

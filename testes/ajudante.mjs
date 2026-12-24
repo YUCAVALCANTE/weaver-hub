@@ -49,6 +49,12 @@ export async function jogarMesa(p, ex, solucao, l = 'pt') {
     else if (a.tipo === 'revisar') { await pr(a.pr); await f(`rev-${a.pr}`).fill(a.texto); await f(`v-${a.veredito}`).click(); }
     else if (a.tipo === 'resolverConflito') { for (const [k, v] of Object.entries(a.textos)) await f(`cf-${k}`).fill(v); await f('guardar-conf').click(); }
     else if (a.tipo === 'regras') { await aba('ajustes'); for (const [k, v] of Object.entries(a.regras)) await f(`rg-${k}`).setChecked(!!v); }
+    else if (a.tipo === 'criarRepo') { await f('repoN').fill(a.nome); await f(a.publico ? 'vis-pub' : 'vis-priv').check(); await f('leiame').setChecked(!!a.leiame); await f('criar-repo').click(); }
+    else if (['etiquetar', 'atribuir', 'marcar'].includes(a.tipo)) {
+      await aba('issues'); const li = p.locator('.mesa .issues li').filter({ has: p.locator('.iss-n', { hasText: new RegExp(`^#${a.n}$`) }) }).first();
+      if ((await li.locator('details').first().getAttribute('open')) === null) await li.locator('summary').first().click();
+      if (a.tipo === 'etiquetar') await f(`et-${a.n}-${a.rotulo}`).setChecked(!a.tirar); else await f(`${a.tipo === 'atribuir' ? 'resp' : 'marco'}-${a.n}`).selectOption(a.tipo === 'atribuir' ? a.quem || '' : a.marco || '');
+    }
     else { await aba('ajustes');
       if (a.tipo === 'revogar') await f(`rv-${a.id}`).click();
       else if (a.tipo === 'guardarNoCofre') await f(`cf-${a.id}`).click();
@@ -131,5 +137,7 @@ export async function fazerProjeto(p, base) {
     await botao(p, 'Entregar').click();
     await p.locator('[data-entrega], .parecer').first().waitFor();
   }
+  await p.locator('#proj-minhas').check();
+  await botao(p, 'Ver o parecer').click();
   await p.locator('.parecer').first().waitFor();
 }

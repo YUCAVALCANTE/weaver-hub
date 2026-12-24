@@ -25,7 +25,7 @@ export const CONQUISTAS = [
     medir: (C, st) => [Math.min(5, (st.revisoes || []).length), 5] },
   { id: 'desafios', icone: 'escudo', nome: { pt: 'Dez desafios', en: 'Ten challenges' }, desc: { pt: 'Concluir o desafio de cada ninho.', en: 'Complete the challenge in every nest.' },
     medir: (C, st) => { const ids = C.ordem.filter(i => C.missoes[i].desafio); return [feitas(st, ids), ids.length]; } },
-  { id: 'sequencia', icone: 'fogueira', nome: { pt: 'Três dias seguidos', en: 'Three days in a row' }, desc: { pt: 'Jogar em 3 dias seguidos.', en: 'Play on 3 days in a row.' }, prog: { pt: 'Melhor sequência: {a} de {b}', en: 'Best streak: {a} of {b}' },
+  { id: 'sequencia', icone: 'fogueira', nome: { pt: 'Três dias seguidos', en: 'Three days in a row' }, desc: { pt: 'Jogar em 3 dias seguidos.', en: 'Play on 3 days in a row.' },
     medir: (C, st) => { let m = 0, run = 0, ant = null; for (const d of st.dias) { run = ant === d - 1 ? run + 1 : 1; ant = d; m = Math.max(m, run); } return [Math.min(3, m), 3]; } },
   { id: 'projeto', icone: 'certificado', nome: { pt: 'Ninho aberto', en: 'Open nest' }, desc: { pt: 'Ter o projeto final aprovado.', en: 'Pass the final project.' },
     medir: (C, st) => [st.missoes['projeto-final']?.concluida ? 1 : 0, 1] },
@@ -38,7 +38,7 @@ export const idsGanhas = (C, st) => new Set(calcularConquistas(C, st).filter(c =
 export const novasDesde = (C, st, antes) => calcularConquistas(C, st).filter(c => c.ganha && !antes.has(c.id));
 
 export function selo(c, ganha = true) {
-  return h('span', { class: `selo${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, emblema(c.icone));
+  return h('span', { class: `selo${ganha ? ' ganho' : ''}`, 'aria-hidden': 'true' }, emblema(ganha ? c.icone : `${c.icone}-cru`));
 }
 export function avisoNovas(novas) {
   if (!novas.length) return null;

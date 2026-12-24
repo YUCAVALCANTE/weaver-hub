@@ -1,6 +1,8 @@
 // Weaver.hub: peças de tela (HTML e SVG sem innerHTML; o texto do conteúdo nunca vira HTML).
 import { tx, L } from './i18n.js';
 
+// as voltas do cordão no galho, desenhadas por cima dele
+export const laco = () => h('img', { class: 'laco', src: 'img/laco.webp', alt: '', width: 40, height: 46 });
 export function h(tag, attrs = {}, ...filhos) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {

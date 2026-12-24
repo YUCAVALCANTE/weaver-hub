@@ -8,8 +8,10 @@ ARTE = Path(__file__).resolve().parents[2] / "conteudo" / "arte"
 QUADRO = (-150, -232, 292, 250)   # x, y, largura, altura do quadro comum das camadas
 PRETO, PRETO2, AMARELO = "#1d1a16", "#26221d", "#f4c21a"
 
-def fio(k, d):
-    return palha(lambda i, r: d(i), 4, PALHA, (2, 3), 7)
+# a fibra no bico: uma tira fina e curva, que nasce larga entre as mandíbulas e afina até a ponta, com dois fiapos
+FIO = ('<path d="M-97 -153 C-112 -146 -128 -122 -127 -92 C-126 -68 -114 -52 -121 -30 C-111 -50 -121 -66 -121.5 -92 C-122 -118 -110 -140 -95 -148.5Z" fill="#dcb04e" stroke="#a87a2c" stroke-width=".7"/>'
+       '<path d="M-101 -149 C-114 -138 -125 -116 -124.5 -92 C-124 -72 -115 -56 -118.5 -40" stroke="#f8e3a6" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+       '<path d="M-124.5 -84 C-124 -70 -130 -62 -131 -50 M-119.5 -62 C-116 -54 -112 -50 -111 -42" stroke="#c8923a" stroke-width="1.3" fill="none" stroke-linecap="round"/>')
 
 def corpo(k):
     s = f'<g filter="url(#{k}-barro)"><path d="M-10 -40 L-17 -15 M15 -40 L16 -15" stroke="#d99a86" stroke-width="7" stroke-linecap="round"/>'
@@ -45,7 +47,7 @@ def cabeca(k, pose="calma"):
         dx, dy = (1.5, -2.5) if pose == "pensa" else (0, 0)
         s += f'<circle cx="-62" cy="-164" r="7.5" fill="#d23a1c"/><circle cx="{-63+dx}" cy="{-164+dy}" r="4" fill="#120e0a"/><circle cx="{-65.5+dx}" cy="{-166.5+dy}" r="1.8" fill="#fff"/>'
     if pose == "fio":
-        s += f'<g filter="url(#{k}-sb)">' + palha(lambda i, r: f"M-104 {-151 + i} C-122 {-136 + i*2} -134 {-110 + i*3} {-126 + i*3} {-78 + i*5} S {-112 + i*4} {-46 + i*3} {-118 + i*5} {-34 + i*2}", 5, PALHA, (2.2, 3), 7) + '</g>'
+        s += f'<g filter="url(#{k}-sb)">' + FIO + '</g>'
     return s
 
 def d2(k):
