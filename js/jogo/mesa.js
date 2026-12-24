@@ -299,9 +299,9 @@ export function montarMesa(ex) {
 
   // --- etiquetas, responsável e marco de uma issue ---
   function organizar(i) {
-    const lista = (rot, chave, atual, ops, nome, fn) => { const id = novoId(chave); return h('div', { class: 'campo' }, h('label', { for: id }, rot), h('select', { id, 'data-f': `${chave}-${i.n}`, onchange: e => fn(e.target.value) }, h('option', { value: '' }, L('ninguém ou nenhum', 'none')), ops.map(o => h('option', { value: o, selected: o === atual }, nome(o))))); };
+    const lista = (rot, chave, vazio, atual, ops, nome, fn) => { const id = novoId(chave); return h('div', { class: 'campo' }, h('label', { for: id }, rot), h('select', { id, 'data-f': `${chave}-${i.n}`, onchange: e => fn(e.target.value) }, h('option', { value: '' }, vazio), ops.map(o => h('option', { value: o, selected: o === atual }, nome(o))))); };
     return h('div', { class: 'organiza' }, h('fieldset', {}, h('legend', {}, L(`Etiquetas da #${i.n}`, `Labels on #${i.n}`)), h('ul', { class: 'entra' }, R.etiquetas.map(e => { const id = novoId('et'), c = h('input', { type: 'checkbox', id, 'data-f': `et-${i.n}-${e}`, onchange: () => fazer({ tipo: 'etiquetar', n: i.n, rotulo: e, tirar: !c.checked }) }); c.checked = (i.rotulos || []).includes(e); return h('li', {}, c, h('label', { for: id }, e)); }))),
-      lista(L('Responsável', 'Assignee'), 'resp', i.responsavel, R.equipe, NOMES, v => fazer({ tipo: 'atribuir', n: i.n, quem: v || null })), lista(L('Marco', 'Milestone'), 'marco', i.marco, R.marcos, o => o, v => fazer({ tipo: 'marcar', n: i.n, marco: v || null })));
+      lista(L('Responsável', 'Assignee'), 'resp', L('ninguém', 'nobody'), i.responsavel, R.equipe, NOMES, v => fazer({ tipo: 'atribuir', n: i.n, quem: v || null })), lista(L('Marco', 'Milestone'), 'marco', L('nenhum', 'none'), i.marco, R.marcos, o => o, v => fazer({ tipo: 'marcar', n: i.n, marco: v || null })));
   }
 
   // --- pull requests ---

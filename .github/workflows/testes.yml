@@ -46,6 +46,7 @@ jobs:
           node testes/repo.test.mjs
           node testes/solucoes.test.mjs
           node testes/respostas.test.mjs
+          node testes/pacote.test.mjs
           node testes/jogo.mjs http://localhost:8765/
           node testes/conta.mjs http://localhost:8765/
           node testes/acessibilidade.mjs http://localhost:8765/

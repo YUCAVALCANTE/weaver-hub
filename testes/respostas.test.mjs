@@ -120,7 +120,33 @@ const SEGUNDA = [
   ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n        run: node scripts/links.mjs\n"],
   ["m09b.1", "pt", false, "on: pull_request\npermissions:\n  contents: read\njobs:\n  links:\n    runs-on: ubuntu-latest\n  steps:\n      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803\n      - run: node scripts/links.mjs\n"],
 ];
-for (const [onde, l, passa, v] of SEGUNDA) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
+// Quarta leitura do especialista
+const QUARTA = [
+  ["m01b.3", "pt", true, "Encerra o atendimento de domingo da biblioteca\n\nO telhado está em reforma até março."],
+  ["m01b.3", "en", true, "End Sunday opening at the library\n\nThe roof is under renovation until March."],
+  ["m01b.3", "pt", false, "Atualiza o domingo da biblioteca\n\nO telhado está em reforma até março."],
+  ["m02a.2", "pt", true, "# Feira do bairro\n\n1. Faça a inscrição\n1. Escolha a barraca\n\n- toalha\n- troco\n\n[Mapa](mapa.md)"],
+  ["m03a.2", "pt", true, "Rota da escola passa pela ponte interditada\n\nOnde: mapa.md\nO certo seria uma rota aberta.\nHoje manda atravessar a ponte.\nImpacto: 40 famílias"],
+  ["m03d.3", "pt", true, "Publicar a programação da festa\n\nPara visitantes.\n\n* [ ] Cada show tem hora e local\n* [ ] Ordem de horário certa\n* [ ] Link no README ok\n\nNão faz parte: ingressos"],
+  ["m04d.3", "pt", true, "Em 3 dias entregamos a programação e o mapa. O transporte atrasa para a semana que vem: estamos com uma pessoa a menos."],
+  ["m04d.3", "en", true, "In 3 days the schedule and the map will be ready. We pushed back transport because we are one person down."],
+  ["m05c.3", "pt", true, "Muda o horário da feira para 7h, como mostra a placa.\n\nTeste: compare com a foto da placa.\n\nCloses #58"],
+  ["m06c.1", "pt", true, "# Feira\n\nSábado, 7:00 às 13:00, com música.\nEntrada gratuita.\n"],
+  ["m06d.3", "pt", false, "Obrigado aos dois! O horário é 7h e a rua do lago vale no último sábado (#80). O Chico errou."],
+  ["m07a.3", "pt", true, "[Mapa das águas](https://mapas.example/aguas/), de Nara Lins, [Creative Commons Atribuição 4.0](https://creativecommons.org/licenses/by/4.0/). Recortado."],
+  ["m07a.3", "en", true, "[Water map](https://mapas.example/aguas) by Nara Lins, [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped."],
+  ["m07a.3", "pt", false, "[Mapa das águas](https://mapas.example/aguas), de Nara Lins, [Creative Commons Atribuição-CompartilhaIgual 4.0](https://creativecommons.org/licenses/by/4.0/). Recortado."],
+  ["m07a.3", "pt", false, "[Mapa das águas](https://mapas.example/aguas), de Nara Lins, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Belas cores."],
+  ["m10a.2", "pt", true, "## O que quebra\n\n`mapa.md` virou `docs/mapa.md`. Revise os links do seu site.\n\n- Página de transporte."],
+  ["m10a.2", "en", true, "## Breaking\n\n`mapa.md` is now `docs/mapa.md`. Change old links to it.\n\n- Transport page."],
+  ["m10b.2", "pt", true, "# Oi, eu sou o Chico\n\nComecei este ano, não me considero um especialista e procuro o primeiro trabalho com web.\n\n- [Guia](https://github.com/a/b): desenhei o mapa\n- [Trilhas](https://github.com/c/d): ajudei com as distâncias"],
+  ["m10b.2", "pt", false, "# Oi, eu sou o Chico\n\nTenho 5 anos de experiência e procuro trabalho com web.\n\n- [Guia](https://github.com/a/b): criei o mapa\n- [Trilhas](https://github.com/c/d): corrigi uma distância"],
+  ["projeto.readme", "pt", true, "# Ninho aberto\n\nFeira de trocas dos moradores da vila.\n\n## Quando\n\nPrimeiro domingo, 9h, galpão.\n\n## Ajudar\n\n[Como contribuir](CONTRIBUTING.md)\n\nLicença [CC BY 4.0](LICENSE)"],
+  ["projeto.issue", "pt", true, "O site omite o dia da feira. Duas famílias perderam a viagem no sábado.\n\n* [ ] A página inicial informa o primeiro domingo, 9h, galpão\n* [ ] A página avisa da rampa"],
+  ["projeto.decisao", "pt", true, "Edu, compreendo sua frustração, e a feira existe graças a você. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Vamos acompanhar a fila por um mês e voltar ao assunto."],
+  ["projeto.decisao", "pt", false, "Edu, compreendo sua frustração, mas ela não faz sentido. Ficaram duas peças por ficha: foram 31 votos a 9 e sobraram 38 peças. Na próxima feira medimos a fila."],
+];
+for (const [onde, l, passa, v] of [...SEGUNDA, ...QUARTA]) { const c = ((CASOS[onde] ??= {})[l] ??= {}); (c[passa ? 'sim' : 'nao'] ??= []).push(v); }
 
 let n = 0; const erros = [];
 for (const [onde, linguas] of Object.entries(CASOS)) for (const [l, { sim = [], nao = [] }] of Object.entries(linguas)) {

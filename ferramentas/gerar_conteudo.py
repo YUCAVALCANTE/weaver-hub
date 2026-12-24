@@ -45,7 +45,9 @@ for n, ato, nome, icone, tema in MUNDOS:
     assert s["nome"] == nome, (s["nome"], nome)
     mundos.append({"numero": n, "nome": nome, "nome_pt": s.get("nome_pt"), "icone": icone, "tema": tema, "ato": ato, "missao": s["missao"], "sabe": s["sabe"], "missoes": ms})
 dados = {"versao": 1, "atos": ATOS, "mundos": mundos, "ordem": [x for mu in mundos for x in mu["missoes"]],
-         "missoes": {m["id"]: m for m in missoes}, "pratica": PRATICA}
+         "missoes": {m["id"]: m for m in missoes}, "pratica": PRATICA,
+         # as cinco missões cuja pergunta de revisão entra no teste "Já sei um pouco" de cada galho: os assuntos centrais, um de cada
+         "amostra": [["m01a", "m01c", "m02a", "m02b", "m02d"], ["m03a", "m03c", "m04a", "m04b", "m04d"], ["m05c", "m06b", "m06c", "m07a", "m07b"], ["m08c", "m09a", "m09b", "m09c", "m10a"]]}
 assert len(PRATICA) == len(ATOS)
 if PROJETO:
     dados["projeto"] = PROJETO

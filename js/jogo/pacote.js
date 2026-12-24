@@ -27,23 +27,31 @@ export function zipar(arquivos) {
 }
 
 // ---------- os arquivos ----------
-const LINKS_MJS = `// ${'Confere os links relativos dos arquivos .md e .html. Uso: node scripts/links.mjs'}
+export const LINKS_MJS = `// Confere os links relativos dos arquivos .md e .html. Uso: node scripts/links.mjs
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 const andar = p => readdirSync(p, { withFileTypes: true }).flatMap(d => d.name.startsWith('.') || d.name === 'node_modules' ? [] : d.isDirectory() ? andar(join(p, d.name)) : [join(p, d.name)]);
 let erros = 0;
-for (const arq of andar('.').filter(a => /\\.(md|html)$/.test(a))) {
-  for (const m of readFileSync(arq, 'utf8').matchAll(/\\]\\(([^)\\s]+)\\)|(?:href|src)="([^"]+)"/g)) {
-    const alvo = decodeURI((m[1] || m[2]).split(/[?#]/)[0]);
-    if (!alvo || /^[a-z]+:|^\\/\\//i.test(m[1] || m[2])) continue;
-    const destino = join(dirname(arq), alvo);
-    if (alvo.startsWith('/') || !existsSync(destino) || (statSync(destino).isDirectory() && !existsSync(join(destino, 'index.html')))) { console.error(arq + ': ' + alvo); erros++; }
-  }
+// docs/parecer.md guarda conversas de revisão, que podem citar links quebrados de propósito
+for (const arq of andar('.').filter(a => /\\.(md|html)$/.test(a) && !/^docs[\\\\/](parecer|report)\\.md$/.test(a))) {
+  readFileSync(arq, 'utf8').split('\\n').forEach((linha, i) => {
+    for (const m of linha.matchAll(/\\]\\(([^)\\s]+)[^)]*\\)|(?:href|src)=["']([^"']+)["']/g)) {
+      const link = m[1] || m[2];
+      if (/^([a-z]+:|\\/\\/|#)/i.test(link)) continue;
+      let alvo = link.split(/[?#]/)[0];
+      try { alvo = decodeURI(alvo); } catch { /* % solto: usa como está */ }
+      const destino = join(dirname(arq), alvo);
+      const pasta = existsSync(destino) && statSync(destino).isDirectory();
+      if (alvo.startsWith('/') || !existsSync(destino) || (pasta && arq.endsWith('.html') && !existsSync(join(destino, 'index.html')))) {
+        console.error(\`ERROR \${arq}:\${i + 1} -> \${link} not found\`); erros++;
+      }
+    }
+  });
 }
-if (erros) { console.error(erros + ' link(s) com erro'); process.exit(1); }
+if (erros) { console.error(erros + ' link(s) not found'); process.exit(1); }
 console.log('Links ok');
 `;
-const WORKFLOW = `name: links
+export const WORKFLOW = `name: links
 on:
   pull_request:
   push:
@@ -66,7 +74,9 @@ Tudo aqui é gratuito num repositório público. Os nomes dos botões podem muda
 ## 1. O repositório
 
 - [ ] Crie o repositório \`ninho-aberto\` em https://github.com/new, público, sem README automático
-- [ ] Envie os arquivos desta pasta, inclusive a pasta \`.github\`. No computador, dá para usar o GitHub Desktop: pelo site, pastas que começam com ponto costumam ficar escondidas no seletor de arquivos
+- [ ] Abra o repositório, clique em **Add file › Upload files** (num repositório vazio, use o link para enviar arquivos existentes) e arraste os arquivos e as pastas \`docs\` e \`scripts\`
+- [ ] A pasta \`.github\` costuma ficar escondida no computador. Crie cada arquivo dela pelo site: **Add file › Create new file**, digite o caminho no nome, como \`.github/workflows/links.yml\` (cada \`/\` cria uma pasta), cole o conteúdo e clique em **Commit changes**
+- [ ] Se preferir um programa, o GitHub Desktop faz isso sem terminal: clone o repositório, copie todos os arquivos para a pasta dele, faça o commit e clique em **Push origin**
 - [ ] Em **CODEOWNERS**, troque \`SEU-USUARIO\` pelo seu nome de usuário
 - [ ] Em **CONTRIBUTING.md**, confira se tudo vale para o seu projeto
 - [ ] O arquivo \`LICENSE\` traz um resumo da CC BY 4.0. Troque-o pelo texto completo (https://creativecommons.org/licenses/by/4.0/legalcode.txt). Para código, escolha outra em https://choosealicense.com
@@ -79,7 +89,7 @@ Tudo aqui é gratuito num repositório público. Os nomes dos botões podem muda
 
 ## 3. O trabalho
 
-- [ ] Abra a issue de \`docs/primeira-issue.md\`
+- [ ] Abra a issue de \`docs/primeira-issue.md\`: a página de regras ainda traz a regra antiga. A issue da agenda, que você escreveu no jogo, está em \`docs/issue-da-agenda.md\`, já resolvida
 - [ ] Crie uma branch, faça a mudança em commits pequenos e abra o pull request com \`Closes #1\`
 - [ ] Leia o seu diff como se fosse de outra pessoa e espere o check ficar verde
 - [ ] Peça a revisão de alguém. Sem ninguém por perto, espere um dia e revise você mesmo
@@ -102,7 +112,9 @@ Everything here is free on a public repository. Button names may shift a little;
 ## 1. The repository
 
 - [ ] Create the \`ninho-aberto\` repository at https://github.com/new, public, without an automatic README
-- [ ] Upload the files in this folder, including the \`.github\` folder. On a computer you can use GitHub Desktop: on the website, folders starting with a dot are often hidden in the file picker
+- [ ] Open the repository, click **Add file › Upload files** (in an empty repository, use the link to upload existing files) and drag in the files and the \`docs\` and \`scripts\` folders
+- [ ] The \`.github\` folder is often hidden on computers. Create each of its files on the website: **Add file › Create new file**, type the path as the name, such as \`.github/workflows/links.yml\` (each \`/\` makes a folder), paste the content and click **Commit changes**
+- [ ] If you prefer an app, GitHub Desktop does this without a terminal: clone the repository, copy all the files into its folder, commit and click **Push origin**
 - [ ] In **CODEOWNERS**, replace \`YOUR-USERNAME\` with your username
 - [ ] In **CONTRIBUTING.md**, check that everything holds for your project
 - [ ] The \`LICENSE\` file has a summary of CC BY 4.0. Replace it with the full text (https://creativecommons.org/licenses/by/4.0/legalcode.txt). For code, pick another at https://choosealicense.com
@@ -115,7 +127,7 @@ Everything here is free on a public repository. Button names may shift a little;
 
 ## 3. The work
 
-- [ ] Open the issue in \`docs/primeira-issue.md\`
+- [ ] Open the issue in \`docs/first-issue.md\`: the rules page still has the old rule. The schedule issue you wrote in the game is in \`docs/schedule-issue.md\`, already solved
 - [ ] Create a branch, make the change in small commits and open the pull request with \`Closes #1\`
 - [ ] Read your diff as if it were someone else's and wait for the check to go green
 - [ ] Ask someone for a review. With nobody around, wait a day and review it yourself
@@ -138,7 +150,7 @@ export function montarPacote(P, entregas, a, itensDe) {
   const add = (n, txt) => { if (txt) arqs[`ninho-aberto/${n}`] = txt.replace(/\n*$/, '\n'); };
   add('README.md', e.readme?.texto);
   for (const [n, txt] of Object.entries({ ...e.mudanca?.arquivos })) if (/\.html$/.test(n)) add(n, txt);
-  for (const [n, txt] of Object.entries({ ...e.revisao?.arquivos })) if (/\.md$/.test(n)) add(n, txt);
+  for (const [n, txt] of Object.entries({ ...e.revisao?.arquivos })) if (/\.md$/.test(n)) add(n === 'regras.md' ? L('docs/regras-votadas.md', 'docs/voted-rules.md') : n, txt); // na raiz, brigaria com regras.html no Pages
   add('CONTRIBUTING.md', L(`# Como contribuir
 
 1. Veja se já existe uma issue sobre o assunto. Se não, abra uma e conte o problema.
@@ -214,7 +226,18 @@ Closes #
   add('.github/workflows/links.yml', WORKFLOW);
   add('.github/CODEOWNERS', L('# Quem é chamado para revisar cada parte. Vale a última regra que casar.\n*                   @SEU-USUARIO\n/.github/           @SEU-USUARIO\n', '# Who is asked to review each part. The last matching rule wins.\n*                   @YOUR-USERNAME\n/.github/           @YOUR-USERNAME\n'));
   add('scripts/links.mjs', LINKS_MJS);
-  add('docs/primeira-issue.md', e.issue?.texto);
+  add(L('docs/issue-da-agenda.md', 'docs/schedule-issue.md'), e.issue?.texto);
+  add(L('docs/primeira-issue.md', 'docs/first-issue.md'), L(`A página \`regras.html\` ainda diz “Uma peça por ficha”. A vila votou duas peças por ficha, até o tamanho de uma mochila. Quem lê o site chega com a regra antiga.
+
+- [ ] \`regras.html\` diz duas peças por ficha
+- [ ] A página diz o limite de tamanho: uma mochila
+- [ ] \`regras.html\` e \`docs/regras-votadas.md\` dizem a mesma coisa
+`, `The \`regras.html\` page still says one item per token. The village voted for two items per token, up to the size of a backpack. Anyone reading the site arrives with the old rule.
+
+- [ ] \`regras.html\` says two items per token
+- [ ] The page gives the size limit: a backpack
+- [ ] \`regras.html\` and \`docs/voted-rules.md\` say the same thing
+`));
   add('docs/decisao.md', e.decisao?.texto);
   add(L('ROTEIRO.md', 'WALKTHROUGH.md'), passos());
   const linhas = [`# ${L('Parecer do projeto', 'Project report')}: ${tx(P.titulo)}`, '', L(`**${a.nota} de 100 pontos**, mínimo ${P.minimo}. ${a.aprovado ? 'Aprovado.' : 'Ainda não aprovado.'}`, `**${a.nota} out of 100 points**, minimum ${P.minimo}. ${a.aprovado ? 'Passed.' : 'Not passed yet.'}`), '', L('Atividade do Weaver.hub, da Code Fauna, feita num repositório simulado.', 'A Weaver.hub activity by Code Fauna, done in a simulated repository.')];

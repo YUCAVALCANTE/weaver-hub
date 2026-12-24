@@ -9,6 +9,7 @@ import { telaMissao } from './missao.js';
 import { telaRevisao, itensDevidos } from './revisao.js';
 import { telaDiagnostico } from './diagnostico.js';
 import { telaProjeto } from './projeto.js';
+import { LINKS_MJS, WORKFLOW } from './pacote.js';
 import { telaCertificado } from './certificado.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
@@ -208,6 +209,14 @@ function telaDiario() {
 // ---------- prática: passos para fazer na própria conta do GitHub, marcados à mão e guardados só no aparelho ----------
 const praticaTotal = () => C.pratica.reduce((s, a) => s + a.passos.length, 0);
 const praticaFeita = () => C.pratica.reduce((s, a, i) => s + a.passos.filter((_, k) => E.estado().pratica?.[`${i + 1}.${k + 1}`]).length, 0);
+// um arquivo para levar à conta de verdade: fechado de início, com botão de copiar
+function arquivoPronto([nome, texto]) {
+  const copiar = h('button', { type: 'button', class: 'btn palha mini', onclick: async () => {
+    try { await navigator.clipboard.writeText(texto); anunciar(copiar.textContent = L('Copiado', 'Copied')); } catch { getSelection().selectAllChildren(pre); }
+  } }, L('Copiar', 'Copy'));
+  const pre = h('pre', { class: 'cod', tabindex: '0', 'aria-label': nome }, texto);
+  return h('details', { class: 'arq-pronto' }, h('summary', {}, L('Arquivo ', 'File '), h('code', {}, nome)), h('div', { class: 'acoes' }, copiar), h('div', { class: 'bloco-cod' }, pre));
+}
 function telaPratica(ato) {
   const conta = h('p', { class: 'pr-conta', role: 'status' });
   const dizerConta = () => { conta.textContent = L(`${praticaFeita()} de ${praticaTotal()} passos feitos`, `${praticaFeita()} of ${praticaTotal()} steps done`); };
@@ -225,7 +234,7 @@ function telaPratica(ato) {
           cx.checked = !!E.estado().pratica?.[chave];
           return h('li', {}, cx, h('div', {}, h('label', { for: idc }, rico(txt, 'span')),
             url ? h('a', { href: getLang() === 'en' ? url.replace('/pt/', '/en/') : url, target: '_blank', rel: 'noopener' }, L('Como fazer, na documentação', 'How to, in the docs'), h('span', { class: 'visualmente-oculto' }, L(` do passo ${k + 1} (abre em outra aba)`, ` for step ${k + 1} (opens in a new tab)`))) : null));
-        })))))), rodape());
+        })), i === 3 ? [['.github/workflows/links.yml', WORKFLOW], ['scripts/links.mjs', LINKS_MJS]].map(arquivoPronto) : null)))), rodape());
   const alvo = ato && raiz.querySelector(`#pratica-${ato} h2`);
   (alvo || raiz.querySelector('h1')).focus();
   alvo?.scrollIntoView({ block: 'start' });

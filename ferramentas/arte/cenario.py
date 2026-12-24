@@ -94,7 +94,7 @@ def mapa(k='wm'):
     f += peca(k, 'M140 266 C134 256 140 250 152 252 C270 264 410 266 500 330 C520 344 528 356 534 372 C530 330 530 200 540 104 H574 C584 200 584 330 580 372 C586 356 594 344 614 330 C704 266 842 264 960 252 C972 250 978 256 972 266 C852 292 730 300 640 372 C600 408 594 494 594 584 C594 604 600 614 616 612 C720 580 880 584 1044 570 C1058 568 1064 576 1056 586 C900 608 740 614 640 664 C600 688 596 784 600 844 C604 914 630 954 700 974 C668 988 632 982 606 976 C594 998 564 1004 554 980 C538 1002 512 998 500 976 C474 984 444 988 412 974 C482 954 508 914 512 844 C516 784 512 688 472 664 C372 614 212 608 56 586 C48 576 54 568 68 570 C232 584 392 580 496 612 C512 614 520 604 520 584 C520 494 514 408 474 372 C384 300 260 292 140 266Z', MA)
     # as hastes sobem dos galhos e somem dentro da copa, que é desenhada por cima
     f += ''.join(peca(k, d, MA) for d in ('M282 100 C290 180 316 240 344 284 L324 284 C296 240 272 190 264 100Z', 'M830 100 C822 180 796 240 768 284 L788 284 C816 240 840 190 848 100Z'))
-    f += folhas(k, 290, 128, 560, 2) + folhas(k, 824, 124, 560, 3) + folhas(k, 556, 92, 620, 4)
+    f += folhas(k, 306, 128, 540, 2) + folhas(k, 817, 124, 540, 3) + folhas(k, 556, 92, 620, 4)
     f += moita((440, 484, 520, 606, 646, 680), 990, 31)
     P = [(190, 372), (360, 372), (752, 372), (922, 372), (92, 684), (248, 684), (404, 684), (710, 684), (866, 684), (1022, 684)]
     f += ''.join(liga(x, y0, y-78) for (x, y), y0 in zip(P, (266, 282, 282, 266, 584, 590, 600, 600, 590, 584)))
@@ -166,6 +166,8 @@ def trama(n=192, p=24):
             else:
                 s += f'<rect x="{x+2}" y="{y-2}" width="{p-4}" height="{p+4}" rx="5" fill="{c}" stroke="#dcbf80" stroke-width="1.4"/><path d="M{x+9} {y+2} v{p-4} M{x+15} {y+2} v{p-4}" stroke="#e2c88e" stroke-width="1.2"/>'
     return s
+# os três ninhos da capa: x, centro do galho, meia espessura, escala e quanto já foi tecido
+PENDEM = ((1246, 531, 13, .5, 2), (1307, 513, 12, .62, 4), (1366, 503, 10, .5, 4))
 def arruma_cena(t):
     """a cena da ementa, com os ninhos pendurados em galhos de ponta redonda (e não na folhagem) e o chão passando da borda"""
     def troca(a, b):
@@ -173,16 +175,29 @@ def arruma_cena(t):
         assert t.count(a) == 1, (t.count(a), a[:60])
         t = t.replace(a, b)
     troca('M0 640 C200', 'M-40 640 C200'); troca('1400 556 1440 566 L1440 900 L0 900Z', '1400 556 1490 566 L1490 900 L-40 900Z')
+    troca('translate(880 96) scale(0.8)', 'translate(860 134) scale(0.8)')   # a nuvem inteira abaixo do corte da capa
     troca('M0 720 C260', 'M-40 720 C260'); troca('1220 700 1440 680 L1440 900 L0 900Z', '1220 700 1490 680 L1490 900 L-40 900Z')
     troca('M1150 900 C1146 800 1150 700 1140 620 C1120 560 1080 520 1010 500 L1018 482 C1090 500 1130 530 1150 570 C1150 510 1138 460 1110 420 L1128 410 C1160 456 1172 510 1168 570 C1190 520 1240 486 1310 470 L1314 488 C1250 504 1200 546 1186 610 C1180 700 1188 800 1196 900Z',
           'M1108 778 C1128 764 1142 744 1145 714 C1147 690 1146 660 1140 630 C1112 572 1066 540 990 524 C974 521 976 504 992 506 C1062 514 1112 536 1142 568 C1144 520 1132 460 1110 420 L1140 410 C1166 456 1174 510 1172 562 C1206 526 1300 498 1398 492 C1414 491 1416 508 1400 511 C1310 524 1206 556 1188 630 C1181 668 1180 696 1184 718 C1188 744 1206 762 1244 772 C1224 780 1206 778 1193 774 C1187 794 1160 796 1150 786 C1138 794 1116 792 1108 778Z')
     troca('M1146 728 C1060 720 920 722 760 736 L758 752 C920 740 1060 738 1150 744Z', 'M1146 726 C1060 718 920 720 768 733 C750 735 751 753 769 752 C920 741 1060 739 1150 746Z')
-    for a, x, y, e in (('translate(1050 468) scale(0.9)', 1052, -400, .74), ('translate(1240 466) scale(0.85)', 1284, 527, .84), ('translate(1350 456) scale(0.75)', 1350, 513, .7), ('translate(1150 486) scale(1.0)', 1220, 550, .66)):
-        troca(a, f'translate({x} {y}) scale({e})')
+    # os ninhos da ementa dão lugar aos do jogo, no mesmo galho e longe do tronco
+    def tira(a):
+        nonlocal t
+        i = t.index(f'<g transform="{a}">'); f, nivel = i, 0
+        for m in re.finditer(r'<g[ >]|</g>', t[i:]):
+            nivel += 1 if m[0] != '</g>' else -1
+            if nivel == 0: f = i + m.end(); break
+        t = t[:i] + t[f:]
+    for a in ('translate(1050 468) scale(0.9)', 'translate(1240 466) scale(0.85)', 'translate(1350 456) scale(0.75)', 'translate(1150 486) scale(1.0)'): tira(a)
     # a árvore distante da ementa dá lugar às mesmas acácias do resto do jogo, pousadas no morro
     a = t.index('<g transform="translate(560 600) scale(0.5)" opacity=".55">'); b = t.index('<path d="M1108 778') ; b = t.rindex('<g', a, b)
     t = t[:a] + acacia_longe('wc', 560, 618, .78) + acacia_longe('wc', 452, 626, .46) + t[b:]
     # raízes que entram na terra: sombra de contato atrás do tronco, capim na frente, e os cordões dão a volta no galho
     i = t.index('M1108 778'); i = t.rindex('<g', 0, i)
     t = t[:i] + '<ellipse cx="1172" cy="776" rx="104" ry="13" fill="#3a1c0a" opacity=".45" filter="url(#wc-chao)"/>' + t[i:]
-    return '<defs><filter id="wc-chao" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>' + t + moita((1106, 1134, 1190, 1226), 784) + laco(1284, 519, 11, .8) + laco(1350, 505, 10, .7) + laco(1220, 541, 14, .7)
+    # a raiz da esquerda no mesmo marrom do tronco, com a luz só de leve
+    raiz = '<path d="M1116 780 C1136 766 1150 746 1152 712" fill="none" stroke="#74481f" stroke-width="15" stroke-linecap="round" opacity=".85" filter="url(#wc-raiz)"/>'
+    tecido = lambda k, est, sd: re.sub(r'<path [^>]*stroke-dasharray="1 8"[^>]*/>', '', ninho(k, est, sd))   # sem o contorno do que falta: aqui é cena, não mapa
+    pendem = ''.join(f'<g transform="translate({x} {y + q + 2 + 28*e:.0f}) scale({e})">{tecido(f"wn{n}", est, n + 1)}</g>' for n, (x, y, q, e, est) in enumerate(PENDEM))
+    nos = ''.join(laco(x, y, q, .7) for x, y, q, e, est in PENDEM)
+    return '<defs><filter id="wc-raiz" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter><filter id="wc-chao" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>' + ''.join(defs(f'wn{n}') for n in range(3)) + t + raiz + moita((1106, 1134, 1190, 1226), 784) + pendem + nos

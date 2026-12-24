@@ -86,11 +86,14 @@ ok(await p.locator('.foco-corpo .fichas label').count() >= 3, 'revisão mostra u
 const ctx2 = await b.newContext({ viewport: { width: 390, height: 844 }, locale: 'pt-BR', isMobile: true, hasTouch: true });
 const q = await ctx2.newPage();
 q.on('pageerror', e => erros.push(e.message));
+await q.goto(`${BASE}#/diagnostico`);
+await q.locator('.lista-atos a').first().waitFor();
+ok((await q.locator('.lista-atos a').allTextContents()).every((x, i) => x.includes(C.atos[i].pt) && C.mundos.filter(m => m.ato === i + 1).every(m => x.includes(m.nome_pt))), 'a escolha do galho diz o nome e os ninhos de cada um');
 await q.goto(`${BASE}#/diagnostico/2`);
 const ato2 = C.mundos.filter(m => m.ato === 2);
 const ids2 = ato2.flatMap(m => m.missoes);
 for (const k of [0, 1, 2, 3, 4]) {
-  const id = ids2[Math.round(k * (ids2.length - 1) / 4)], ex = C.missoes[id].revisao[0];
+  const id = C.amostra[1][k], ex = C.missoes[id].revisao[0];
   await responder(q, ex);
   await q.locator('.piso-botoes .btn').click();
 }
