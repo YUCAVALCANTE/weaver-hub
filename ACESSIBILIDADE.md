@@ -1,11 +1,36 @@
-# Acessibilidade · site da ementa do Weaver.hub
+# Acessibilidade do Weaver.hub
 
-Meta: WCAG 2.2 nível AA.
+Auditoria feita em 23/12/2026. Meta: WCAG 2.2 nível AA em todas as telas do jogo, da ementa, das aulas e da página 404.
 
-- Teste automático (`testes/acessibilidade.mjs`, roda no CI): axe-core com as regras WCAG 2.0, 2.1 e 2.2 A/AA e boas práticas, em português e inglês, no computador (1280 px), no celular (390 px) e em 320 px, com e sem animação, e com todos os mundos da ementa abertos. Também confere rolagem lateral e alvos de toque de pelo menos 24 px.
-- Todo o conteúdo está no HTML antes do JavaScript; o script só troca o idioma, anima o painel e filtra a ementa.
-- Botão de pausar animações no topo (fica guardado no navegador) e respeito a "reduzir movimento" do sistema.
-- Ementa em `<details>`/`<summary>`: abre com teclado e leitor de tela sem script.
-- O mascote tem descrição em texto; a arte decorativa fica escondida dos leitores de tela.
-- Nenhuma informação depende só de cor: status e alertas têm texto.
-- Testes com pessoas e tecnologias assistivas ainda são necessários antes de declarar conformidade total.
+## Como foi feita
+
+O script `testes/acessibilidade.mjs` abre o site no Chromium (Playwright) e passa o [axe-core](https://github.com/dequelabs/axe-core) com as regras WCAG 2.0, 2.1 e 2.2 (A e AA) e as boas práticas. Em cada tela ele também confere:
+
+- se a página rola para o lado (não pode; WCAG 1.4.10);
+- se algum alvo de toque fica menor que 24 × 24 px (WCAG 2.5.8), fora links dentro de texto corrido.
+
+Roda em três tamanhos: computador (1280 × 900), iPhone 13 e 320 px de largura, em português (com "reduzir movimento" ligado) e em inglês. O check `conteudo` roda a auditoria em todo pull request, que só entra com zero problemas.
+
+## Telas auditadas
+
+- Início com progresso, ajustes, ninho aberto, caderno, selos, certificado, revisão espaçada, "Já sei um pouco" e projeto final, inclusive uma entrega na mesa e um pull request aberto.
+- Missão em tela focada: abertura; uma pergunta de cada tipo (escolha, várias certas, classificar, ordenar, conta, lacunas, texto, revisar um diff, quadro e mesa), cada uma vazia, com o aviso de resposta em branco e com o acerto; e uma resposta errada.
+- Ementa, índice das aulas, aulas dos mundos 1 e 10 e página 404.
+
+## O que a auditoria achou e como ficou
+
+| Problema | Onde | Critério | Correção |
+|---|---|---|---|
+| Página rolando para o lado em 320 px | topo, mapa e título de aula com nome de arquivo comprido | 1.4.10 | topo mais compacto; o nome comprido quebra |
+| Região que rola sem foco de teclado | código com lacunas, diff da revisão, desenho das branches | 2.1.1 | a região recebe foco e tem nome |
+| Caixa de marcar com 22 px | ajustes e revisão do diff | 2.5.8 | 24 px |
+| Dois blocos de navegação com o mesmo nome | início | boas práticas | cada um tem nome próprio |
+
+## O que mais o jogo faz
+
+- Tudo funciona pelo teclado: escolhas são campos nativos dentro de rótulos; ordenar tem botões "subir" e "descer"; o quadro move cartões por seletor, sem exigir arrastar; na mesa, tudo são botões, abas e formulários.
+- No diff, linha que entra e linha que sai têm sinal (+ e −), não só cor. O desenho das branches tem descrição em texto.
+- O foco vai para o título de cada passo; acerto e erro são anunciados e explicados em texto.
+- "Reduzir movimento" (do sistema ou dos ajustes) para as animações.
+- Texto maior, alto contraste e sons desligados por padrão.
+- Páginas de aula legíveis sem JavaScript.

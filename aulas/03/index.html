@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Issues que dá para resolver: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 3 do Weaver.hub: Escrever contexto, passos, resultado esperado e escopo de uma tarefa. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/03/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Issues que dá para resolver: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 3 do Weaver.hub: Escrever contexto, passos, resultado esperado e escopo de uma tarefa. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/03/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Issues que dá para resolver",
+  "description": "Mundo 3 do Weaver.hub: Escrever contexto, passos, resultado esperado e escopo de uma tarefa. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/03/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Issue",
+   "Impacto",
+   "Reproduzir",
+   "Hipótese",
+   "Triagem",
+   "Formulário de issue",
+   "YAML",
+   "Critério de aceite",
+   "Sub-issue"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Issues que dá para resolver",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/03/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 3</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 3 · Issues</p>
+    <h1>Issues que dá para resolver</h1>
+    <p class="sub">Transformar uma reclamação vaga numa issue que dá para resolver. Ao final, você vai saber: escrever contexto, passos, resultado esperado e escopo de uma tarefa.</p>
+    <p><a class="btn barro" href="../../#/mundo/3">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 3.1</p>
+      <h2 id="c0">“O mapa está péssimo!!!”</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>Chegou uma issue nova: “O mapa está péssimo!!! Arrumem isso”. Três tecelões leram, ninguém soube o que fazer, e ela está aberta há duas semanas.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Uma <strong>issue</strong> é uma conversa sobre uma coisa só: um problema, uma ideia, uma tarefa. Ela é boa quando outra pessoa consegue <strong>agir</strong> sem voltar para perguntar. Para um problema, isso pede: onde acontece, o que você fez, o que esperava, o que aconteceu, e por que importa.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Issue</dt><dd>Registro numerado de um problema, ideia ou tarefa, com conversa.</dd></div>
+          <div><dt>Impacto</dt><dd>Quem é prejudicado e quanto. Ajuda a decidir a ordem.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Você vai responder à pessoa com educação. O que precisa perguntar para conseguir agir?</strong> Por trás do “péssimo!!!” há uma informação que falta a você. Quem reclama está ajudando, mesmo irritado; cobrar conserto só afasta.</li>
+        <li><strong>A pessoa respondeu. Reescreva a issue para que qualquer tecelão consiga agir.</strong> A mesma reclamação, agora em cinco linhas que alguém pode pegar e resolver hoje.</li>
+        <li><strong>Na lista de issues, só aparece o título. Qual deles faz a pessoa certa abrir?</strong> Título é para ser <strong>achado</strong>: daqui a um mês, alguém vai buscar por “telefone” ou “posto”.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Aba <strong>Issues</strong> › <strong>New issue</strong>. No texto, <code class="curto">@nome</code> avisa uma pessoa e <code class="curto">#12</code> cria um link para a issue ou o pull request 12. Dá para arrastar uma imagem para dentro do campo; antes, veja se ela não mostra dado pessoal. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/creating-an-issue">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Issue boa: onde, o que era esperado, o que acontece e quem é afetado. Uma coisa por issue.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> “The map is terrible!!!”. A good issue: where, what was expected, what happens and who is affected. One thing per issue.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 3.2</p>
+      <h2 id="c1">Aqui funciona</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-chico.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Chico, tico-tico</p><p>Me disseram que o link do mapa não abre. Eu cliquei e abriu! Respondi “aqui funciona” e fechei a issue. Aí mais três pessoas reclamaram da mesma coisa.</p></div></div>
+      <h3>A ideia</h3>
+      <p><strong>Reproduzir</strong> é fazer o problema acontecer de novo, de propósito. Enquanto você não consegue, está chutando. Quando “aqui funciona”, a pergunta útil é: <strong>o que é diferente</strong> entre lá e cá? Quem consegue reproduzir com poucos passos já resolveu metade.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Reproduzir</dt><dd>Seguir passos que fazem o problema aparecer sempre.</dd></div>
+          <div><dt>Hipótese</dt><dd>Uma explicação possível que dá para testar.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Compare os relatos. O que há em comum entre os casos que falham?</strong> Duas colunas despistam: horário e aparelho variam dos dois lados. Só o caminho separa <strong>todos</strong> os que falham de <strong>todos</strong> os que funcionam.</li>
+        <li><strong>O Chico fechou a issue #11 cedo demais. Ache a causa nos arquivos, conte-a na própria #11 e reabra a issue.</strong> No GitHub, <code class="curto">Mapa.md</code> e <code class="curto">mapa.md</code> são nomes <strong>diferentes</strong>. No Windows e no Mac, em geral, dá na mesma, e por isso muita gente só descobre depois de publicar. Este é o “aqui funciona” mais comum que existe.</li>
+        <li><strong>No seu relato, separe o que você <strong>viu</strong> do que você <strong>acha</strong>.</strong> Hipótese é bem-vinda, desde que <strong>escrita como hipótese</strong>. Quem for resolver testa a sua ideia sem tomar palpite por fato.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Uma issue fechada pode ser <strong>reaberta</strong> (<strong>Reopen issue</strong>). E procure antes de abrir: a caixa de busca da aba Issues aceita <code class="curto">is:issue mapa</code>, que inclui as fechadas. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> “Aqui funciona” não encerra a conversa: pergunte o que há de diferente e escreva os passos.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Works for me. “Works for me” doesn&#x27;t end the conversation: ask what&#x27;s different and write down the steps.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 3.3</p>
+      <h2 id="c2">Triagem de segunda-feira</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-jao.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Mestre Jão, joão-de-barro</p><p>Segunda-feira, quatro issues novas. Uma repetida, uma que não vamos fazer, uma que já se resolveu e uma que é de verdade. Triar é decidir rápido <strong>o próximo passo de cada uma</strong>, sem resolver nenhuma ainda.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Na triagem, cada issue sai com um destino: <strong>aceita</strong> (vai para a fila), <strong>falta informação</strong> (pergunta feita), <strong>duplicada</strong> (fecha apontando para a primeira) ou <strong>não planejada</strong> (fecha explicando o motivo). Pergunta de uso não é issue: responda ou leve para as <strong>Discussions</strong>, a área de conversa do repositório. Fechar não é grosseria; grosseria é deixar alguém sem resposta. Um <strong>formulário de issue</strong> evita metade desse trabalho, porque pergunta o necessário já na entrada.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Triagem</dt><dd>Passar por cada item novo decidindo o próximo passo.</dd></div>
+          <div><dt>Formulário de issue</dt><dd>Arquivo em <code class="curto">.github/ISSUE_TEMPLATE/</code> que vira campos para preencher.</dd></div>
+          <div><dt>YAML</dt><dd>Formato de texto feito de <code class="curto">nome: valor</code>, em que os espaços no começo da linha importam.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Faça a triagem das quatro issues abertas. Uma delas é de verdade e deve continuar aberta.</strong> O <strong>motivo</strong> do fechamento importa: “não planejada” e “concluída” contam histórias diferentes para quem busca depois. E a decisão sobre escopo saiu do README, não do humor de quem fez a triagem.</li>
+        <li><strong>Vai fechar a #23 (feiras do país todo). Qual comentário deixar?</strong> Um não claro e gentil respeita mais do que um talvez eterno.</li>
+        <li><strong>Complete o formulário para que os próximos relatos já cheguem com o que você precisa.</strong> Dois campos obrigatórios resolvem as perguntas que você fazia toda segunda. Peça pouco: cada campo a mais espanta alguém. A etiqueta <code class="curto">bug</code> precisa já existir no repositório; se não existir, a issue abre sem ela. (Em repositório privado, o <code class="curto">required</code> não bloqueia o envio.)</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Em <strong>Close issue</strong>, a seta ao lado do botão abre os motivos: concluída, não planejada ou duplicada. Os formulários aparecem quando alguém toca em <strong>New issue</strong>. <a href="https://docs.github.com/pt/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Triar é dar um próximo passo a cada issue, com motivo. Um não gentil vale mais que o silêncio.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Monday triage. Triage gives every issue a next step, with a reason. A kind no beats silence.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 3.4</p>
+      <h2 id="c3">Fatiar o bolo inteiro</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>A prefeitura gostou do guia e pediu: “façam a versão para a festa do bairro, no dia 30”. O Chico abriu uma issue: “Fazer a versão da festa”. Ela ficou uma semana parada, porque ninguém sabe por onde começar.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Trabalho grande se divide em <strong>fatias que já servem para alguma coisa</strong>, não em camadas que só servem juntas. Cada fatia vira uma issue com <strong>critérios de aceite</strong>: frases que dá para conferir com sim ou não. No GitHub, as partes ficam ligadas à maior como <strong>sub-issues</strong>, e uma pode estar <strong>bloqueada por</strong> outra.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Critério de aceite</dt><dd>Condição que se confere com sim ou não para dizer “feito”.</dd></div>
+          <div><dt>Sub-issue</dt><dd>Issue ligada a uma maior; o progresso aparece na principal.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Qual critério dá para conferir com sim ou não?</strong> Até “claro” pode virar critério, se você disser <strong>como</strong> confere: foi o que o último item fez.</li>
+        <li><strong>Como dividir “Fazer a versão da festa” em quatro issues?</strong> Teste da fatia: se o projeto parasse hoje, o que já está pronto serve para alguém?</li>
+        <li><strong>Escreva a issue da programação, pronta para alguém pegar.</strong> Quem pegar esta issue sabe quando terminou. As caixas viram uma barra de progresso, e o “fora do escopo” segura o bolo de crescer no meio do caminho.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Dentro de uma issue, <strong>Create sub-issue</strong> cria as partes, e em <strong>Relationships</strong> dá para marcar <strong>blocked by</strong> ou <strong>blocking</strong>. São até oito níveis, mas dois costumam bastar. <a href="https://docs.github.com/pt/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Divida em fatias que já servem, com critérios de sim ou não e o que fica de fora.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Slicing the whole cake. Split into slices that are already useful, with yes-or-no criteria and what&#x27;s out of scope.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><a href="../02/">‹ Mundo 2</a> <a href="../04/">Mundo 4 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

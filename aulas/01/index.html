@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Repositório, histórico e commits: aula grátis de GitHub · Weaver.hub</title>
+<meta name="description" content="Mundo 1 do Weaver.hub: Separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<link rel="canonical" href="https://yucavalcante.com/weaver-hub/aulas/01/">
+<meta name="theme-color" content="#f6ead2">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Repositório, histórico e commits: aula grátis de GitHub · Weaver.hub">
+<meta property="og:description" content="Mundo 1 do Weaver.hub: Separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.">
+<meta property="og:url" content="https://yucavalcante.com/weaver-hub/aulas/01/">
+<meta property="og:image" content="https://yucavalcante.com/weaver-hub/img/og.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../css/jogo.css?v=1">
+<link rel="stylesheet" href="../../css/aula.css?v=1">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Repositório, histórico e commits",
+  "description": "Mundo 1 do Weaver.hub: Separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança. Quatro casos com a ideia, as palavras novas, a prática e a regra de cada um.",
+  "url": "https://yucavalcante.com/weaver-hub/aulas/01/",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+   "Lesson",
+   "Game"
+  ],
+  "educationalLevel": "Iniciante",
+  "teaches": [
+   "Repositório",
+   "Commit",
+   "Commit atômico",
+   "Corpo da mensagem",
+   "SHA",
+   "Blame",
+   "Revert",
+   ".gitignore"
+  ],
+  "image": "https://yucavalcante.com/weaver-hub/img/og.jpg",
+  "isPartOf": {
+   "@type": "Course",
+   "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
+   "url": "https://yucavalcante.com/weaver-hub/",
+   "provider": {
+    "@type": "Organization",
+    "name": "Code Fauna",
+    "url": "https://yucavalcante.com/code-fauna/"
+   }
+  },
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Code Fauna",
+    "item": "https://yucavalcante.com/code-fauna/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Weaver.hub",
+    "item": "https://yucavalcante.com/weaver-hub/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Aulas",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 4,
+    "name": "Repositório, histórico e commits",
+    "item": "https://yucavalcante.com/weaver-hub/aulas/01/"
+   }
+  ]
+ }
+]
+</script>
+<script src="/code-fauna/js/medicao.js" defer></script>
+</head>
+<body class="aula">
+<a class="pular" href="#aula">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-in">
+    <a class="voltar-cf" href="/code-fauna/" aria-label="Voltar para a Code Fauna"><span aria-hidden="true">‹</span><span class="vt" aria-hidden="true">Code Fauna</span></a>
+    <a class="marca" href="../../">Weaver<b>.hub</b></a>
+    <nav class="topo-acoes" aria-label="Atalhos"><a class="btn barro mini" href="../../">Jogar</a></nav>
+  </div>
+</header>
+<main id="aula" class="aula-in">
+  <nav class="trilha" aria-label="Você está em"><a href="../../">Weaver.hub</a> › <a href="../">Aulas</a> › Mundo 1</nav>
+  <header class="aula-topo">
+    <p class="kicker">Aula grátis · Mundo 1 · Ninho</p>
+    <h1>Repositório, histórico e commits</h1>
+    <p class="sub">Criar um repositório simulado e registrar duas versões do guia do bairro. Ao final, você vai saber: separar o estado atual do histórico e escrever uma mensagem de commit que explica a mudança.</p>
+    <p><a class="btn barro" href="../../#/mundo/1">Praticar este mundo jogando</a></p>
+  </header>
+    <section class="folha capitulo" aria-labelledby="c0">
+      <p class="kicker">Missão 1.1</p>
+      <h2 id="c0">guia_final_v3_AGORA_VAI</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>Oi! Eu sou o Weaver, tecelão desta acácia. A colônia tem um guia do bairro, e ele mora em sete arquivos: <code class="curto">guia_final</code>, <code class="curto">guia_final2</code>, <code class="curto">guia_final_v3_AGORA_VAI</code>… Ontem o Chico imprimiu o errado.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Um <strong>repositório</strong> é uma pasta que se lembra de tudo. Em vez de copiar o arquivo a cada mudança, você guarda <strong>commits</strong>: fotos do projeto inteiro, com autor, data e uma mensagem dizendo o que mudou. O <strong>Git</strong> é a ferramenta que faz isso no computador; o <strong>GitHub</strong> é o lugar na internet onde o repositório fica para a equipe trabalhar junto.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Repositório</dt><dd>A pasta do projeto com todo o histórico dela.</dd></div>
+          <div><dt>Commit</dt><dd>Uma versão guardada do projeto, com autor, data e mensagem.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>O que o Git faz pelo guia que a coleção de cópias não faz?</strong> Com cópias, a pergunta “qual é a certa e quem mexeu?” não tem resposta. Com commits, tem: o <strong>histórico</strong> responde.</li>
+        <li><strong>Primeiro, o lugar: crie o repositório do guia.</strong> Abra o <strong>Histórico</strong>: há um commit, e foi você quem fez. <strong>Público</strong> quer dizer que todos leem, e não que todos mudam. Sem o README, o repositório nasceria vazio, sem commit nenhum.</li>
+        <li><strong>A feira mudou de sexta para sábado. Corrija o guia e guarde o seu primeiro commit.</strong> Neste jogo, <strong>mesa</strong> é o lugar das edições ainda sem commit. <strong>Editar</strong> e <strong>guardar</strong> são dois passos: a edição fica na mesa até você fazer o commit. No galho lá em cima apareceu mais uma conta: é a sua versão.</li>
+        <li><strong>Git ou GitHub? Ponha cada frase no ninho certo.</strong> O Git existe sem o GitHub, e há outros sites que hospedam repositórios Git. Este jogo é sobre o que acontece <strong>no GitHub</strong>; os comandos do Git no terminal moram no Raven.sh.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Primeiro a <strong>conta</strong>: em github.com, <strong>Sign up</strong>, confirme o e-mail e ligue a verificação em duas etapas em <strong>Settings › Password and authentication</strong>. Guarde os códigos de recuperação fora do computador: sem eles, perder o celular pode ser perder a conta. Depois, para criar um repositório, toque no <strong>+</strong> no alto da página e em <strong>New repository</strong>. Ligue <strong>Add README</strong> para o repositório já nascer com um commit. Editando um arquivo pelo navegador (ícone do lápis), o botão verde se chama <strong>Commit changes</strong>. <a href="https://docs.github.com/pt/repositories/creating-and-managing-repositories/quickstart-for-repositories">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Um arquivo atual e um histórico de commits valem mais que sete cópias “finais”.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> guide_final_v3_THIS_ONE. One current file and a history of commits beat seven “final” copies.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c1">
+      <p class="kicker">Missão 1.2</p>
+      <h2 id="c1">O que cabe num commit</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-chico.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Chico, tico-tico</p><p>Fui rápido, hein? Arrumei a horta, troquei o ramal do posto e mudei a cor do cartaz. Tudo num commit só, com a mensagem “ajustes”. O Mestre Jão olhou, suspirou e disse: “Chico, e se o ramal estiver errado?”.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Um bom commit guarda <strong>uma ideia só</strong>. Assim dá para ler, revisar e desfazer aquela ideia sem mexer nas outras. A <strong>mensagem</strong> completa a frase “se este commit entrar, ele vai…”: <em>corrigir o ramal do posto</em>. Se precisar de um “e também”, provavelmente são dois commits. O motivo, quando não é óbvio, vai no corpo da mensagem, depois de uma linha em branco.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Commit atômico</dt><dd>Um commit com uma mudança só, completa, que dá para desfazer sozinha.</dd></div>
+          <div><dt>Corpo da mensagem</dt><dd>O texto depois da primeira linha, onde se conta o motivo.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Leia as mensagens do histórico do Chico. Daqui a seis meses, qual ajuda e qual não ajuda?</strong> “update feira.md” parece bom, mas só repete o que o Git já mostra: qual arquivo mudou. A mensagem existe para dizer o que o diff <strong>não</strong> diz: a intenção.</li>
+        <li><strong>O Chico deixou duas correções misturadas na mesa. Guarde cada uma no seu commit.</strong> Agora, se o ramal novo estiver errado, dá para desfazer <strong>só o ramal</strong>, e a horta continua corrigida.</li>
+        <li><strong>Este commit tira o horário de domingo da biblioteca. Escreva a mensagem inteira: resumo, linha em branco e motivo.</strong> Resumo curto para quem passa os olhos; corpo para quem precisa entender. O diff mostra <strong>o quê</strong>; só você sabe o <strong>porquê</strong>.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Na janela <strong>Commit changes</strong>, o campo de cima é o resumo e <strong>Extended description</strong> é o corpo. Com o lápis, cada arquivo vira um commit. Para pôr vários no mesmo commit, use <strong>Add file › Upload files</strong>, o editor github.dev, o GitHub Desktop (o programa gratuito do GitHub para usar repositórios no computador sem terminal) ou o Git no computador. <a href="https://docs.github.com/pt/pull-requests/reference/commits">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Um commit, uma ideia. A mensagem diz a intenção; o corpo, o motivo.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> What fits in one commit. One commit, one idea. The message tells the intent; the body, the reason.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c2">
+      <p class="kicker">Missão 1.3</p>
+      <h2 id="c2">O histórico como detetive</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-jao.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Mestre Jão, joão-de-barro</p><p>Sou o Jão. Construo ninho de barro há muito tempo, e aprendi que parede torta tem história. O mapa do guia manda as pessoas pela ponte interditada. Antes de consertar, quero saber <strong>quando</strong> isso entrou e <strong>por quê</strong>. Nada de caça às bruxas: caça à causa.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Todo commit tem um identificador, o <strong>SHA</strong> (algo como <code class="curto">9f2c1ab</code>), e aponta para o commit anterior, o <strong>pai</strong> dele. Seguindo os pais, você volta no tempo. Duas perguntas resolvem quase tudo: “o que mudou neste arquivo?” (histórico do arquivo) e “de que commit veio <strong>esta linha</strong>?” (<strong>blame</strong>, que apesar do nome serve para achar contexto, não culpado).</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>SHA</dt><dd>O identificador único de um commit. No dia a dia, usam-se as primeiras letras e números.</dd></div>
+          <div><dt>Blame</dt><dd>Visão do arquivo que mostra, linha a linha, o último commit que mexeu ali.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Em qual commit a ponte entrou no caminho?</strong> Boas mensagens fazem o histórico responder sozinho. Se todas dissessem “ajustes”, você teria de abrir uma por uma.</li>
+        <li><strong>Agora leia o commit <code class="curto">c41d0be</code>. O que ele conta além de quem mexeu?</strong> O motivo muda o conserto. Só voltar a rota antiga resolveria a ponte e traria de volta os 10 minutos a mais. E note o cuidado: conclua só o que está <strong>escrito</strong> no histórico.</li>
+        <li><strong>Monte a investigação de um erro no guia, do primeiro passo ao último.</strong> Do sintoma à causa, e só depois ao conserto. Quem conserta antes de entender costuma trazer de volta um problema antigo.</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>Abra um arquivo e use <strong>History</strong> para ver os commits dele, ou troque de <strong>Code</strong> para <strong>Blame</strong> no alto do arquivo. Tocar num commit abre o diff; o SHA curto aparece ao lado, com um botão para copiar o completo. <a href="https://docs.github.com/pt/repositories/working-with-files/using-files/viewing-and-understanding-files">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> Antes de consertar, descubra o commit e o motivo. Blame acha contexto, não culpado.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> History as a detective. Before fixing, find the commit and the reason. Blame finds context, not culprits.</p>
+    </section>
+    <section class="folha capitulo" aria-labelledby="c3">
+      <p class="kicker">Missão 1.4</p>
+      <h2 id="c3">Voltar sem apagar</h2>
+      <div class="fala"><img class="retrato" src="../../img/retrato-weaver.webp" alt="" width="96" height="96" loading="lazy"><div class="fala-papel"><p class="fala-quem">Weaver, tecelão</p><p>A prefeitura confirmou: a ponte fica fechada o ano todo. O Chico quer apagar o commit do atalho, “para ninguém ver”. Só que duas pessoas já baixaram o repositório, e depois do atalho entrou uma melhoria boa, a do portão verde.</p></div></div>
+      <h3>A ideia</h3>
+      <p>Num histórico compartilhado, desfaz-se <strong>somando</strong>: o <strong>revert</strong> cria um commit novo que faz o contrário do antigo. O erro continua visível, o conserto também, e quem já tem uma cópia segue sem susto. Apagar ou reescrever commits que outras pessoas já têm deixa cada um com uma história diferente.</p>
+      <h3>Palavras novas</h3>
+        <dl class="aula-termos">
+          <div><dt>Revert</dt><dd>Commit novo que desfaz as mudanças de um commit anterior.</dd></div>
+          <div><dt>.gitignore</dt><dd>Arquivo com a lista do que o Git deve deixar de fora, como temporários e senhas locais.</dd></div>
+        </dl>
+      <h3>O que você pratica</h3>
+      <ol class="pratica">
+        <li><strong>Desfaça o atalho da ponte sem perder o portão verde e sem apagar nada do histórico.</strong> O histórico tem agora quatro commits: criou, errou, melhorou, desfez. O revert tirou <strong>só</strong> a mudança do atalho, porque aquele commit tinha uma ideia só. É aqui que o commit atômico se paga.</li>
+        <li><strong>O Chico pergunta: “por que não apagar o commit de uma vez?”. Qual é o melhor motivo, neste caso?</strong> Regra prática: no que é só seu, arrume à vontade; no que já foi compartilhado, <strong>some</strong> um commit que desfaz. Exceção importante: <strong>senha vazada</strong> não se resolve com revert, porque continua no histórico. Você cuida disso no mundo 9.</li>
+        <li><strong>Entraram arquivos que ninguém deveria guardar. Escreva o <code class="curto">.gitignore</code> para deixá-los de fora daqui em diante.</strong> Uma regra por linha. E um detalhe que pega muita gente: o <code class="curto">.gitignore</code> só vale para arquivos que <strong>ainda não</strong> entraram no histórico. Os que já entraram precisam ser removidos num commit. E se o <code class="curto">.env</code> tinha senha e foi para o GitHub, <strong>troque a senha primeiro</strong>: remover o arquivo não a tira do histórico (mundo 9).</li>
+      </ol>
+      <h3>No GitHub de verdade</h3>
+      <p>No site, o botão <strong>Revert</strong> fica no pull request já integrado e abre outro com o desfazer. Para reverter um commit avulso, use o GitHub Desktop, o programa gratuito que dispensa o terminal, ou o Git no computador. Ao criar um repositório, o campo <strong>Add .gitignore</strong> oferece modelos prontos por linguagem. <a href="https://docs.github.com/pt/get-started/git-basics/ignoring-files">Ver na documentação do GitHub</a></p>
+      <p class="regra-aula"><span>Para o caderno:</span> No que já foi compartilhado, desfaça somando: reverta, não apague.</p>
+      <p lang="en" class="em-ingles"><span>In English:</span> Going back without erasing. In what&#x27;s already shared, undo by adding: revert, don&#x27;t delete.</p>
+    </section>
+  <nav class="vizinhos" aria-label="Outros mundos"><span></span> <a href="../02/">Mundo 2 ›</a></nav>
+</main>
+<footer class="rodape">
+  <p>Weaver.hub faz parte da <a href="/code-fauna/">Code Fauna</a>: jogos educacionais gratuitos e open source. Conteúdo sob CC BY-NC-SA 4.0. A colônia e seus casos são fictícios; os nomes e as telas do GitHub podem mudar com o tempo.</p>
+  <p class="links"><a href="/code-fauna/privacidade/">Privacidade</a> <a href="/code-fauna/termos/">Termos de uso</a></p>
+</footer>
+</body>
+</html>

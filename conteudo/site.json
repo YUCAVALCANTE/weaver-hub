@@ -6,7 +6,7 @@
  "slogan": "Build together.",
  "num": 34,
  "linha": "Code Fauna Core",
- "versao_css": 3,
+ "versao_css": 4,
  "esquema": "light",
  "cores": {
   "fundo": "#f6ead2"
@@ -16,12 +16,12 @@
  },
  "seo": {
   "titulo": {
-   "pt": "Curso de GitHub grátis para iniciantes · Weaver.hub",
-   "en": "Free GitHub course for beginners · Weaver.hub"
+   "pt": "Ementa do curso de GitHub para iniciantes · Weaver.hub",
+   "en": "GitHub for beginners: course syllabus · Weaver.hub"
   },
   "desc": {
-   "pt": "Curso grátis de GitHub e colaboração, jogando: 10 mundos de repositório, commits, README em Markdown, issues, quadro, branch, pull request, revisão, open source, Pages e Actions. Sem precisar programar. Em breve, em português e inglês.",
-   "en": "Free GitHub and collaboration course, played as a game: 10 worlds of repositories, commits, Markdown READMEs, issues, boards, branches, pull requests, review, open source, Pages and Actions. No coding needed. Coming soon, in Portuguese and English."
+   "pt": "Curso grátis de GitHub e colaboração, jogando: 10 mundos de repositório, commits, README em Markdown, issues, quadro, branch, pull request, revisão, open source, Pages e Actions. Sem precisar programar. Em português e inglês.",
+   "en": "Free GitHub and collaboration course, played as a game: 10 worlds of repositories, commits, Markdown READMEs, issues, boards, branches, pull requests, review, open source, Pages and Actions. No coding needed. In Portuguese and English."
   },
   "ensina": [
    "GitHub",
@@ -267,7 +267,7 @@
     "en": "Review, comments, tests and simple conflicts"
    },
    "missao": {
-    "pt": "Revisar duas mudanças incompatíveis enviadas por duas colegas da colônia.",
+    "pt": "Revisar duas mudanças incompatíveis enviadas por dois colegas da colônia.",
     "en": "Review two incompatible changes sent by two colony colleagues."
    },
    "sabe": {
@@ -532,20 +532,6 @@
   "pt": "Para o certificado: missões essenciais dos dez mundos e projeto final com pelo menos 75% na rubrica, sem falha crítica de segurança. É um certificado de conclusão de curso livre.",
   "en": "For the certificate: the essential missions of all ten worlds and the final project with at least 75% on the rubric, with no critical security failure. It's a free-course completion certificate."
  },
- "mvp": {
-  "texto": {
-   "pt": "O primeiro recorte traz os mundos 1 a 6: histórico de arquivos, Markdown, issues, quadro, branch, pull request e revisão simulados, com cenários que dá para repetir.",
-   "en": "The first slice brings worlds 1 to 6: simulated file history, Markdown, issues, board, branches, pull requests and review, with repeatable scenarios."
-  },
-  "mundos": [
-   "Nest",
-   "Readme",
-   "Issues",
-   "Board",
-   "Proposal",
-   "Review"
-  ]
- },
  "principios_titulo": {
   "pt": "Um ninho que todo mundo pode ajudar a construir",
   "en": "A nest everyone can help build"
@@ -592,14 +578,6 @@
    }
   }
  ],
- "enquanto": {
-  "slug": "raven-sh",
-  "nome": "Raven.sh",
-  "texto": {
-   "pt": "O Raven.sh já está no ar e é gratuito: terminal, Linux e Git.",
-   "en": "Raven.sh is already live and free: the terminal, Linux and Git."
-  }
- },
  "nivel": "Iniciante",
  "slogan_par": {
   "pt": "Construir junto.",
@@ -752,5 +730,45 @@
     "en": "Chico fixed it, the check passed and the proposal went in. But the key is already in the history. In a real project, you must cancel that key and create a new one."
    }
   }
+ },
+ "pratica": {
+  "titulo": {
+   "pt": "Como você treina",
+   "en": "How you practise"
+  },
+  "texto": {
+   "pt": "São 40 missões, quatro por mundo, e um projeto final de sete entregas. O repositório simulado funciona como o de verdade: tem histórico, branches, pull requests, checks e conflitos, e nada sai do seu navegador.",
+   "en": "There are 40 missions, four per world, and a final project with seven deliverables. The simulated repository behaves like a real one: history, branches, pull requests, checks and conflicts, and nothing leaves your browser."
+  },
+  "itens": [
+   {
+    "pt": "Escrever README, issue e PR",
+    "en": "Writing READMEs, issues and PRs"
+   },
+   {
+    "pt": "Fazer commits e branches",
+    "en": "Making commits and branches"
+   },
+   {
+    "pt": "Revisar o diff de um colega",
+    "en": "Reviewing a colleague's diff"
+   },
+   {
+    "pt": "Resolver conflitos",
+    "en": "Resolving conflicts"
+   },
+   {
+    "pt": "Completar um workflow",
+    "en": "Completing a workflow"
+   },
+   {
+    "pt": "Organizar o quadro",
+    "en": "Organising the board"
+   },
+   {
+    "pt": "Publicar uma versão",
+    "en": "Shipping a release"
+   }
+  ]
  }
 }

@@ -11,6 +11,14 @@
       "src": "img/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
-  ]
+  ],
+  "description": "GitHub para iniciantes, jogando: do primeiro commit à colaboração em equipe.",
+  "lang": "pt-BR"
 }
