@@ -524,3 +524,12 @@ body.perdido { background: #f3d2a0 url(../img/savana.webp) center bottom / cover
 .arq-pronto .acoes { margin: 6px 0 12px; } @media (max-width: 760px) { .arq-pronto .cod { font-size: .78rem; } }
 .arq-pronto summary::before { top: 16px; }
 @media (max-width: 760px) { .arq-pronto .cod { white-space: pre; overflow-x: auto; overflow-wrap: normal; padding-right: 34px; background: linear-gradient(90deg, #2d2117 60%, transparent) left / 34px 100% no-repeat local, linear-gradient(270deg, #2d2117 60%, transparent) right / 34px 100% no-repeat local, linear-gradient(270deg, #8a6a3c, transparent) right / 18px 100% no-repeat scroll; } }
+
+/* ---------- o bicho dá um oi quando a pessoa fica parada (js/jogo/espera.js) ---------- */
+.oi { position: fixed; z-index: 40; padding: 4px 12px; border-radius: 14px 14px 14px 3px; font-weight: 700; font-size: 1rem; line-height: 1.3; white-space: nowrap; background: #FFFBF0; color: #6e3414; border: 1.5px solid currentColor; pointer-events: none; animation: oi 2.6s ease both; }
+@keyframes oi { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12%, 82% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .oi { display: none; } }
+.sem-movimento .oi { display: none; }
+/* só a cabeça: o galho é comprido e não pode inclinar junto */
+.foco.acena .no-palco .tv-cabeca-g { animation: acena 1.2s ease-in-out 2; }
+@keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }

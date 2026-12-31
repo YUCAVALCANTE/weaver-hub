@@ -45,7 +45,7 @@ const T = {
     
     rodape: 'Weaver.hub faz parte da Code Fauna. Gratuito e open source.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'Não deu para abrir o jogo. Tente atualizar a página.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
-    nivelNome1: 'Primeiro fio', nivelNome2: 'Aprendiz', nivelNome3: 'Tecelão', nivelNome4: 'Revisor', nivelNome5: 'Mantenedor', nivelNome6: 'Guardião', nivelNome7: 'Mestre da colônia',
+    nivelNome1: 'Primeiro fio', nivelNome2: 'Aprendiz', nivelNome3: 'Tecelão', nivelNome4: 'Revisor', nivelNome5: 'Mantenedor', nivelNome6: 'Guardião', nivelNome7: 'Mestre da colônia', nivelNome8: 'Voz da acácia', nivelNome9: 'Guia dos tecelões', nivelNome10: 'Lenda da savana',
     arvore: 'A acácia da colônia', arvoreTx: 'Quatro galhos, dez ninhos. Cada missão tece uma faixa do ninho; a quarta é um desafio em que você decide sozinho.', atalhos: 'Atalhos', projetoTrava: 'Abre com os dez ninhos prontos', escrevaAlgo: 'Escreva o texto antes de verificar.', marqueLinha: 'Marque pelo menos uma linha.', real: 'No GitHub de verdade', realLink: 'Ver na documentação do GitHub',
   },
   en: {
@@ -75,7 +75,7 @@ const T = {
     
     rodape: 'Weaver.hub is part of Code Fauna. Free and open source.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'Could not open the game. Try reloading the page.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
-    nivelNome1: 'First strand', nivelNome2: 'Apprentice', nivelNome3: 'Weaver', nivelNome4: 'Reviewer', nivelNome5: 'Maintainer', nivelNome6: 'Guardian', nivelNome7: 'Colony master',
+    nivelNome1: 'First strand', nivelNome2: 'Apprentice', nivelNome3: 'Weaver', nivelNome4: 'Reviewer', nivelNome5: 'Maintainer', nivelNome6: 'Guardian', nivelNome7: 'Colony master', nivelNome8: 'Voice of the acacia', nivelNome9: 'Guide of the weavers', nivelNome10: 'Savannah legend',
     arvore: 'The colony\'s acacia', arvoreTx: 'Four branches, ten nests. Each mission weaves one band of the nest; the fourth is a challenge you decide on your own.', atalhos: 'Shortcuts', projetoTrava: 'Opens once all ten nests are done', escrevaAlgo: 'Write the text before checking.', marqueLinha: 'Mark at least one line.', real: 'On the real GitHub', realLink: 'See GitHub\'s documentation',
   },
 };
