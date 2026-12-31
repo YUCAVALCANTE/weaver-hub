@@ -1,5 +1,6 @@
 // Weaver.hub: tela focada das missões, da revisão e do teste "Já sei um pouco" (o mesmo jeito do Coral.py e do Silk.web):
 // topo com "‹ Code Fauna", a marca, a barra de progresso e o ✕; conteúdo no centro; botões fixos no chão de barro.
+import { oiDaTela } from './espera.js';
 import { L } from './i18n.js';
 import { h, limpar } from './ui.js';
 
@@ -21,6 +22,9 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar, ninho = false } =
       h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar à acácia', 'Close and go back to the acacia') }, h('span', { 'aria-hidden': 'true' }, '✕'))),
     h('div', { class: 'palco' }, corpo, lado),
     h('div', { class: 'piso' }, h('div', { class: 'piso-dentro' }, botoes))));
+  // com a pessoa parada, o bicho à vista dá um oi (o gesto é a classe `acena`, que não mexe na expressão dele)
+  const tela = raiz.querySelector('.foco');
+  oiDaTela(tela, () => [...tela.querySelectorAll('.no-palco'), ...tela.querySelectorAll('.retrato, .fala img, .guia-ret, .otter-cabeca')], () => {});
   return {
     corpo, lado, botoes,
     tecer(n) { if (!ninhoEl) return; ninhoEl.src = `img/ninho-${n}.webp`; if (n) { ninhoEl.classList.remove('teceu'); void ninhoEl.offsetWidth; ninhoEl.classList.add('teceu'); } },
