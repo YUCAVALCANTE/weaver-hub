@@ -497,7 +497,7 @@ pagina = f'''<!doctype html>
       <h2><small>{T(L("Princípios", "Principles"))}</small>{T(S["principios_titulo"])}</h2>
       <ul class="princ">{princ_html}</ul>
       <div class="enquanto">
-        <div>{T(L("Quer começar hoje?", "Want to start today?"), "h3")}{T(L("O jogo está completo e é gratuito. Não precisa de conta.", "The game is complete and free. No account needed."), "p")}</div>
+        <div>{T(L("Quer começar hoje?", "Want to start today?"), "h3")}{T(L("O jogo está completo e é gratuito. A primeira missão não pede conta.", "The game is complete and free. The first mission needs no account."), "p")}</div>
         <a class="btn primario" href="{JOGO}">{T(L(f"Jogar o {nome}", f"Play {nome}"))}</a>
       </div>
     </div>

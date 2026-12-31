@@ -9,7 +9,7 @@ PT = lambda o: o["pt"] if isinstance(o, dict) else o  # texto igual nas duas lí
 EN = lambda o: o["en"] if isinstance(o, dict) else o
 URL = "https://yucavalcante.com/weaver-hub/"
 DESC = ("Curso de GitHub para iniciantes grátis, em forma de jogo: commits, README, issues, branches, pull requests, revisão, "
-        "conflitos, open source, GitHub Pages e Actions, praticando num repositório simulado. Sem conta e sem instalar nada.")
+        "conflitos, open source, GitHub Pages e Actions, praticando num repositório simulado. Sem instalar nada e com a primeira missão sem conta.")
 ld = {"@context": "https://schema.org", "@type": "Course", "name": "Weaver.hub · Curso de GitHub para iniciantes grátis",
       "description": "GitHub e colaboração em projetos, praticando: histórico e commits, README e Markdown, issues e quadros, branches e pull requests, revisão e conflitos, forks e licenças, GitHub Pages, checks, segredos, releases e trabalho em equipe. Gratuito, em português e inglês, com projeto final e certificado.",
       "inLanguage": ["pt-BR", "en"], "isAccessibleForFree": True, "url": URL, "image": URL + "img/og.jpg",
