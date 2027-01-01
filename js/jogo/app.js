@@ -15,15 +15,21 @@ import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
 import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
 import { iniciarMetricas } from './metricas.js';
+import { vozDoBicho, ligarVoz, vozLigada } from './voz.js';
+import { andarNoMapa } from './caminho.js';
 import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 
 const raiz = document.getElementById('app');
 const topo = document.getElementById('topo');
 let C = null;
 
+// clicar no Weaver, em qualquer tela, faz ele falar
+document.addEventListener('click', e => { if (e.target.closest?.('.tecelao-vivo')) vozDoBicho(); });
+
 // ---------- ajustes visuais ----------
 function aplicarAjustes() {
   const a = E.estado().ajustes;
+  ligarVoz(a.somBicho ?? a.sons !== false); // quem já jogava sem som continua sem som
   document.documentElement.classList.toggle('texto-maior', !!a.textoMaior);
   document.documentElement.classList.toggle('contraste', !!a.contraste);
   const reduz = a.animacoes === false || (a.animacoes == null && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -36,8 +42,8 @@ function abrirAjustes() {
   const fechar = () => { dlg.close(); dlg.remove(); voltar?.focus?.(); };
   const alternar = (chave, rot, desc) => {
     const id = `aj-${chave}`;
-    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { E.ajustar(chave, c.checked); aplicarAjustes(); } });
-    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : a[chave] !== false && !!a[chave];
+    const c = h('input', { type: 'checkbox', id, role: 'switch', onchange: () => { if (chave === 'sons') E.ajustar('somBicho', vozLigada()); E.ajustar(chave, c.checked); aplicarAjustes(); if (chave === 'somBicho') vozDoBicho(); } });
+    c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
   let confirmar = false;
@@ -49,7 +55,7 @@ function abrirAjustes() {
     h('div', { class: 'aj-cab' }, h('h2', { id: 'aj-t' }, t('ajustes')), h('button', { type: 'button', class: 'botao-icone', 'aria-label': t('fechar'), onclick: fechar }, '✕')),
     h('div', { class: 'aj-linha' }, h('span', { id: 'aj-idioma' }, t('idioma')),
       h('div', { class: 'seg', role: 'group', 'aria-labelledby': 'aj-idioma' }, ['pt', 'en'].map(l => h('button', { type: 'button', 'aria-pressed': String(getLang() === l), onclick: () => { trocarIdioma(l); fechar(); } }, l === 'pt' ? 'Português' : 'English')))),
-    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', t('sons')),
+    alternar('textoMaior', t('textoMaior')), alternar('contraste', t('contraste')), alternar('animacoes', t('animacoes')), alternar('sons', L('Sons do jogo', 'Game sounds')), alternar('somBicho', L('Som do bicho', 'Animal sounds')),
     alternar('metricas', t('metricas'), t('metricasTx')), h('hr'), apagar);
   dlg.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   document.body.append(dlg);
@@ -119,6 +125,7 @@ function telaInicio() {
     atalho('#/diagnostico', 'alvo', t('jaSei'), t('jaSeiTx')),
     atalho('#/certificado', 'certificado', t('certificado'), t(projetoFeito ? 'certificadoOk' : 'certificadoTx', { a: totalFeitas(C), b: C.ordem.length }))));
   limpar(raiz).append(h('div', { class: 'casa' }, cena, h('div', { class: 'faixa' }, placar, atalhos), arvore(projetoFeito), rodape()));
+  andarNoMapa(raiz.querySelector('.marco-anda'), [...raiz.querySelectorAll('.ninho[data-mundo]')].map(el => ({ id: el.dataset.mundo, el })), String(proxDef?.mundo ?? ''), { olha: -1 });
 }
 
 // Os lugares dos ninhos no desenho (img/mapa.webp, 1112 × 1104) e no do celular (img/mapa-celular.webp, 390 × 2682), em pixels do desenho.
@@ -140,7 +147,7 @@ function arvore(projetoFeito) {
         C.atos.map((a, i) => h('section', { class: 'galho', 'aria-labelledby': `ato-${i + 1}` },
           h('h3', { id: `ato-${i + 1}`, class: 'galho-nome', style: lugar(GALHO[i], GALHO_C[i]) }, `${t('ato', { n: i + 1 })} · ${tx(a)}`),
           h('ul', {}, C.mundos.filter(m => m.ato === i + 1).map(ninho)))),
-        prox ? h('img', { class: `nh-weaver${POUSO_C[prox - 1] ? '' : ' so-largo'}`, src: 'img/weaver.webp', alt: '', width: 292, height: 250, style: lugar(POUSO[prox - 1], POUSO_C[prox - 1] || [0, 0]) }) : null,
+        prox ? h('span', { class: `nh-weaver${POUSO_C[prox - 1] ? '' : ' so-largo'}`, 'aria-hidden': 'true', style: lugar(POUSO[prox - 1], POUSO_C[prox - 1] || [0, 0]) }, h('span', { class: 'marco-anda' }, h('img', { src: 'img/weaver.webp', alt: '', width: 292, height: 250 }))) : null,
         bicho('do-chico', dev ? '#/revisao' : null, L('Revisão do dia', 'Daily review'), dev ? t('revisaoTx', { n: dev }) : t('revisaoNada')),
         bicho('do-jao', projetoAberto ? '#/projeto' : null, t('projeto'), projetoFeito ? L('Aprovado', 'Passed') : projetoAberto ? t('projetoTx') : t('projetoTrava')))));
 }
@@ -158,7 +165,7 @@ function ninho(m) {
     emblema(m.icone, 'nh-em'),
     h('span', { class: 'nh-placa' }, h('b', {}, `${n}. ${tx({ pt: m.nome_pt, en: m.nome })}`), h('small', {}, tx(m.tema)),
       h('small', { class: 'nh-est' }, SINAL(pronto ? 'visto' : lib ? 'fio' : 'cadeado'), pronto ? L('Pronto', 'Done') : lib ? L(`${atual ? 'Agora' : 'Aberto'} · ${f} de ${m.missoes.length}`, `${atual ? 'Now' : 'Open'} · ${f} of ${m.missoes.length}`) : L(`Abre depois do ${n - 1}`, `Opens after ${n - 1}`)))];
-  return h('li', { class: `ninho${lib ? '' : ' travado'}${f === m.missoes.length ? ' completo' : ''}${atual ? ' atual' : ''}`, style: lugar(LUGAR[n - 1], LUGAR_C[n - 1]) },
+  return h('li', { class: `ninho${lib ? '' : ' travado'}${f === m.missoes.length ? ' completo' : ''}${atual ? ' atual' : ''}`, 'data-mundo': n, style: lugar(LUGAR[n - 1], LUGAR_C[n - 1]) },
     lib ? h('a', { href: `#/mundo/${n}` }, dentro) : h('span', { class: 'nh-in' }, dentro));
 }
 

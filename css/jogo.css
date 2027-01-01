@@ -533,3 +533,8 @@ body.perdido { background: #f3d2a0 url(../img/savana.webp) center bottom / cover
 /* só a cabeça: o galho é comprido e não pode inclinar junto */
 .foco.acena .no-palco .tv-cabeca-g { animation: acena 1.2s ease-in-out 2; }
 @keyframes acena { 0%, 100% { rotate: none; } 30% { rotate: -5deg; } 70% { rotate: 4deg; } }
+
+/* o Weaver voa de um ninho para o outro no mapa; clicar nele faz ele falar */
+.marco-anda, .marco-anda img { display: block; }
+.marco-anda img { width: 100%; height: auto; }
+.tecelao-vivo { cursor: pointer; }
