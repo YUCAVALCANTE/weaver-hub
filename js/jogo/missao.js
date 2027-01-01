@@ -8,6 +8,7 @@ import { montarExercicio, contexto, respondido } from './exercicios.js';
 import { tecelaoVivo } from './mascote.js';
 import { emblema } from './icones.js';
 import { som } from './sons.js';
+import { vozDoBicho } from './voz.js';
 import { ev } from './metricas.js';
 import { dominio, liberada } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
@@ -178,6 +179,7 @@ export function telaMissao(C, raiz, id) {
     ev('licao_fim', { licao: id });
     F.progresso(1);
     som.fim();
+    setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim')) vozDoBicho(); }, 2400); // depois da música, o bicho comemora
     const d = dominio(C, id);
     const novas = novasDesde(C, E.estado(), ganhasAntes);
     const idx = C.ordem.indexOf(id);
