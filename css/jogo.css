@@ -538,3 +538,11 @@ body.perdido { background: #f3d2a0 url(../img/savana.webp) center bottom / cover
 .marco-anda, .marco-anda img { display: block; }
 .marco-anda img { width: 100%; height: auto; }
 .tecelao-vivo { cursor: pointer; }
+
+/* conquista nova: o selo de barro desce pendurado no fio e balança até parar; uma vez só */
+.novas li > :first-child { animation: barro-pendura 1.2s ease-in-out 0.35s both; transform-origin: 50% -60%; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes barro-pendura { 0% { opacity: 0; transform: translateY(-42px) rotate(0); } 32% { opacity: 1; transform: translateY(4px) rotate(13deg); } 52% { transform: rotate(-9deg); } 70% { transform: rotate(5deg); } 86% { transform: rotate(-2deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
