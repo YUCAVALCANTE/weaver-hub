@@ -1,5 +1,6 @@
 // Weaver.hub: abertura do jogo, rotas e telas da acácia (início, ninho, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/pratica[/N]  #/conquistas  #/certificado
+import { aindaFechada } from './cuidados.js';
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
 import { h, laco, s, rico, anunciar, limpar, retrato, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
@@ -173,7 +174,7 @@ function ninho(m) {
 // ---------- um ninho aberto: a missão do mundo e as quatro faixas a tecer ----------
 function telaMundo(n) {
   const m = C.mundos[n - 1];
-  if (!m || !mundoLiberado(C, m)) { location.hash = '#/'; return; }
+  if (!m || !mundoLiberado(C, m)) { if (m) aindaFechada(); location.replace('#/'); return; }
   const f = feitasNoMundo(m);
   limpar(raiz).append(h('div', { class: 'pagina-ninho' },
     h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
