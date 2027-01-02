@@ -1,7 +1,7 @@
 // Weaver.hub: abertura do jogo, rotas e telas da acácia (início, ninho, caderno, selos).
 // Rotas: #/  #/mundo/N  #/missao/ID  #/revisao  #/diagnostico[/N]  #/projeto  #/diario  #/pratica[/N]  #/conquistas  #/certificado
 import { t, tx, L, getLang, setLang, idiomaInicial } from './i18n.js';
-import { h, laco, s, rico, anunciar, limpar, retrato } from './ui.js';
+import { h, laco, s, rico, anunciar, limpar, retrato, cliqueSeparado } from './ui.js';
 import * as E from './estado.js';
 import { tecelaoVivo } from './mascote.js';
 import { icone, emblema } from './icones.js';
@@ -46,8 +46,9 @@ function abrirAjustes() {
     c.checked = chave === 'animacoes' ? !document.documentElement.classList.contains('sem-movimento') : chave === 'somBicho' ? vozLigada() : a[chave] !== false && !!a[chave];
     return h('div', { class: 'aj-linha' }, h('label', { for: id }, rot), c, desc ? h('p', { class: 'small' }, desc) : null);
   };
-  let confirmar = false;
-  const apagar = h('button', { type: 'button', class: 'btn perigo', onclick: () => {
+  let confirmar = false; const separado = cliqueSeparado();
+  const apagar = h('button', { type: 'button', class: 'btn perigo', onclick: e => {
+    if (!separado(e)) return;
     if (!confirmar) { confirmar = true; apagar.textContent = t('apagarQ'); return; }
     E.limparProgresso(usuario()?.id); anunciar(t('apagado')); fechar(); rota();
   } }, usuario() ? L('Apagar meu progresso neste aparelho e na conta', 'Delete my progress on this device and in the account') : t('apagar'));
